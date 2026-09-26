@@ -1,0 +1,297 @@
+import * as THREE from "three";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls } from "@react-three/drei";
+import { useEffect, useRef, useState } from "react";
+
+interface NeuralTopologyProps {
+  className?: string;
+}
+
+export default function NeuralTopology({ className = "" }: NeuralTopologyProps) {
+  const [isMobileOrReducedMotion, setIsMobileOrReducedMotion] = useState(false);
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const intersectionObserverRef = useRef<IntersectionObserver | null>(null);
+  const frameCounterRef = useRef(0);
+  const isVisibleRef = useRef(true);
+
+  // Check for mobile or reduced motion preference
+  useEffect(() => {
+    const checkConditions = () => {
+      const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+        navigator.userAgent
+      );
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      setIsMobileOrReducedMotion(isMobile || prefersReducedMotion);
+    };
+
+    checkConditions();
+
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const listener = (event: MediaQueryListEvent) => {
+      setIsMobileOrReducedMotion(
+        /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+          navigator.userAgent
+        ) || event.matches
+      );
+    };
+
+    mediaQuery.addEventListener("change", listener);
+    return () => mediaQuery.removeEventListener("change", listener);
+  }, []);
+
+  // Set up intersection observer to pause render loop when out of viewport
+  useEffect(() => {
+    if (isMobileOrReducedMotion || !canvasRef.current) return;
+
+    intersectionObserverRef.current = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isVisibleRef.current = entry.isIntersecting;
+      },
+      {
+        threshold: 0.1,
+      }
+    );
+
+    intersectionObserverRef.current.observe(canvasRef.current);
+
+    return () => {
+      if (intersectionObserverRef.current) {
+        intersectionObserverRef.current.disconnect();
+      }
+    };
+  }, [isMobileOrReducedMotion]);
+
+  // Fallback static background for mobile/reduced motion
+  if (isMobileOrReducedMotion) {
+    return (
+      <div
+        className={`fixed inset-0 z-[-1] ${className}`}
+        style={{
+          background: `
+            radial-gradient(circle at 20% 30%, hsl(220,14%,10%) 0%, transparent 40%),
+            radial-gradient(circle at 80% 70%, hsl(220,12%,14%) 0%, transparent 40%),
+            hsl(220,15%,7%)
+          `,
+          backgroundAttachment: "fixed",
+        }}
+      >
+        {/* Optional: Add some subtle floating elements for mobile */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-[hsl(185,85%,55%)]/20 rounded-full animate-[drift_15s_linear_infinite]" />
+          <div className="absolute top-3/4 left-3/4 w-1.5 h-1.5 bg-[hsl(185,85%,55%)]/15 rounded-full animate-[drift_20s_linear_infinite_reverse]" />
+          <div className="absolute top-1/2 left-1/4 w-1 h-1 bg-[hsl(185,85%,55%)]/10 rounded-full animate-[drift_10s_linear_infinite]" />
+          <style jsx>{`
+            @keyframes drift {
+              0% { transform: translate(0, 0) rotate(0deg); }
+              33% { transform: translate(20px, -10px) rotate(120deg); }
+              66% { transform: translate(-10px, 20px) rotate(240deg); }
+              100% { transform: translate(0, 0) rotate(360deg); }
+            }
+          `}</style>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      ref={canvasRef}
+      className={`fixed inset-0 z-[-1] ${className}`}
+      aria-hidden="true"
+    >
+      <Canvas
+        gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }}
+        camera={{ position: [0, 0, 5], fov: 60 }}
+        style={{ position: "fixed", inset: 0 }}
+        frameloop={isVisibleRef.current ? "always" : "never"}
+      >
+        {/* Lights */}
+        <ambientLight intensity={0.3} />
+        <directionalLight position={[5, 5, 5]} intensity={0.2} />
+
+        {/* Neural Topology Point Cloud */}
+        <NeuralPoints />
+
+        {/* Connection Lines */}
+        <NeuralLinks />
+
+        {/* Controls (disabled for performance, but kept for potential debugging) */}
+        {/* <OrbitControls enabled={false} /> */}
+      </Canvas>
+    </div>
+  );
+}
+
+// Point cloud with wave/drift animation
+function NeuralPoints() {
+  const pointsRef = useRef<THREE.Points | null>(null);
+  const mouseRef = useRef({ x: 0, y: 0 });
+  const clockRef = useRef(new THREE.Clock());
+
+  // Initialize mouse tracking
+  useEffect(() => {
+    const handleMouseMove = (event: MouseEvent) => {
+      const rect = canvasRef.current?.getBoundingClientRect();
+      if (!rect) return;
+
+      mouseRef.current.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      mouseRef.current.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
+  useFrame((state, delta) => {
+    if (!pointsRef.current) return;
+
+    const elapsedTime = clockRef.current.getElapsedTime();
+    const positions = pointsRef.current.geometry.attributes.position.array;
+    const particleCount = positions.length / 3;
+
+    // Apply gentle wave/drift animation and mouse repulsion
+    for (let i = 0; i < particleCount; i++) {
+      const i3 = i * 3;
+
+      // Base position with drift
+      const offset = i * 0.1;
+      positions[i3] =
+        Math.sin(elapsedTime * 0.1 + offset) * 0.5 +
+        Math.cos(elapsedTime * 0.15 + offset) * 0.3 +
+        (mouseRef.current.x * 0.5); // Mouse influence
+
+      positions[i3 + 1] =
+        Math.cos(elapsedTime * 0.08 + offset) * 0.4 +
+        Math.sin(elapsedTime * 0.12 + offset) * 0.3 +
+        (mouseRef.current.y * 0.5); // Mouse influence
+
+      positions[i3 + 2] =
+        Math.sin(elapsedTime * 0.06 + offset) * 0.3;
+    }
+
+    pointsRef.current.geometry.attributes.position.needsUpdate = true;
+  });
+
+  return (
+    <points
+      ref={pointsRef}
+      position={[0, 0, 0]}
+      rotation={[0, 0, 0]}
+    >
+      <bufferGeometry>
+        {/* Generate points - performance budget: 800 points */}
+        <floatTypeAttrib
+          attribute="position"
+          count={800 * 3}
+          array={(() => {
+            const positions = new Float32Array(800 * 3);
+            for (let i = 0; i < 800; i++) {
+              const i3 = i * 3;
+
+              // Distribute points in a sphere-like formation with some clustering
+              const radius = 2 + Math.random() * 1.5;
+              const theta = Math.acos(2 * Math.random() - 1);
+              const phi = Math.random() * Math.PI * 2;
+
+              positions[i3] = radius * Math.sin(theta) * Math.cos(phi);
+              positions[i3 + 1] = radius * Math.sin(theta) * Math.sin(phi);
+              positions[i3 + 2] = radius * Math.cos(theta);
+            }
+            return positions;
+          })()}
+        />
+      </bufferGeometry>
+      <pointsMaterial
+        size={0.02}
+        sizeAttenuation
+        vertexColors
+        color={new THREE.Color("hsl(185,85%,55%)")}
+        opacity={0.6}
+        transparent
+        depthWrite={false}
+      />
+    </points>
+  );
+}
+
+// Connection lines between nearby points
+function NeuralLinks() {
+  const linesRef = useRef<THREE.Line | null>(null);
+
+  useFrame(() => {
+    if (!linesRef.current) return;
+
+    // Update line positions based on point proximity
+    // This is simplified - in a full implementation you'd recalculate connections
+    // based on current point positions for a more dynamic effect
+  });
+
+  return (
+    <line
+      ref={linesRef}
+      position={[0, 0, 0]}
+    >
+      <bufferGeometry>
+        {/* Generate connections - simplified static version for performance */}
+        <floatTypeAttrib
+          attribute="position"
+          count={1200 * 3}
+          array={(() => {
+            const positions = new Float32Array(1200 * 3);
+            let index = 0;
+
+            // Create some connections between nearby points
+            for (let i = 0; i < 150; i++) {
+              const point1Idx = Math.floor(Math.random() * 800);
+              const point2Idx = Math.floor(Math.random() * 800);
+
+              // Point 1
+              const radius1 = 2 + Math.random() * 1.5;
+              const theta1 = Math.acos(2 * Math.random() - 1);
+              const phi1 = Math.random() * Math.PI * 2;
+
+              positions[index++] = radius1 * Math.sin(theta1) * Math.cos(phi1);
+              positions[index++] = radius1 * Math.sin(theta1) * Math.sin(phi1);
+              positions[index++] = radius1 * Math.cos(theta1);
+
+              // Point 2
+              const radius2 = 2 + Math.random() * 1.5;
+              const theta2 = Math.acos(2 * Math.random() - 1);
+              const phi2 = Math.random() * Math.PI * 2;
+
+              positions[index++] = radius2 * Math.sin(theta2) * Math.cos(phi2);
+              positions[index++] = radius2 * Math.sin(theta2) * Math.sin(phi2);
+              positions[index++] = radius2 * Math.cos(theta2);
+            }
+            return positions;
+          })()}
+        />
+      </bufferGeometry>
+      <lineMaterial
+        color={new THREE.Color("hsl(185,85%,55%)")}
+        opacity={0.15}
+        transparent
+        linewidth={1}
+      />
+    </line>
+  );
+}
+
+// Helper attribute for buffer geometry
+function floatTypeAttrib(props: {
+  attribute: string;
+  count: number;
+  array: Float32Array;
+}) {
+  return (
+    <bufferAttribute
+      {...props}
+      count={props.count}
+      array={props.array}
+      usage={THREE.DynamicDrawUsage}
+    />
+  );
+}
