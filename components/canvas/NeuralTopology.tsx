@@ -13,6 +13,10 @@ export default function NeuralTopology({ className = "" }: NeuralTopologyProps) 
   const intersectionObserverRef = useRef<IntersectionObserver | null>(null);
   const frameCounterRef = useRef(0);
   const isVisibleRef = useRef(true);
+  const mouseRef = useRef({ x: 0, y: 0 });
+  const clockRef = useRef(new THREE.Clock());
+  const pointsRef = useRef<THREE.Points | null>(null);
+  const linesRef = useRef<THREE.Line | null>(null);
 
   // Check for mobile or reduced motion preference
   useEffect(() => {
@@ -64,6 +68,20 @@ export default function NeuralTopology({ className = "" }: NeuralTopologyProps) 
     };
   }, [isMobileOrReducedMotion]);
 
+  // Initialize mouse tracking (moved here to have access to canvasRef)
+  useEffect(() => {
+    const handleMouseMove = (event: MouseEvent) => {
+      const rect = canvasRef.current?.getBoundingClientRect();
+      if (!rect) return;
+
+      mouseRef.current.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      mouseRef.current.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
   // Fallback static background for mobile/reduced motion
   if (isMobileOrReducedMotion) {
     return (
@@ -113,10 +131,17 @@ export default function NeuralTopology({ className = "" }: NeuralTopologyProps) 
         <directionalLight position={[5, 5, 5]} intensity={0.2} />
 
         {/* Neural Topology Point Cloud */}
-        <NeuralPoints />
+        <NeuralPoints
+          pointsRef={pointsRef}
+          mouseRef={mouseRef}
+          clockRef={clockRef}
+        />
 
         {/* Connection Lines */}
-        <NeuralLinks />
+        <NeuralLinks
+          linesRef={linesRef}
+          pointsRef={pointsRef}
+        />
 
         {/* Controls (disabled for performance, but kept for potential debugging) */}
         {/* <OrbitControls enabled={false} /> */}
@@ -126,24 +151,16 @@ export default function NeuralTopology({ className = "" }: NeuralTopologyProps) 
 }
 
 // Point cloud with wave/drift animation
-function NeuralPoints() {
-  const pointsRef = useRef<THREE.Points | null>(null);
-  const mouseRef = useRef({ x: 0, y: 0 });
-  const clockRef = useRef(new THREE.Clock());
-
-  // Initialize mouse tracking
-  useEffect(() => {
-    const handleMouseMove = (event: MouseEvent) => {
-      const rect = canvasRef.current?.getBoundingClientRect();
-      if (!rect) return;
-
-      mouseRef.current.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-      mouseRef.current.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
+function NeuralPoints({
+  pointsRef,
+  mouseRef,
+  clockRef,
+}: {
+  pointsRef: React.RefObject<THREE.Points | null>;
+  mouseRef: React.RefObject<{ x: number; y: number }>;
+  clockRef: React.RefObject<THREE.Clock>;
+}) {
+  // Initialize mouse tracking is now in the outer function
 
   useFrame((state, delta) => {
     if (!pointsRef.current) return;
@@ -183,7 +200,7 @@ function NeuralPoints() {
     >
       <bufferGeometry>
         {/* Generate points - performance budget: 800 points */}
-        <floatTypeAttrib
+        <FloatTypeAttrib
           attribute="position"
           count={800 * 3}
           array={(() => {
@@ -218,11 +235,15 @@ function NeuralPoints() {
 }
 
 // Connection lines between nearby points
-function NeuralLinks() {
-  const linesRef = useRef<THREE.Line | null>(null);
-
+function NeuralLinks({
+  linesRef,
+  pointsRef,
+}: {
+  linesRef: React.RefObject<THREE.Line | null>;
+  pointsRef: React.RefObject<THREE.Points | null>;
+}) {
   useFrame(() => {
-    if (!linesRef.current) return;
+    if (!linesRef.current || !pointsRef.current) return;
 
     // Update line positions based on point proximity
     // This is simplified - in a full implementation you'd recalculate connections
@@ -230,13 +251,13 @@ function NeuralLinks() {
   });
 
   return (
-    <line
+    <threeLine
       ref={linesRef}
       position={[0, 0, 0]}
     >
       <bufferGeometry>
         {/* Generate connections - simplified static version for performance */}
-        <floatTypeAttrib
+        <FloatTypeAttrib
           attribute="position"
           count={1200 * 3}
           array={(() => {
@@ -268,20 +289,20 @@ function NeuralLinks() {
             }
             return positions;
           })()}
-        />
+      />
       </bufferGeometry>
-      <lineMaterial
+      <lineBasicMaterial
         color={new THREE.Color("hsl(185,85%,55%)")}
         opacity={0.15}
         transparent
         linewidth={1}
       />
-    </line>
+    </threeLine>
   );
 }
 
 // Helper attribute for buffer geometry
-function floatTypeAttrib(props: {
+function FloatTypeAttrib(props: {
   attribute: string;
   count: number;
   array: Float32Array;
@@ -289,9 +310,9 @@ function floatTypeAttrib(props: {
   return (
     <bufferAttribute
       {...props}
-      count={props.count}
-      array={props.array}
+      args={[props.array, 3, false]}
       usage={THREE.DynamicDrawUsage}
     />
   );
 }
+

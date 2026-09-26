@@ -1,8 +1,6 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-:root {
+@theme {
   --color-bg-base: hsl(220, 15%, 7%);
   --color-bg-surface-1: hsl(220, 14%, 10%);
   --color-bg-surface-2: hsl(220, 12%, 14%);
@@ -11,9 +9,9 @@
   --color-text-muted: hsl(215, 10%, 45%);
   --color-accent-teal: hsl(185, 85%, 55%);
   --color-accent-blue: hsl(217, 91%, 60%);
-  --color-border-subtle: hsla(0, 0%, 100%, 0.08);
 }
 
+/* Keep existing body styles */
 body {
   background-color: var(--color-bg-base);
   color: var(--color-text-primary);
