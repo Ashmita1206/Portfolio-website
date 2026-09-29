@@ -4,15 +4,64 @@
   --color-bg-base: hsl(220, 15%, 7%);
   --color-bg-surface-1: hsl(220, 14%, 10%);
   --color-bg-surface-2: hsl(220, 12%, 14%);
-  --color-text-primary: hsl(210, 20%, 98%);
-  --color-text-secondary: hsl(215, 12%, 70%);
-  --color-text-muted: hsl(215, 10%, 45%);
   --color-accent-teal: hsl(185, 85%, 55%);
   --color-accent-blue: hsl(217, 91%, 60%);
+  --color-accent-cream: #FCF1D0;
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #a0aec0;
+  --color-text-muted: #64748b;
+  --color-border-subtle: hsla(0, 0%, 100%, 0.08);
+  --color-border-hover: hsla(185, 85%, 55%, 0.3);
+  --color-status-success: hsl(142, 71%, 45%);
 }
 
-/* Keep existing body styles */
+/* Base Body Styles */
 body {
   background-color: var(--color-bg-base);
   color: var(--color-text-primary);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #FCF1D0;
+  color: #0f1115;
+}
+
+/* Custom Obsidian Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(220, 12%, 20%);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(185, 85%, 55%, 0.4);
+}
+
+/* Telemetry Marquee Animation */
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker 35s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
 }

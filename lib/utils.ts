@@ -1,5 +1,6 @@
-export const cn = (...inputs: any[]): string => {
-  return inputs.filter(Boolean).join(' ');
-};
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
 
-// Animation utilities will be added here
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}

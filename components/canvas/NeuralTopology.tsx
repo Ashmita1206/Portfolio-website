@@ -1,7 +1,9 @@
 import * as THREE from "three";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, extend } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { useEffect, useRef, useState } from "react";
+
+extend({ ThreeLine: THREE.Line });
 
 interface NeuralTopologyProps {
   className?: string;
@@ -96,7 +98,7 @@ export default function NeuralTopology({ className = "" }: NeuralTopologyProps) 
           backgroundAttachment: "fixed",
         }}
       >
-        {/* Optional: Add some subtle floating elements for mobile */}
+        {/* Subtle floating electric cyan particles for mobile */}
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-[hsl(185,85%,55%)]/20 rounded-full animate-[drift_15s_linear_infinite]" />
           <div className="absolute top-3/4 left-3/4 w-1.5 h-1.5 bg-[hsl(185,85%,55%)]/15 rounded-full animate-[drift_20s_linear_infinite_reverse]" />
@@ -224,9 +226,8 @@ function NeuralPoints({
       <pointsMaterial
         size={0.02}
         sizeAttenuation
-        vertexColors
         color={new THREE.Color("hsl(185,85%,55%)")}
-        opacity={0.6}
+        opacity={0.65}
         transparent
         depthWrite={false}
       />
@@ -293,7 +294,7 @@ function NeuralLinks({
       </bufferGeometry>
       <lineBasicMaterial
         color={new THREE.Color("hsl(185,85%,55%)")}
-        opacity={0.15}
+        opacity={0.18}
         transparent
         linewidth={1}
       />

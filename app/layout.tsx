@@ -40,8 +40,8 @@ export default function RootLayout({
           <Header />
           <main className="flex-1 pb-20">{children}</main>
           <Footer />
+          <CommandMenu />
         </LenisWrapper>
-        <CommandMenu />
       </body>
     </html>
   );

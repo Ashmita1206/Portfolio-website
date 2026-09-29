@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, ReactNode } from 'react';
 import Lenis from 'lenis';
-import { ReactNode } from 'react';
+import { CommandMenuProvider } from './CommandMenuContext';
 
 // Lenis smooth scroll wrapper that respects prefers-reduced-motion
 export function LenisWrapper({ children }: { children: ReactNode }) {
@@ -28,19 +28,24 @@ export function LenisWrapper({ children }: { children: ReactNode }) {
 
       setLenis(lenisInstance);
 
+      let animationFrameId: number;
+
       // Animation loop
       function raf(time: number) {
         lenisInstance.raf(time);
-        requestAnimationFrame(raf);
+        animationFrameId = requestAnimationFrame(raf);
       }
 
-      requestAnimationFrame(raf);
+      animationFrameId = requestAnimationFrame(raf);
 
       return () => {
+        cancelAnimationFrame(animationFrameId);
         lenisInstance.destroy();
       };
     }
   }, []);
 
-  return <>{children}</>;
+  return <CommandMenuProvider>{children}</CommandMenuProvider>;
 }
+
+export { CommandMenuProvider };

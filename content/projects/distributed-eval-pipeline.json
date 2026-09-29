@@ -1,0 +1,50 @@
+{
+  "id": "distributed-eval-pipeline",
+  "title": "Distributed ML Model Evaluation Pipeline",
+  "slug": "distributed-eval-pipeline",
+  "category": "Distributed Systems",
+  "featured": true,
+  "tagline": "Fault-tolerant evaluation harness benchmarking frontier LLM weights across 50,000+ safety, reasoning, and adversarial stress vectors.",
+  "metrics": [
+    {
+      "label": "Eval Throughput",
+      "value": "4.8M tok/s",
+      "trend": "up"
+    },
+    {
+      "label": "Cluster Efficiency",
+      "value": "94.2%",
+      "trend": "up"
+    },
+    {
+      "label": "Node Failover",
+      "value": "< 1.5s",
+      "trend": "down"
+    },
+    {
+      "label": "Cost Reduction",
+      "value": "-52%",
+      "trend": "down"
+    }
+  ],
+  "technologies": [
+    "Ray",
+    "vLLM",
+    "Kubernetes",
+    "PostgreSQL",
+    "Apache Kafka",
+    "Prometheus",
+    "Grafana"
+  ],
+  "problem": "Evaluating foundational LLM checkpoints on multi-node GPU clusters resulted in frequent worker deadlocks, unpredictable stragglers, and massive compute waste due to fragile non-resilient evaluation harnesses.",
+  "architecture": "Engineered an elastic evaluation orchestrator atop Ray and vLLM with Kafka-driven test case distribution. Checkpoint workers operate with asynchronous heartbeat health checks and automated state snapshotting to S3-compatible storage.",
+  "challenges": [
+    "Eliminating cluster idling caused by GPU memory fragmentation during varying context length evaluations.",
+    "Designing deterministic seed control across distributed asynchronous model replica workers.",
+    "Building real-time anomalous inference detection to trap silent precision errors and nan-loss degradations."
+  ],
+  "results": "Scaled continuous benchmark suites to 50,000+ prompts with sub-second failover recovery, slashing cluster idle time by 94% and lowering evaluation infrastructure costs by 52%.",
+  "githubUrl": "https://github.com/Ashmita1206/distributed-eval-pipeline",
+  "demoUrl": "https://evals.example.com",
+  "videoUrl": "/videos/eval-pipeline-demo.mp4"
+}

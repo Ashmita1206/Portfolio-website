@@ -1,0 +1,50 @@
+{
+  "id": "multimodal-rag-engine",
+  "title": "Real-Time Multimodal Voice & Visual RAG Engine",
+  "slug": "multimodal-rag-engine",
+  "category": "Multimodal RAG",
+  "featured": true,
+  "tagline": "Sub-150ms speech-to-speech retrieval pipeline combining vector semantic search, dense visual embeddings, and speculative decoding.",
+  "metrics": [
+    {
+      "label": "End-to-End Latency",
+      "value": "138ms",
+      "trend": "down"
+    },
+    {
+      "label": "Retrieval Precision",
+      "value": "96.8%",
+      "trend": "up"
+    },
+    {
+      "label": "Vector Throughput",
+      "value": "12.4k QPS",
+      "trend": "up"
+    },
+    {
+      "label": "Audio Word Error Rate",
+      "value": "3.1%",
+      "trend": "down"
+    }
+  ],
+  "technologies": [
+    "PyTorch",
+    "Qdrant",
+    "WebRTC",
+    "Whisper",
+    "Llama-3",
+    "CUDA",
+    "Go"
+  ],
+  "problem": "Traditional conversational RAG architectures suffer from stacked pipeline latency (ASR + embedding + vector search + LLM generation + TTS), routinely exceeding 1.2 seconds and shattering conversational naturalness.",
+  "architecture": "Designed a zero-copy streaming WebRTC audio bridge coupled with a dual-stage Qdrant vector index. Audio chunks are transcribed in 60ms sliding windows while dense visual features are fused into the vector context vector using cross-attention speculative decoders.",
+  "challenges": [
+    "Optimizing GPU kernel contention between real-time streaming audio transcription and autoregressive token generation.",
+    "Synchronizing multimodal inputs (video frames and acoustic prosody) without drift across variable bandwidth networks.",
+    "Eliminating hallucinated entity retrieval through rigorous contextual reranking filters."
+  ],
+  "results": "Compressed end-to-end voice-to-voice query retrieval latency from 1,450ms down to 138ms (p95), enabling true human-parity conversational interruption and grounding.",
+  "githubUrl": "https://github.com/Ashmita1206/multimodal-voice-rag",
+  "demoUrl": "https://voice-rag.example.com",
+  "videoUrl": "/videos/voice-rag-demo.mp4"
+}
