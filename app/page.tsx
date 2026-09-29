@@ -2,6 +2,7 @@ import React from "react";
 import HeroSection from "@/components/home/HeroSection";
 import SystemTelemetryBanner from "@/components/home/SystemTelemetryBanner";
 import FlagshipProjectsShowcase from "@/components/home/FlagshipProjectsShowcase";
+import SystemsMap from "@/components/home/SystemsMap";
 import { getFeaturedProjects } from "@/lib/projects";
 
 export const metadata = {
@@ -23,6 +24,9 @@ export default async function Home() {
 
       {/* 03. Flagship Case Studies Showcase */}
       <FlagshipProjectsShowcase projects={featuredProjects} />
+
+      {/* 04. Interactive Systems Topology & Skills Map */}
+      <SystemsMap />
     </div>
   );
 }
