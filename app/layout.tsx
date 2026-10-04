@@ -33,10 +33,9 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {/* Neural Topology Background - dynamically loaded via client wrapper */}
-        <CanvasWrapper className="fixed inset-0 z-[-1]" />
-
         <LenisWrapper>
+          {/* Neural Topology Background - dynamically loaded via client wrapper */}
+          <CanvasWrapper className="fixed inset-0 z-[-1]" />
           <Header />
           <main className="flex-1 pb-20">{children}</main>
           <Footer />

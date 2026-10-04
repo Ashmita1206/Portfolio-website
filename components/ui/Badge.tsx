@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   children: React.ReactNode;
-  variant?: "default" | "teal" | "cream" | "blue" | "success" | "outline";
+  variant?: "default" | "teal" | "cream" | "amber" | "gold" | "blue" | "success" | "outline";
   className?: string;
 }
 
@@ -15,17 +15,21 @@ export default function Badge({
 }: BadgeProps) {
   const variantClasses = {
     default:
-      "bg-[hsl(220,12%,14%)] text-[hsl(215,12%,70%)] border-[hsla(0,0%,100%,0.08)]",
+      "bg-[#241E1A] text-[#C5BDB5] border-[hsla(30,15%,85%,0.08)]",
     teal:
-      "bg-[hsl(185,85%,55%)]/10 text-[hsl(185,85%,55%)] border-[hsl(185,85%,55%)]/30 shadow-[0_0_12px_rgba(34,211,238,0.15)]",
+      "bg-[#D4B595]/15 text-[#FCF1D0] border-[#D4B595]/30 shadow-[0_0_12px_rgba(212,181,149,0.15)]",
     cream:
       "bg-[#FCF1D0]/10 text-[#FCF1D0] border-[#FCF1D0]/30 shadow-[0_0_12px_rgba(252,241,208,0.15)]",
+    amber:
+      "bg-[#D4B595]/15 text-[#D4B595] border-[#D4B595]/30 shadow-[0_0_12px_rgba(212,181,149,0.15)]",
+    gold:
+      "bg-[#C5A880]/15 text-[#C5A880] border-[#C5A880]/30",
     blue:
-      "bg-[hsl(217,91%,60%)]/10 text-[hsl(217,91%,60%)] border-[hsl(217,91%,60%)]/30",
+      "bg-[#241E1A] text-[#D4B595] border-[#D4B595]/30",
     success:
-      "bg-[hsl(142,71%,45%)]/10 text-[hsl(142,71%,45%)] border-[hsl(142,71%,45%)]/30",
+      "bg-[#78B887]/15 text-[#78B887] border-[#78B887]/30",
     outline:
-      "bg-transparent text-[hsl(215,12%,70%)] border-[hsla(0,0%,100%,0.12)]",
+      "bg-transparent text-[#C5BDB5] border-[hsla(30,15%,85%,0.15)]",
   };
 
   return (

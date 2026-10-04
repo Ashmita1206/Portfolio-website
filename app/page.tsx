@@ -3,6 +3,9 @@ import HeroSection from "@/components/home/HeroSection";
 import SystemTelemetryBanner from "@/components/home/SystemTelemetryBanner";
 import FlagshipProjectsShowcase from "@/components/home/FlagshipProjectsShowcase";
 import SystemsMap from "@/components/home/SystemsMap";
+import ExperienceTimeline from "@/components/home/ExperienceTimeline";
+import PublicationsSection from "@/components/home/PublicationsSection";
+import AIAssistantEmbed from "@/components/home/AIAssistantEmbed";
 import { getFeaturedProjects } from "@/lib/projects";
 
 export const metadata = {
@@ -16,7 +19,7 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col w-full">
-      {/* 01. Hero Section */}
+      {/* 01. Hero Section with #FCF1D0 Primary CTA */}
       <HeroSection />
 
       {/* 02. Live System Telemetry Banner */}
@@ -27,6 +30,15 @@ export default async function Home() {
 
       {/* 04. Interactive Systems Topology & Skills Map */}
       <SystemsMap />
+
+      {/* 05. Experience & Career Trajectory Timeline */}
+      <ExperienceTimeline />
+
+      {/* 06. Research Papers & Technical Publications */}
+      <PublicationsSection />
+
+      {/* 07. Embedded AI Assistant Terminal */}
+      <AIAssistantEmbed />
     </div>
   );
 }

@@ -16,9 +16,9 @@ export default function Card({
   return (
     <div
       className={cn(
-        "rounded-xl bg-[hsl(220,14%,10%)]/75 backdrop-blur-md border border-[hsla(0,0%,100%,0.08)] shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] transition-all duration-300",
+        "rounded-xl bg-[#1A1512]/85 backdrop-blur-md border border-[hsla(30,15%,85%,0.08)] shadow-[0_8px_32px_0_rgba(0,0,0,0.5)] transition-all duration-300",
         hoverGlow &&
-          "hover:border-[hsla(185,85%,55%,0.35)] hover:bg-[hsl(220,12%,14%)]/85 hover:shadow-[0_12px_40px_rgba(0,0,0,0.45)]",
+          "hover:border-[hsla(45,80%,90%,0.25)] hover:bg-[#241E1A]/90 hover:shadow-[0_12px_40px_rgba(0,0,0,0.65)]",
         className
       )}
       {...props}

@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { Canvas, useFrame, extend } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { useEffect, useRef, useState } from "react";
+import { useTheme } from "@/components/layout/ThemeContext";
 
 extend({ ThreeLine: THREE.Line });
 
@@ -84,25 +85,37 @@ export default function NeuralTopology({ className = "" }: NeuralTopologyProps) 
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
+  let currentTheme = "dark";
+  try {
+    const themeContext = useTheme();
+    currentTheme = themeContext.theme;
+  } catch {
+    currentTheme = "dark";
+  }
+
   // Fallback static background for mobile/reduced motion
   if (isMobileOrReducedMotion) {
     return (
       <div
         className={`fixed inset-0 z-[-1] ${className}`}
         style={{
-          background: `
-            radial-gradient(circle at 20% 30%, hsl(220,14%,10%) 0%, transparent 40%),
-            radial-gradient(circle at 80% 70%, hsl(220,12%,14%) 0%, transparent 40%),
-            hsl(220,15%,7%)
+          background: currentTheme === "dark" ? `
+            radial-gradient(circle at 20% 30%, #1A1512 0%, transparent 45%),
+            radial-gradient(circle at 80% 70%, #241E1A 0%, transparent 45%),
+            #0B0806
+          ` : `
+            radial-gradient(circle at 20% 30%, #FFFFFF 0%, transparent 45%),
+            radial-gradient(circle at 80% 70%, #F0EBE1 0%, transparent 45%),
+            #F9F6F0
           `,
           backgroundAttachment: "fixed",
         }}
       >
-        {/* Subtle floating electric cyan particles for mobile */}
+        {/* Subtle floating warm cream & amber particles for mobile */}
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-[hsl(185,85%,55%)]/20 rounded-full animate-[drift_15s_linear_infinite]" />
-          <div className="absolute top-3/4 left-3/4 w-1.5 h-1.5 bg-[hsl(185,85%,55%)]/15 rounded-full animate-[drift_20s_linear_infinite_reverse]" />
-          <div className="absolute top-1/2 left-1/4 w-1 h-1 bg-[hsl(185,85%,55%)]/10 rounded-full animate-[drift_10s_linear_infinite]" />
+          <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-[#FCF1D0]/20 rounded-full animate-[drift_15s_linear_infinite]" />
+          <div className="absolute top-3/4 left-3/4 w-1.5 h-1.5 bg-[#C5A880]/20 rounded-full animate-[drift_20s_linear_infinite_reverse]" />
+          <div className="absolute top-1/2 left-1/4 w-1 h-1 bg-[#D4B595]/15 rounded-full animate-[drift_10s_linear_infinite]" />
           <style jsx>{`
             @keyframes drift {
               0% { transform: translate(0, 0) rotate(0deg); }
@@ -137,12 +150,14 @@ export default function NeuralTopology({ className = "" }: NeuralTopologyProps) 
           pointsRef={pointsRef}
           mouseRef={mouseRef}
           clockRef={clockRef}
+          theme={currentTheme}
         />
 
         {/* Connection Lines */}
         <NeuralLinks
           linesRef={linesRef}
           pointsRef={pointsRef}
+          theme={currentTheme}
         />
 
         {/* Controls (disabled for performance, but kept for potential debugging) */}
@@ -157,10 +172,12 @@ function NeuralPoints({
   pointsRef,
   mouseRef,
   clockRef,
+  theme = "dark",
 }: {
   pointsRef: React.RefObject<THREE.Points | null>;
   mouseRef: React.RefObject<{ x: number; y: number }>;
   clockRef: React.RefObject<THREE.Clock>;
+  theme?: string;
 }) {
   // Initialize mouse tracking is now in the outer function
 
@@ -226,8 +243,8 @@ function NeuralPoints({
       <pointsMaterial
         size={0.02}
         sizeAttenuation
-        color={new THREE.Color("hsl(185,85%,55%)")}
-        opacity={0.65}
+        color={new THREE.Color(theme === "dark" ? "#FCF1D0" : "#8C6D46")}
+        opacity={theme === "dark" ? 0.75 : 0.6}
         transparent
         depthWrite={false}
       />
@@ -239,16 +256,16 @@ function NeuralPoints({
 function NeuralLinks({
   linesRef,
   pointsRef,
+  theme = "dark",
 }: {
   linesRef: React.RefObject<THREE.Line | null>;
   pointsRef: React.RefObject<THREE.Points | null>;
+  theme?: string;
 }) {
   useFrame(() => {
     if (!linesRef.current || !pointsRef.current) return;
 
     // Update line positions based on point proximity
-    // This is simplified - in a full implementation you'd recalculate connections
-    // based on current point positions for a more dynamic effect
   });
 
   return (
@@ -293,8 +310,8 @@ function NeuralLinks({
       />
       </bufferGeometry>
       <lineBasicMaterial
-        color={new THREE.Color("hsl(185,85%,55%)")}
-        opacity={0.18}
+        color={new THREE.Color(theme === "dark" ? "#C5A880" : "#B59A78")}
+        opacity={theme === "dark" ? 0.16 : 0.22}
         transparent
         linewidth={1}
       />

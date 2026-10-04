@@ -1,18 +1,91 @@
 @import "tailwindcss";
 
+:root,
+.dark,
+[data-theme="dark"] {
+  --theme-bg-base: #0B0806;
+  --theme-bg-surface-1: #1A1512;
+  --theme-bg-surface-2: #241E1A;
+  --theme-accent-cream: #FCF1D0;
+  --theme-accent-amber: #D4B595;
+  --theme-accent-gold: #C5A880;
+  --theme-accent-teal: #C5A880;
+  --theme-accent-blue: #D4B595;
+  --theme-text-primary: #FDFBF7;
+  --theme-text-secondary: #C5BDB5;
+  --theme-text-muted: #8C827A;
+  --theme-border-subtle: hsla(30, 15%, 85%, 0.08);
+  --theme-border-hover: hsla(45, 80%, 90%, 0.25);
+  --theme-status-success: #78B887;
+
+  --color-bg-base: var(--theme-bg-base);
+  --color-bg-surface-1: var(--theme-bg-surface-1);
+  --color-bg-surface-2: var(--theme-bg-surface-2);
+  --color-accent-cream: var(--theme-accent-cream);
+  --color-accent-amber: var(--theme-accent-amber);
+  --color-accent-gold: var(--theme-accent-gold);
+  --color-accent-teal: var(--theme-accent-teal);
+  --color-accent-blue: var(--theme-accent-blue);
+  --color-text-primary: var(--theme-text-primary);
+  --color-text-secondary: var(--theme-text-secondary);
+  --color-text-muted: var(--theme-text-muted);
+  --color-border-subtle: var(--theme-border-subtle);
+  --color-border-hover: var(--theme-border-hover);
+  --color-status-success: var(--theme-status-success);
+
+  color-scheme: dark;
+}
+
+.light,
+[data-theme="light"] {
+  --theme-bg-base: #F9F6F0;
+  --theme-bg-surface-1: #FFFFFF;
+  --theme-bg-surface-2: #F0EBE1;
+  --theme-accent-cream: #1A1512;
+  --theme-accent-amber: #8C6D46;
+  --theme-accent-gold: #967246;
+  --theme-accent-teal: #8C6D46;
+  --theme-accent-blue: #8C6D46;
+  --theme-text-primary: #1A1512;
+  --theme-text-secondary: #5C524A;
+  --theme-text-muted: #8A7E73;
+  --theme-border-subtle: hsla(30, 20%, 30%, 0.12);
+  --theme-border-hover: hsla(30, 20%, 30%, 0.3);
+  --theme-status-success: #2E7D32;
+
+  --color-bg-base: var(--theme-bg-base);
+  --color-bg-surface-1: var(--theme-bg-surface-1);
+  --color-bg-surface-2: var(--theme-bg-surface-2);
+  --color-accent-cream: var(--theme-accent-cream);
+  --color-accent-amber: var(--theme-accent-amber);
+  --color-accent-gold: var(--theme-accent-gold);
+  --color-accent-teal: var(--theme-accent-teal);
+  --color-accent-blue: var(--theme-accent-blue);
+  --color-text-primary: var(--theme-text-primary);
+  --color-text-secondary: var(--theme-text-secondary);
+  --color-text-muted: var(--theme-text-muted);
+  --color-border-subtle: var(--theme-border-subtle);
+  --color-border-hover: var(--theme-border-hover);
+  --color-status-success: var(--theme-status-success);
+
+  color-scheme: light;
+}
+
 @theme {
-  --color-bg-base: hsl(220, 15%, 7%);
-  --color-bg-surface-1: hsl(220, 14%, 10%);
-  --color-bg-surface-2: hsl(220, 12%, 14%);
-  --color-accent-teal: hsl(185, 85%, 55%);
-  --color-accent-blue: hsl(217, 91%, 60%);
-  --color-accent-cream: #FCF1D0;
-  --color-text-primary: #f8fafc;
-  --color-text-secondary: #a0aec0;
-  --color-text-muted: #64748b;
-  --color-border-subtle: hsla(0, 0%, 100%, 0.08);
-  --color-border-hover: hsla(185, 85%, 55%, 0.3);
-  --color-status-success: hsl(142, 71%, 45%);
+  --color-bg-base: var(--theme-bg-base);
+  --color-bg-surface-1: var(--theme-bg-surface-1);
+  --color-bg-surface-2: var(--theme-bg-surface-2);
+  --color-accent-cream: var(--theme-accent-cream);
+  --color-accent-amber: var(--theme-accent-amber);
+  --color-accent-gold: var(--theme-accent-gold);
+  --color-accent-teal: var(--theme-accent-teal);
+  --color-accent-blue: var(--theme-accent-blue);
+  --color-text-primary: var(--theme-text-primary);
+  --color-text-secondary: var(--theme-text-secondary);
+  --color-text-muted: var(--theme-text-muted);
+  --color-border-subtle: var(--theme-border-subtle);
+  --color-border-hover: var(--theme-border-hover);
+  --color-status-success: var(--theme-status-success);
 }
 
 /* Base Body Styles */
@@ -20,14 +93,15 @@ body {
   background-color: var(--color-bg-base);
   color: var(--color-text-primary);
   overflow-x: hidden;
+  transition: background-color 300ms cubic-bezier(0.4, 0, 0.2, 1), color 300ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 ::selection {
-  background-color: #FCF1D0;
-  color: #0f1115;
+  background-color: var(--color-accent-cream);
+  color: var(--color-bg-base);
 }
 
-/* Custom Obsidian Scrollbar */
+/* Custom Luxury Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -38,12 +112,13 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(220, 12%, 20%);
+  background: var(--color-bg-surface-2);
   border-radius: 3px;
+  border: 1px solid var(--color-border-subtle);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(185, 85%, 55%, 0.4);
+  background: var(--color-accent-gold);
 }
 
 /* Telemetry Marquee Animation */
@@ -64,4 +139,137 @@ body {
 
 .animate-ticker:hover {
   animation-play-state: paused;
+}
+
+/* Global Smooth Theme Transitions */
+header,
+footer,
+nav,
+article,
+section,
+.transition-theme {
+  transition: background-color 300ms cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 300ms cubic-bezier(0.4, 0, 0.2, 1),
+              color 300ms cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Light Theme Overrides for Warm Minimalist Luxury Aesthetic */
+.light body {
+  background-color: #F9F6F0 !important;
+  color: #1A1512 !important;
+}
+
+.light header {
+  background-color: rgba(249, 246, 240, 0.88) !important;
+  border-bottom-color: hsla(30, 20%, 30%, 0.12) !important;
+}
+
+.light footer {
+  background-color: #F0EBE1 !important;
+  border-top-color: hsla(30, 20%, 30%, 0.12) !important;
+}
+
+/* Card surfaces */
+.light .bg-\[\#1A1512\]\/98,
+.light .bg-\[\#1A1512\]\/95,
+.light .bg-\[\#1A1512\]\/90,
+.light .bg-\[\#1A1512\]\/85,
+.light .bg-\[\#1A1512\]\/80,
+.light .bg-\[\#1A1512\]\/75,
+.light .bg-\[\#1A1512\]\/70,
+.light .bg-\[\#1A1512\]\/60,
+.light .bg-\[\#1A1512\] {
+  background-color: #FFFFFF !important;
+  box-shadow: 0 4px 20px rgba(26, 21, 18, 0.04) !important;
+}
+
+.light .hover\:bg-\[\#241E1A\]\/90:hover,
+.light .hover\:bg-\[\#241E1A\]\/85:hover,
+.light .hover\:bg-\[\#241E1A\]\/80:hover,
+.light .hover\:bg-\[\#241E1A\]\/75:hover,
+.light .hover\:bg-\[\#241E1A\]\/70:hover,
+.light .hover\:bg-\[\#241E1A\]:hover {
+  background-color: #F5EFE6 !important;
+}
+
+.light .bg-\[\#0B0806\]\/90,
+.light .bg-\[\#0B0806\]\/85,
+.light .bg-\[\#0B0806\]\/80,
+.light .bg-\[\#0B0806\] {
+  background-color: #F0EBE1 !important;
+}
+
+.light .bg-\[\#241E1A\] {
+  background-color: #EAE3D6 !important;
+}
+
+/* Typography tokens in light mode */
+.light .text-\[\#FDFBF7\] {
+  color: #1A1512 !important;
+}
+
+.light .text-\[\#C5BDB5\] {
+  color: #5C524A !important;
+}
+
+.light .text-\[\#8C827A\] {
+  color: #7A6F65 !important;
+}
+
+.light .text-\[\#FCF1D0\] {
+  color: #8C6D46 !important;
+}
+
+.light .text-\[\#D4B595\] {
+  color: #8C6D46 !important;
+}
+
+/* Border overrides */
+.light .border-\[hsla\(30\,15\%\,85\%\,0\.08\)\] {
+  border-color: hsla(30, 20%, 30%, 0.12) !important;
+}
+
+.light .border-\[hsla\(30\,15\%\,85\%\,0\.06\)\] {
+  border-color: hsla(30, 20%, 30%, 0.08) !important;
+}
+
+.light .border-\[hsla\(30\,15\%\,85\%\,0\.12\)\] {
+  border-color: hsla(30, 20%, 30%, 0.15) !important;
+}
+
+.light .border-\[hsla\(30\,15\%\,85\%\,0\.15\)\] {
+  border-color: hsla(30, 20%, 30%, 0.18) !important;
+}
+
+.light .border-\[\#FCF1D0\]\/30,
+.light .border-\[\#FCF1D0\]\/35,
+.light .border-\[\#FCF1D0\]\/40,
+.light .border-\[\#FCF1D0\]\/60 {
+  border-color: rgba(140, 109, 70, 0.35) !important;
+}
+
+/* Light mode primary button: Deep espresso contrast with warm cream text */
+.light .bg-\[\#FCF1D0\] {
+  background-color: #1A1512 !important;
+  color: #FCF1D0 !important;
+}
+
+.light .bg-\[\#FCF1D0\]:hover {
+  background-color: #2E2520 !important;
+  color: #FFFFFF !important;
+}
+
+/* Light mode badges */
+.light .bg-\[\#FCF1D0\]\/10,
+.light .bg-\[\#FCF1D0\]\/15 {
+  background-color: rgba(140, 109, 70, 0.1) !important;
+  color: #8C6D46 !important;
+  border-color: rgba(140, 109, 70, 0.25) !important;
+}
+
+.light .bg-\[\#D4B595\]\/15 {
+  background-color: rgba(140, 109, 70, 0.1) !important;
+  color: #8C6D46 !important;
+  border-color: rgba(140, 109, 70, 0.25) !important;
 }

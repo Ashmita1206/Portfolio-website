@@ -27,13 +27,13 @@ export default function Button({
 
   const variantClasses = {
     primary:
-      "bg-[#FCF1D0] text-[#0f1115] font-semibold shadow-[0_0_24px_rgba(252,241,208,0.25)] hover:bg-white hover:shadow-[0_0_36px_rgba(252,241,208,0.45)] active:scale-[0.98]",
+      "bg-[#FCF1D0] text-[#0B0806] font-semibold shadow-[0_0_24px_rgba(252,241,208,0.25)] hover:bg-[#fff9e6] hover:shadow-[0_0_36px_rgba(252,241,208,0.45)] active:scale-[0.98]",
     secondary:
-      "bg-[hsl(220,12%,14%)]/70 text-[hsl(210,20%,98%)] border border-[hsla(0,0%,100%,0.08)] hover:bg-[hsl(220,12%,14%)] hover:border-[hsl(185,85%,55%)]/40 hover:text-[hsl(185,85%,55%)] active:scale-[0.98]",
+      "bg-[#1A1512]/90 text-[#FDFBF7] border border-[hsla(30,15%,85%,0.12)] hover:bg-[#241E1A] hover:border-[#FCF1D0]/40 hover:text-[#FCF1D0] active:scale-[0.98]",
     ghost:
-      "text-[hsl(210,20%,98%)]/80 hover:text-[hsl(185,85%,55%)] hover:bg-[hsl(220,12%,14%)]/40 active:scale-[0.98]",
+      "text-[#C5BDB5] hover:text-[#FCF1D0] hover:bg-[#241E1A]/60 active:scale-[0.98]",
     outline:
-      "border border-[hsl(185,85%,55%)]/40 text-[hsl(185,85%,55%)] hover:bg-[hsl(185,85%,55%)]/10 hover:border-[hsl(185,85%,55%)] active:scale-[0.98]",
+      "border border-[#D4B595]/40 text-[#FCF1D0] hover:bg-[#FCF1D0]/10 hover:border-[#FCF1D0] active:scale-[0.98]",
   };
 
   return (

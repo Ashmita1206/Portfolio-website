@@ -3,6 +3,7 @@
 import { useEffect, useState, ReactNode } from 'react';
 import Lenis from 'lenis';
 import { CommandMenuProvider } from './CommandMenuContext';
+import { ThemeProvider } from './ThemeContext';
 
 // Lenis smooth scroll wrapper that respects prefers-reduced-motion
 export function LenisWrapper({ children }: { children: ReactNode }) {
@@ -45,7 +46,11 @@ export function LenisWrapper({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  return <CommandMenuProvider>{children}</CommandMenuProvider>;
+  return (
+    <ThemeProvider>
+      <CommandMenuProvider>{children}</CommandMenuProvider>
+    </ThemeProvider>
+  );
 }
 
-export { CommandMenuProvider };
+export { CommandMenuProvider, ThemeProvider };
