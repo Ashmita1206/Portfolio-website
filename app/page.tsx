@@ -4,14 +4,15 @@ import SystemTelemetryBanner from "@/components/home/SystemTelemetryBanner";
 import FlagshipProjectsShowcase from "@/components/home/FlagshipProjectsShowcase";
 import SystemsMap from "@/components/home/SystemsMap";
 import ExperienceTimeline from "@/components/home/ExperienceTimeline";
+import HonorsSection from "@/components/home/HonorsSection";
 import PublicationsSection from "@/components/home/PublicationsSection";
 import AIAssistantEmbed from "@/components/home/AIAssistantEmbed";
 import { getFeaturedProjects } from "@/lib/projects";
 
 export const metadata = {
-  title: "Ashmita Goyal | AI/ML Engineer & Systems Architect",
+  title: "Ashmita Goyal | AI/ML Engineer & Systems Builder",
   description:
-    "Engineering autonomous agent swarms, multimodal RAG pipelines, and high-performance intelligent interfaces with deterministic latency and verifiable safety bounds.",
+    "Data Science at DSEU (CGPA 9.31), AI/ML at C-DOT and NSUT CoE in AI. Building speech intelligence with Faster-Whisper, Qwen, and full-stack systems.",
 };
 
 export default async function Home() {
@@ -34,11 +35,15 @@ export default async function Home() {
       {/* 05. Experience & Career Trajectory Timeline */}
       <ExperienceTimeline />
 
-      {/* 06. Research Papers & Technical Publications */}
+      {/* 06. Academic Excellence, Podiums & Leadership */}
+      <HonorsSection />
+
+      {/* 07. Research Papers & Technical Publications */}
       <PublicationsSection />
 
-      {/* 07. Embedded AI Assistant Terminal */}
+      {/* 08. Embedded AI Assistant Terminal */}
       <AIAssistantEmbed />
     </div>
   );
 }
+

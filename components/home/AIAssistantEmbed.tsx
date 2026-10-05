@@ -44,53 +44,49 @@ interface PreloadedQuery {
 
 const PRELOADED_QUERIES: PreloadedQuery[] = [
   {
-    chip: "LangGraph & Swarms",
-    query: "What is Ashmita's experience with LangGraph and autonomous multi-agent swarms?",
+    chip: "Buddy Voice Assistant",
+    query: "What is Buddy Voice Assistant and how does it work?",
     answer:
-      "Ashmita architected a decentralized multi-agent coordination protocol scaling to 250+ concurrent agents. Using LangGraph DAG compilation paired with Redis Streams blackboards, she engineered formal Byzantine rollback gates that eliminated cyclic hallucination cascades and reduced token overhead by 42%.",
+      "Buddy is a voice-first assistant combining speech interaction, contextual document retrieval, and desktop/browser automation. It integrates Faster-Whisper for low-latency ASR, local Qwen LLM for intent reasoning, Sentence Transformers + ChromaDB for vector retrieval, and Linux systemd automation scripts.",
     deepLinks: [
       {
-        label: "Autonomous Swarm Case Study",
-        url: "/projects/agent-swarm-orchestrator",
+        label: "Buddy Assistant Case Study",
+        url: "/projects/buddy-intelligent-voice",
       },
     ],
   },
   {
-    chip: "Sub-150ms Voice RAG",
-    query: "How did Ashmita achieve sub-150ms latency in multimodal voice RAG?",
+    chip: "C-DOT & NSUT Internships",
+    query: "What are Ashmita's industry and research internship experiences?",
     answer:
-      "Ashmita built a zero-copy streaming audio pipeline integrating Whisper ASR with speculative cross-attention decoders and Qdrant HNSW vector retrieval. By chunking audio into 60ms sliding windows and utilizing custom Go streaming bridges over UDP/WebRTC, the system achieved a verified p95 latency of 138ms.",
+      "Ashmita was an AI/ML Intern at C-DOT (Jun–Aug 2026), where she engineered modular speech-processing and LLM inference pipelines with Qwen and Whisper/Faster-Whisper, automated Linux backend log rotation, and built an Angular task-management app. Previously, she was an AI/ML Research Intern at NSUT (Jun–Aug 2025) in the Centre of Excellence in AI, focusing on AI security, adversarial robustness, and secure ML systems.",
     deepLinks: [
       {
-        label: "Multimodal Voice RAG Case Study",
-        url: "/projects/multimodal-rag-engine",
+        label: "Experience & Credentials",
+        url: "/about",
       },
     ],
   },
   {
-    chip: "Distributed ML & Ray",
-    query: "What distributed ML infrastructure and evaluation frameworks has she built?",
+    chip: "Education & CGPA",
+    query: "What is Ashmita's educational background and academic score?",
     answer:
-      "She engineered an elastic evaluation harness spanning 64x H100 GPUs using Ray Core and vLLM. The platform continuously stress-tested frontier LLM checkpoints against 50,000+ adversarial and safety vectors at 4.8M tokens/sec throughput with sub-1.5s automatic worker failover.",
+      "Ashmita is pursuing her B.Tech in Data Science at Delhi Skill and Entrepreneurship University (DSEU, 2024–2028) with an exceptional CGPA of 9.31 / 10. She completed her CBSE Senior Secondary education from Sachdeva Public School, Pitampura.",
     deepLinks: [
       {
-        label: "Distributed ML Eval Pipeline",
-        url: "/projects/distributed-eval-pipeline",
+        label: "Academic Education Profile",
+        url: "/about",
       },
     ],
   },
   {
-    chip: "Availability & Location",
-    query: "What are Ashmita's availability and location preferences?",
+    chip: "Hackathon Honors & Podiums",
+    query: "What major hackathons and achievements has Ashmita won?",
     answer:
-      "Ashmita is open to Senior/Lead AI Systems Engineering roles, Machine Learning Systems Architecture positions, and Frontier AI Research opportunities. She is based in the United States and available for in-person roles in San Francisco / Bay Area, Seattle, or remote arrangements.",
+      "Ashmita won 3rd Place at Cognizance'25 (IIT Roorkee Tech Fest) and 5th Place in Dev-Delight Hack (among 1,000+ developers). She is also a National Finalist at Odoo Hackathon (FundGuard), HackSmart (VoltGuard), and Ascendant Agents NSUT (Buddy). She is a contributor to GSSoC & SSoC (2025) and Project Admin for StackIt (2026).",
     deepLinks: [
       {
-        label: "Download Resume PDF",
-        url: "/Ashmita_Goyal_Resume.pdf",
-      },
-      {
-        label: "Engineering Philosophy & Bio",
+        label: "Honors & Achievements",
         url: "/about",
       },
     ],
@@ -102,7 +98,7 @@ export default function AIAssistantEmbed() {
     {
       id: "initial-0",
       sender: "assistant",
-      text: "Hello! I am Ashmita's portfolio AI system assistant, indexed on her engineering case studies, research preprints, technical architecture specifications, and career trajectory. How can I assist your evaluation today?",
+      text: "Hello! I am Ashmita's portfolio AI system assistant, indexed on her engineering case studies, research work at NSUT CoE in AI, C-DOT internship, and academic credentials (9.31 CGPA). How can I assist your evaluation today?",
       timestamp: "12:00:01",
       telemetry: {
         latency: "12ms",
@@ -111,7 +107,7 @@ export default function AIAssistantEmbed() {
       },
       deepLinks: [
         {
-          label: "View Flagship Projects",
+          label: "View Projects Showcase",
           url: "/projects",
         },
       ],
@@ -173,20 +169,21 @@ export default function AIAssistantEmbed() {
         ];
       } else if (
         query.toLowerCase().includes("python") ||
-        query.toLowerCase().includes("pytorch") ||
+        query.toLowerCase().includes("skills") ||
         query.toLowerCase().includes("stack") ||
         query.toLowerCase().includes("technologies")
       ) {
         responseText =
-          "Ashmita's primary technical stack includes PyTorch, CUDA, Ray, vLLM, LangGraph, Redis Streams, FastAPI, Qdrant, Docker, Kubernetes, Next.js 16, TypeScript, and Three.js/WebGL.";
+          "Ashmita's core stack includes Python, C, C++, SQL (Working Knowledge: Java, JS). In AI/ML: Scikit-learn, TensorFlow, Whisper/Faster-Whisper, Qwen, LangChain, ChromaDB. Web & Backend: HTML, CSS, React, Flask, FastAPI, Node.js. Tools & DBs: MySQL, PostgreSQL, MongoDB, Git, GitHub, Linux, Docker.";
         links = [
           { label: "Systems Architecture Map", url: "#systems-map" },
+          { label: "Skills Matrix & Coursework", url: "/about" },
         ];
       } else {
         responseText =
-          "Based on Ashmita's portfolio records, she specializes in autonomous agent swarms, multimodal speech-to-speech RAG pipelines, and distributed ML inference evaluation clusters. Feel free to explore her case studies or download her resume for specific details.";
+          "Ashmita specializes in speech intelligence, local LLM pipelines, AI security research, and full-stack software systems. Her featured projects include Buddy Voice Assistant, HealthSphere, and Money Mentor. Explore her case studies or download her resume for verified details.";
         links = [
-          { label: "Flagship Case Studies", url: "/projects" },
+          { label: "Featured Case Studies", url: "/projects" },
           { label: "Download Resume PDF", url: "/Ashmita_Goyal_Resume.pdf" },
         ];
       }

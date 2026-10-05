@@ -98,7 +98,7 @@ export default function CommandMenu() {
             className="flex items-center gap-3 rounded-lg px-3 py-2 text-xs text-[#FDFBF7] cursor-pointer select-none data-[selected=true]:bg-[#241E1A] data-[selected=true]:text-[#FCF1D0] transition-colors"
           >
             <User className="h-4 w-4" />
-            <span className="flex-1 font-medium">Experience & Systems Philosophy</span>
+            <span className="flex-1 font-medium">Experience, Education & Credentials</span>
             <span className="text-[10px] font-mono text-[#8C827A]">/about</span>
           </CommandItem>
 

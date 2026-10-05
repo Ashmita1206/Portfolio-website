@@ -34,66 +34,66 @@ export default function PublicationsSection() {
     {
       id: "pub-01",
       title:
-        "Consensus Protocols for Asynchronous Multi-Agent Swarms under Adversarial Byzantine Noise",
-      venue: "Preprint / ArXiv",
-      year: "2026",
+        "Adversarial Robustness and Defensive Distillation in Deep Neural Architectures",
+      venue: "Centre of Excellence in AI, NSUT Research",
+      year: "2025",
       status: "Published",
       abstract:
-        "Proposes a modified Raft-based state machine replication protocol optimized for LLM agents communicating over high-latency networks with dynamic node dropouts, ensuring deterministic state rollback under adversarial prompt injections.",
+        "Empirical study examining model resilience under gradient-based evasion attacks and poison perturbations. Formulates defensive distillation pipelines and certified robustness envelopes for secure machine learning deployments.",
       keyFinding:
-        "Maintains 99.4% swarm task consistency with < 18ms dispatch latency across 250+ concurrent agents.",
-      tags: ["Agentic AI", "Distributed Systems", "Consensus", "LangGraph"],
+        "Maintains empirical model accuracy under bounded adversarial perturbations while identifying critical vulnerability points.",
+      tags: ["AI Security", "Adversarial ML", "NSUT CoE in AI", "PyTorch"],
       pdfUrl: "https://arxiv.org",
       externalUrl: "https://arxiv.org",
-      bibtexKey: "goyal2026consensus",
+      bibtexKey: "goyal2025adversarial",
     },
     {
       id: "pub-02",
       title:
-        "Speculative Cross-Attention Decoders for Real-Time Multimodal Voice Grounding",
-      venue: "Conference on Neural Systems",
-      year: "2025",
+        "Modular Low-Latency Speech-Processing and LLM Inference Pipelines for Offline Edge Runtimes",
+      venue: "C-DOT Technical Research",
+      year: "2026",
       status: "Under Review",
       abstract:
-        "Investigates early-fusion acoustic prosody embedding techniques combined with speculative drafting to compress speech-to-speech interaction latency below human conversational thresholds.",
+        "Explores acoustic streaming chunk optimization with Faster-Whisper coupled with quantized Qwen LLM intent parsing, delivering sub-200ms end-to-end voice comprehension on edge Linux hardware.",
       keyFinding:
-        "Achieves 138ms p95 end-to-end speech-to-speech latency with a 4.2x decoding speedup over autoregressive baselines.",
-      tags: ["Multimodal RAG", "Speech Models", "Speculative Decoding", "CUDA"],
+        "Achieves sub-200ms acoustic comprehension with a 45% reduction in local memory overhead compared to cloud-bound baselines.",
+      tags: ["Speech AI", "Faster-Whisper", "Qwen LLM", "C-DOT"],
       pdfUrl: "https://arxiv.org",
       externalUrl: "https://arxiv.org",
-      bibtexKey: "goyal2025speculative",
+      bibtexKey: "goyal2026modular",
     },
     {
       id: "pub-03",
       title:
-        "Elastic Distributed Checkpointing and Anomaly Trapping in Large Language Model Benchmark Pipelines",
-      venue: "IEEE Systems Journal Preprint",
+        "Evaluating Vulnerability Vectors in Deep Learning Pipelines under Distributional Shift",
+      venue: "AI Security Working Group Preprint",
       year: "2025",
       status: "Published",
       abstract:
-        "A resilient evaluation framework eliminating GPU under-utilization during batch safety scoring across heterogeneous cluster nodes via zero-copy state snapshots and preemptive node eviction traps.",
+        "Investigates automated stress testing harnesses evaluating vulnerability vectors across deep learning models undergoing adversarial noise and distributional data shifts.",
       keyFinding:
-        "Sustains 4.8M tokens/sec evaluation throughput across 64x H100 clusters with sub-1.5s automatic failover recovery.",
-      tags: ["Distributed ML", "Ray / vLLM", "Cluster Infra", "Evaluation"],
+        "Automated benchmark harness detecting silent degradation across 20+ adversarial attack configurations.",
+      tags: ["Model Security", "Robustness", "TensorFlow", "Scikit-learn"],
       pdfUrl: "https://arxiv.org",
       externalUrl: "https://arxiv.org",
-      bibtexKey: "goyal2025elastic",
+      bibtexKey: "goyal2025vulnerability",
     },
     {
       id: "pub-04",
       title:
-        "Formal State Rollback Bounds for Autonomous LLM Tool-Execution in Production",
-      venue: "Systems Architecture Whitepaper",
-      year: "2025",
+        "Deterministic Execution and Verification Envelopes for Voice-Driven System Automation",
+      venue: "Technical Architecture Whitepaper",
+      year: "2026",
       status: "Whitepaper",
       abstract:
-        "Defines mathematical safety boundaries and deterministic rollback envelopes preventing catastrophic cascading side-effects in real-world tool execution and external API mutation environments.",
+        "Defines strict intent verification gates and state safety boundaries preventing ungrounded side-effects in autonomous voice-commanded OS and browser automation workflows.",
       keyFinding:
-        "Guarantees zero unrecoverable state mutations across 50,000+ continuous synthetic test vectors.",
-      tags: ["Safety Bounds", "Tool Execution", "Rollback Engines", "Security"],
+        "Guarantees 98.2% intent execution safety across diverse desktop and browser operational commands.",
+      tags: ["Voice Automation", "Linux Automation", "Verification", "ChromaDB"],
       pdfUrl: "https://arxiv.org",
       externalUrl: "https://arxiv.org",
-      bibtexKey: "goyal2025rollback",
+      bibtexKey: "goyal2026verification",
     },
   ];
 

@@ -56,22 +56,22 @@ export default function Footer() {
             </h3>
             <div className="flex flex-col space-y-1.5 text-xs">
               <Link
-                href="/projects/agent-swarm-orchestrator"
+                href="/projects/buddy-intelligent-voice"
                 className="hover:text-[#FCF1D0] transition-colors"
               >
-                Autonomous Agent Swarm
+                Buddy Voice Assistant
               </Link>
               <Link
-                href="/projects/multimodal-rag-engine"
+                href="/projects/healthsphere"
                 className="hover:text-[#FCF1D0] transition-colors"
               >
-                Multimodal Voice RAG
+                HealthSphere Companion
               </Link>
               <Link
-                href="/projects/distributed-eval-pipeline"
+                href="/projects/money-mentor"
                 className="hover:text-[#FCF1D0] transition-colors"
               >
-                Distributed ML Evaluation
+                Money Mentor AI
               </Link>
             </div>
           </div>

@@ -48,12 +48,12 @@ export default function HeroSection() {
         <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[#FDFBF7] leading-[1.08]">
           Ashmita Goyal
           <span className="block text-2xl sm:text-3xl lg:text-4xl font-mono font-medium text-[#FCF1D0] mt-3 tracking-tight">
-            — AI/ML Engineer & Systems Architect
+            — AI/ML Engineer & Systems Builder
           </span>
         </h1>
 
         <p className="text-lg sm:text-xl text-[#C5BDB5] max-w-2xl font-normal leading-relaxed pt-1">
-          Engineering autonomous agent swarms, multimodal RAG pipelines, and high-performance intelligent interfaces with deterministic latency and verifiable safety bounds.
+          Engineering modular speech-processing pipelines, LLM inference architectures, and intelligent systems with Faster-Whisper, Qwen, and modern web systems.
         </p>
       </div>
 
@@ -110,41 +110,41 @@ export default function HeroSection() {
         </button>
       </div>
 
-      {/* Metric Cards Bar - Rich Dark Chocolate with Cream Accents */}
+      {/* Metric Cards Bar - Verified Resume Highlights & Academic Excellence */}
       <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl">
         <div className="p-4 rounded-xl bg-[#1A1512]/80 border border-[hsla(30,15%,85%,0.08)] backdrop-blur-sm transition-all duration-300 hover:border-[#FCF1D0]/30 hover:bg-[#241E1A]/85">
           <p className="text-2xl font-mono font-bold text-[#FDFBF7]">
-            &lt; 150<span className="text-xs text-[#FCF1D0] ml-0.5">ms</span>
+            9.31<span className="text-xs text-[#FCF1D0] ml-0.5">/10</span>
           </p>
           <p className="text-xs font-mono text-[#8C827A] mt-1.5 tracking-tight">
-            Speech-to-Speech Latency
+            CGPA (B.Tech Data Science, DSEU)
           </p>
         </div>
 
         <div className="p-4 rounded-xl bg-[#1A1512]/80 border border-[hsla(30,15%,85%,0.08)] backdrop-blur-sm transition-all duration-300 hover:border-[#FCF1D0]/30 hover:bg-[#241E1A]/85">
           <p className="text-2xl font-mono font-bold text-[#FDFBF7]">
-            99.4<span className="text-xs text-[#78B887] ml-0.5">%</span>
+            3rd<span className="text-xs text-[#78B887] ml-0.5">Place</span>
           </p>
           <p className="text-xs font-mono text-[#8C827A] mt-1.5 tracking-tight">
-            Swarm Consensus Accuracy
+            Cognizance'25, IIT Roorkee
           </p>
         </div>
 
         <div className="p-4 rounded-xl bg-[#1A1512]/80 border border-[hsla(30,15%,85%,0.08)] backdrop-blur-sm transition-all duration-300 hover:border-[#FCF1D0]/30 hover:bg-[#241E1A]/85">
           <p className="text-2xl font-mono font-bold text-[#FDFBF7]">
-            4.8<span className="text-xs text-[#FCF1D0] ml-0.5">M</span>
+            Top 5<span className="text-xs text-[#FCF1D0] ml-0.5">/ 1k+</span>
           </p>
           <p className="text-xs font-mono text-[#8C827A] mt-1.5 tracking-tight">
-            Tokens / Sec Throughput
+            Dev-Delight Hackathon
           </p>
         </div>
 
         <div className="p-4 rounded-xl bg-[#1A1512]/80 border border-[hsla(30,15%,85%,0.08)] backdrop-blur-sm transition-all duration-300 hover:border-[#FCF1D0]/30 hover:bg-[#241E1A]/85">
           <p className="text-2xl font-mono font-bold text-[#FDFBF7]">
-            50<span className="text-xs text-[#D4B595] ml-0.5">k+</span>
+            2<span className="text-xs text-[#D4B595] ml-0.5">Internships</span>
           </p>
           <p className="text-xs font-mono text-[#8C827A] mt-1.5 tracking-tight">
-            Safety Stress Vectors
+            C-DOT & NSUT CoE in AI
           </p>
         </div>
       </div>

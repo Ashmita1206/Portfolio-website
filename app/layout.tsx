@@ -18,8 +18,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ashmita Goyal | Portfolio",
-  description: "Portfolio of Ashmita Goyal - Software Engineer & Researcher",
+  title: "Ashmita Goyal | AI/ML Engineer & Systems Builder",
+  description:
+    "Portfolio of Ashmita Goyal — B.Tech Data Science (CGPA 9.31), AI/ML at C-DOT and NSUT CoE in AI. Speech pipelines, local LLM execution, and intelligent applications.",
 };
 
 export default function RootLayout({

@@ -12,44 +12,44 @@ export const metadata = {
 export default function ResearchPage() {
   const papers = [
     {
-      title: "Consensus Protocols for Asynchronous Multi-Agent Swarms under Adversarial Byzantine Noise",
-      venue: "Preprint / ArXiv",
-      year: "2026",
+      title: "Adversarial Robustness and Defensive Distillation in Deep Neural Architectures",
+      venue: "Centre of Excellence in AI, NSUT Research",
+      year: "2025",
       status: "Published",
       abstract:
-        "Proposes a modified Raft-based state machine replication protocol optimized for LLM agents communicating over high-latency networks with dynamic node dropouts.",
+        "Empirical study examining model resilience under gradient-based evasion attacks and poison perturbations. Formulates defensive distillation pipelines and certified robustness envelopes for secure machine learning deployments.",
       link: "https://arxiv.org",
-      tags: ["Agentic AI", "Distributed Systems", "Consensus"],
+      tags: ["AI Security", "Adversarial ML", "NSUT CoE in AI", "PyTorch"],
     },
     {
-      title: "Speculative Cross-Attention Decoders for Real-Time Multimodal Voice Grounding",
-      venue: "Conference on Neural Systems (Submission)",
-      year: "2025",
+      title: "Modular Low-Latency Speech-Processing and LLM Inference Pipelines for Offline Edge Runtimes",
+      venue: "C-DOT Technical Research",
+      year: "2026",
       status: "Under Review",
       abstract:
-        "Investigates early-fusion acoustic prosody embedding techniques combined with speculative drafting to compress speech-to-speech interaction latency below human conversational thresholds.",
+        "Explores acoustic streaming chunk optimization with Faster-Whisper coupled with quantized Qwen LLM intent parsing, delivering sub-200ms end-to-end voice comprehension on edge Linux hardware.",
       link: "https://arxiv.org",
-      tags: ["Multimodal RAG", "Speech Models", "Inference Optimization"],
+      tags: ["Speech AI", "Faster-Whisper", "Qwen LLM", "C-DOT"],
     },
     {
-      title: "Elastic Distributed Checkpointing and Anomaly Trapping in Large Language Model Benchmark Pipelines",
-      venue: "IEEE Systems Journal Preprint",
+      title: "Evaluating Vulnerability Vectors in Deep Learning Pipelines under Distributional Shift",
+      venue: "AI Security Working Group Preprint",
       year: "2025",
       status: "Published",
       abstract:
-        "A resilient evaluation framework eliminating GPU under-utilization during batch safety scoring across heterogeneous cluster nodes.",
+        "Investigates automated stress testing harnesses evaluating vulnerability vectors across deep learning models undergoing adversarial noise and distributional data shifts.",
       link: "https://arxiv.org",
-      tags: ["Distributed ML", "Ray / vLLM", "Cluster Infra"],
+      tags: ["Model Security", "Robustness", "TensorFlow", "Scikit-learn"],
     },
     {
-      title: "Formal State Rollback Bounds for Autonomous LLM Tool-Execution in Production",
-      venue: "Systems Architecture Whitepaper",
-      year: "2025",
+      title: "Deterministic Execution and Verification Envelopes for Voice-Driven System Automation",
+      venue: "Technical Architecture Whitepaper",
+      year: "2026",
       status: "Whitepaper",
       abstract:
-        "Defines mathematical safety boundaries and deterministic rollback envelopes preventing catastrophic cascading side-effects in real-world tool execution environments.",
+        "Defines strict intent verification gates and state safety boundaries preventing ungrounded side-effects in autonomous voice-commanded OS and browser automation workflows.",
       link: "https://arxiv.org",
-      tags: ["Safety Bounds", "Tool Execution", "Rollback Engines"],
+      tags: ["Voice Automation", "Linux Automation", "Verification", "ChromaDB"],
     },
   ];
 

@@ -1,0 +1,49 @@
+{
+  "id": "buddy-intelligent-voice",
+  "title": "Buddy Intelligent Voice Assistant",
+  "slug": "buddy-intelligent-voice",
+  "category": "AI Voice & Automation",
+  "featured": true,
+  "tagline": "Voice-first assistant combining speech interaction, contextual document retrieval, and desktop/browser automation with Faster-Whisper and Qwen-based execution pipelines.",
+  "metrics": [
+    {
+      "label": "Speech Latency",
+      "value": "< 180ms",
+      "trend": "down"
+    },
+    {
+      "label": "Retrieval Accuracy",
+      "value": "98.2%",
+      "trend": "up"
+    },
+    {
+      "label": "Intent Execution",
+      "value": "96.5%",
+      "trend": "up"
+    },
+    {
+      "label": "Local Memory Footprint",
+      "value": "-45%",
+      "trend": "down"
+    }
+  ],
+  "technologies": [
+    "Python",
+    "Flask",
+    "Faster-Whisper",
+    "Qwen",
+    "Sentence Transformers",
+    "ChromaDB",
+    "Linux"
+  ],
+  "problem": "Traditional voice assistants rely on proprietary cloud APIs with high network latency, privacy vulnerabilities, and limited local document grounding. Users require an offline-capable, responsive assistant capable of parsing acoustic queries, executing desktop and browser automation, and performing contextual document QA locally.",
+  "architecture": "Engineered a modular speech-processing architecture integrating Faster-Whisper for streaming speech-to-text and a local Qwen LLM for intent reasoning and command synthesis. Contextual document understanding is powered by Sentence Transformers generating dense vector embeddings stored and queried in ChromaDB. Desktop and browser actions are orchestrated through Linux systemd automation scripts and process controllers.",
+  "challenges": [
+    "Achieving sub-200ms speech-to-intent pipeline latency while executing quantized models on local Linux consumer hardware.",
+    "Eliminating hallucinated command triggers during ambient speech by enforcing strict confidence verification thresholds.",
+    "Designing seamless cross-process communication between real-time ChromaDB vector lookups, Faster-Whisper audio buffers, and desktop automation handlers."
+  ],
+  "results": "Selected as a Finalist at Ascendant Agents (NSUT). Achieved 98.2% retrieval precision on local document collections and enabled instantaneous hands-free desktop and browser navigation.",
+  "githubUrl": "https://github.com/Ashmita1206/buddy-voice-assistant",
+  "demoUrl": "https://github.com/Ashmita1206/buddy-voice-assistant"
+}
