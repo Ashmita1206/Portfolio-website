@@ -20,24 +20,24 @@ export default async function ProjectsPage() {
       <div className="mb-8">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-xs font-mono text-[#8C827A] hover:text-[#FCF1D0] transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-mono text-[#9E8E92] hover:text-[#C98CA2] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Back to System Overview
         </Link>
       </div>
 
       {/* Header */}
-      <div className="border-b border-[hsla(30,15%,85%,0.08)] pb-8 mb-12">
+      <div className="border-b border-[hsla(340,20%,80%,0.1)] pb-8 mb-12">
         <div className="flex items-center gap-2 mb-3">
-          <span className="h-2 w-2 rounded-full bg-[#FCF1D0] shadow-[0_0_8px_rgba(252,241,208,0.5)]"></span>
-          <span className="font-mono text-xs text-[#D4B595] tracking-wider uppercase">
+          <span className="h-2 w-2 rounded-full bg-[#C98CA2] shadow-[0_0_8px_rgba(201,140,162,0.6)]"></span>
+          <span className="font-mono text-xs text-[#C98CA2] tracking-wider uppercase">
             // ALL ARCHITECTURES & SYSTEMS
           </span>
         </div>
         <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#FDFBF7]">
           Engineering Case Studies
         </h1>
-        <p className="mt-3 text-[#C5BDB5] text-base max-w-3xl leading-relaxed">
+        <p className="mt-3 text-[#D0C5C0] text-base max-w-3xl leading-relaxed">
           Comprehensive technical deep dives featuring problem formulations, architectural diagrams, benchmark latency distributions, and verifiable production metrics.
         </p>
       </div>
@@ -47,30 +47,30 @@ export default async function ProjectsPage() {
         {projects.map((project, idx) => (
           <Card
             key={project.id}
-            className="flex flex-col justify-between p-6 sm:p-8 hover:border-[#FCF1D0]/35 transition-all duration-300"
+            className="flex flex-col justify-between p-6 sm:p-8 hover:border-[#C98CA2]/35 transition-all duration-300"
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-4">
-                <Badge variant="amber">{project.category}</Badge>
-                <span className="font-mono text-xs text-[#8C827A]">
+                <Badge variant="rose">{project.category}</Badge>
+                <span className="font-mono text-xs text-[#9E8E92]">
                   REF: 0{idx + 1}
                 </span>
               </div>
 
               <Link href={`/projects/${project.slug}`}>
-                <h2 className="text-xl font-bold text-[#FDFBF7] hover:text-[#FCF1D0] transition-colors">
+                <h2 className="text-xl font-bold text-[#FDFBF7] hover:text-[#C98CA2] transition-colors">
                   {project.title}
                 </h2>
               </Link>
 
-              <p className="mt-3 text-sm text-[#C5BDB5] leading-relaxed">
+              <p className="mt-3 text-sm text-[#D0C5C0] leading-relaxed">
                 {project.tagline}
               </p>
 
-              <div className="grid grid-cols-2 gap-3 my-6 p-3.5 rounded-lg bg-[#0B0806]/85 border border-[hsla(30,15%,85%,0.08)]">
+              <div className="grid grid-cols-2 gap-3 my-6 p-3.5 rounded-lg bg-[#120E0D]/85 border border-[hsla(340,20%,80%,0.1)]">
                 {project.metrics.slice(0, 2).map((m, mIdx) => (
                   <div key={mIdx}>
-                    <p className="text-[10px] font-mono text-[#8C827A] uppercase tracking-wider">
+                    <p className="text-[10px] font-mono text-[#9E8E92] uppercase tracking-wider">
                       {m.label}
                     </p>
                     <p className="text-base font-mono font-bold text-[#FDFBF7] mt-0.5">
@@ -82,17 +82,17 @@ export default async function ProjectsPage() {
 
               <div className="flex flex-wrap gap-1.5 mb-6">
                 {project.technologies.map((t, tIdx) => (
-                  <Badge key={tIdx} variant="outline" className="text-[10px] py-0.5 px-2 text-[#C5BDB5] border-[hsla(30,15%,85%,0.12)]">
+                  <Badge key={tIdx} variant="outline" className="text-[10px] py-0.5 px-2 text-[#D0C5C0] border-[hsla(340,20%,80%,0.12)]">
                     {t}
                   </Badge>
                 ))}
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[hsla(30,15%,85%,0.08)] flex items-center justify-between">
+            <div className="pt-4 border-t border-[hsla(340,20%,80%,0.1)] flex items-center justify-between">
               <Link
                 href={`/projects/${project.slug}`}
-                className="inline-flex items-center gap-1.5 text-xs font-mono text-[#FCF1D0] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-mono text-[#C98CA2] hover:underline"
               >
                 Deep-Dive Case Study
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -103,7 +103,7 @@ export default async function ProjectsPage() {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#8C827A] hover:text-[#FCF1D0] transition-colors"
+                    className="text-[#9E8E92] hover:text-[#C98CA2] transition-colors"
                     aria-label="GitHub"
                   >
                     <GithubIcon className="h-4 w-4" />
@@ -114,7 +114,7 @@ export default async function ProjectsPage() {
                     href={project.demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#8C827A] hover:text-[#FCF1D0] transition-colors"
+                    className="text-[#9E8E92] hover:text-[#C98CA2] transition-colors"
                     aria-label="Live Demo"
                   >
                     <ExternalLink className="h-4 w-4" />

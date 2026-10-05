@@ -100,22 +100,22 @@ export default function NeuralTopology({ className = "" }: NeuralTopologyProps) 
         className={`fixed inset-0 z-[-1] ${className}`}
         style={{
           background: currentTheme === "dark" ? `
-            radial-gradient(circle at 20% 30%, #1A1512 0%, transparent 45%),
-            radial-gradient(circle at 80% 70%, #241E1A 0%, transparent 45%),
-            #0B0806
+            radial-gradient(circle at 20% 30%, #1E1716 0%, transparent 45%),
+            radial-gradient(circle at 80% 70%, #2A2120 0%, transparent 45%),
+            #120E0D
           ` : `
             radial-gradient(circle at 20% 30%, #FFFFFF 0%, transparent 45%),
-            radial-gradient(circle at 80% 70%, #F0EBE1 0%, transparent 45%),
-            #F9F6F0
+            radial-gradient(circle at 80% 70%, #FBF6F7 0%, transparent 45%),
+            #FCFBF9
           `,
           backgroundAttachment: "fixed",
         }}
       >
-        {/* Subtle floating warm cream & amber particles for mobile */}
+        {/* Subtle floating Dusty Rose & Crema Marfil particles for mobile */}
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-[#FCF1D0]/20 rounded-full animate-[drift_15s_linear_infinite]" />
-          <div className="absolute top-3/4 left-3/4 w-1.5 h-1.5 bg-[#C5A880]/20 rounded-full animate-[drift_20s_linear_infinite_reverse]" />
-          <div className="absolute top-1/2 left-1/4 w-1 h-1 bg-[#D4B595]/15 rounded-full animate-[drift_10s_linear_infinite]" />
+          <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-[#C98CA2]/25 rounded-full animate-[drift_15s_linear_infinite]" />
+          <div className="absolute top-3/4 left-3/4 w-1.5 h-1.5 bg-[#F5EBE6]/20 rounded-full animate-[drift_20s_linear_infinite_reverse]" />
+          <div className="absolute top-1/2 left-1/4 w-1 h-1 bg-[#C98CA2]/20 rounded-full animate-[drift_10s_linear_infinite]" />
           <style jsx>{`
             @keyframes drift {
               0% { transform: translate(0, 0) rotate(0deg); }
@@ -243,8 +243,8 @@ function NeuralPoints({
       <pointsMaterial
         size={0.02}
         sizeAttenuation
-        color={new THREE.Color(theme === "dark" ? "#FCF1D0" : "#8C6D46")}
-        opacity={theme === "dark" ? 0.75 : 0.6}
+        color={new THREE.Color(theme === "dark" ? "#C98CA2" : "#B85B78")}
+        opacity={theme === "dark" ? 0.78 : 0.72}
         transparent
         depthWrite={false}
       />
@@ -310,8 +310,8 @@ function NeuralLinks({
       />
       </bufferGeometry>
       <lineBasicMaterial
-        color={new THREE.Color(theme === "dark" ? "#C5A880" : "#B59A78")}
-        opacity={theme === "dark" ? 0.16 : 0.22}
+        color={new THREE.Color(theme === "dark" ? "#C98CA2" : "#B85B78")}
+        opacity={theme === "dark" ? 0.18 : 0.28}
         transparent
         linewidth={1}
       />

@@ -20,7 +20,7 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col w-full">
-      {/* 01. Hero Section with #FCF1D0 Primary CTA */}
+      {/* 01. Hero Section with Dusty Rose & Crema Marfil Primary CTA */}
       <HeroSection />
 
       {/* 02. Live System Telemetry Banner */}

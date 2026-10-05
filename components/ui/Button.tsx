@@ -27,17 +27,18 @@ export default function Button({
 
   const variantClasses = {
     primary:
-      "bg-[#FCF1D0] text-[#0B0806] font-semibold shadow-[0_0_24px_rgba(252,241,208,0.25)] hover:bg-[#fff9e6] hover:shadow-[0_0_36px_rgba(252,241,208,0.45)] active:scale-[0.98]",
+      "bg-[#C98CA2] text-[#120E0D] font-semibold shadow-[0_0_24px_rgba(201,140,162,0.35)] hover:bg-[#d69fb2] hover:shadow-[0_0_36px_rgba(201,140,162,0.55)] active:scale-[0.98]",
     secondary:
-      "bg-[#1A1512]/90 text-[#FDFBF7] border border-[hsla(30,15%,85%,0.12)] hover:bg-[#241E1A] hover:border-[#FCF1D0]/40 hover:text-[#FCF1D0] active:scale-[0.98]",
+      "bg-[#1E1716]/90 text-[#FDFBF7] border border-[hsla(20,20%,85%,0.12)] hover:bg-[#2A2120] hover:border-[#C98CA2]/50 hover:text-[#C98CA2] active:scale-[0.98]",
     ghost:
-      "text-[#C5BDB5] hover:text-[#FCF1D0] hover:bg-[#241E1A]/60 active:scale-[0.98]",
+      "text-[#D0C5C0] hover:text-[#C98CA2] hover:bg-[#2A2120]/60 active:scale-[0.98]",
     outline:
-      "border border-[#D4B595]/40 text-[#FCF1D0] hover:bg-[#FCF1D0]/10 hover:border-[#FCF1D0] active:scale-[0.98]",
+      "border border-[#C98CA2]/40 text-[#F5EBE6] hover:bg-[#C98CA2]/15 hover:border-[#C98CA2] active:scale-[0.98]",
   };
 
   return (
     <Component
+      data-button-variant={variant}
       className={cn(
         "inline-flex items-center justify-center gap-2 rounded-lg font-mono transition-all duration-200 cursor-pointer disabled:pointer-events-none disabled:opacity-50 select-none",
         sizeClasses[size],

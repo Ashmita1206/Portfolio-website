@@ -52,7 +52,7 @@ export default function SystemsMap() {
       tagline: "Voice interaction, contextual document retrieval & Linux desktop automation",
       description:
         "Modular speech processing and LLM pipelines combining Faster-Whisper, Qwen, Sentence Transformers, and ChromaDB vector retrieval for sub-200ms contextual execution on Linux.",
-      icon: <Radio className="h-5 w-5 text-[#FCF1D0]" />,
+      icon: <Radio className="h-5 w-5 text-[#C98CA2]" />,
       pipelineFlow: [
         "Faster-Whisper Streaming ASR Ingestion",
         "Quantized Qwen Intent & Entity Extraction",
@@ -73,7 +73,7 @@ export default function SystemsMap() {
         { name: "Python / Flask", role: "Backend Protocol Gateway", protocol: "REST / IPC" },
         { name: "Linux", role: "OS Automation & Scripting", protocol: "POSIX / Systemd" },
       ],
-      caseStudySlug: "buddy-intelligent-voice",
+      caseStudySlug: "buddy",
       caseStudyTitle: "Buddy Intelligent Voice Assistant",
     },
     {
@@ -83,7 +83,7 @@ export default function SystemsMap() {
       tagline: "Intelligent personal healthcare companion with multimodal report parsing",
       description:
         "Full-stack healthcare tracking companion integrating PostgreSQL, Prisma ORM, Next.js server architecture, and OpenAI API for conversational medical document understanding.",
-      icon: <Network className="h-5 w-5 text-[#FCF1D0]" />,
+      icon: <Network className="h-5 w-5 text-[#C98CA2]" />,
       pipelineFlow: [
         "Next.js Reactive Health Telemetry Dashboard",
         "Medical PDF & Lab Report Ingestion",
@@ -114,7 +114,7 @@ export default function SystemsMap() {
       tagline: "Conversational financial guidance and automated expense analytics",
       description:
         "AI financial assistant supporting real-time transaction logging, automated multi-tier expense categorization, and conversational financial guidance via OpenAI-powered reasoning.",
-      icon: <Layers className="h-5 w-5 text-[#FCF1D0]" />,
+      icon: <Layers className="h-5 w-5 text-[#C98CA2]" />,
       pipelineFlow: [
         "Natural Language Expense Input",
         "Entity Parsing & Category Classification",
@@ -145,7 +145,7 @@ export default function SystemsMap() {
       tagline: "Adversarial robustness, secure ML pipelines & systems fundamentals",
       description:
         "Research and engineering under NSUT Centre of Excellence in AI and C-DOT telecom infrastructure, focusing on adversarial attack defense, secure model evaluation, and low-level Linux systems.",
-      icon: <Cpu className="h-5 w-5 text-[#FCF1D0]" />,
+      icon: <Cpu className="h-5 w-5 text-[#C98CA2]" />,
       pipelineFlow: [
         "Adversarial Perturbation Generation",
         "Robustness Evaluation & Defense Distillation",
@@ -166,7 +166,7 @@ export default function SystemsMap() {
         { name: "Angular", role: "Task Management App", protocol: "TypeScript SPA" },
         { name: "MySQL / MongoDB", role: "Databases & Coursework", protocol: "BSON / SQL" },
       ],
-      caseStudySlug: "buddy-intelligent-voice",
+      caseStudySlug: "buddy",
       caseStudyTitle: "Buddy Intelligent Voice Assistant",
     },
   ];
@@ -180,24 +180,24 @@ export default function SystemsMap() {
   return (
     <section id="systems-map" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 border-b border-[hsla(30,15%,85%,0.08)] pb-8">
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 border-b border-[hsla(340,20%,80%,0.1)] pb-8">
         <div>
           <div className="flex items-center gap-2 mb-3">
-            <span className="h-2 w-2 rounded-full bg-[#FCF1D0] shadow-[0_0_8px_rgba(252,241,208,0.5)]"></span>
-            <span className="font-mono text-xs text-[#D4B595] tracking-wider uppercase">
+            <span className="h-2 w-2 rounded-full bg-[#C98CA2] shadow-[0_0_8px_rgba(201,140,162,0.6)]"></span>
+            <span className="font-mono text-xs text-[#C98CA2] tracking-wider uppercase">
               // 04. AI & SYSTEMS TOPOLOGY
             </span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#FDFBF7]">
             Interactive Systems Architecture Map
           </h2>
-          <p className="mt-3 text-[#C5BDB5] text-base max-w-2xl leading-relaxed">
+          <p className="mt-3 text-[#D0C5C0] text-base max-w-2xl leading-relaxed">
             Explore the interconnected technical domains powering autonomous agent consensus, streaming multimodal neural pipelines, and distributed evaluation clusters.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs font-mono text-[#8C827A] bg-[#1A1512]/90 border border-[hsla(30,15%,85%,0.08)] px-3 py-1.5 rounded-lg shadow-sm">
-          <Activity className="h-3.5 w-3.5 text-[#FCF1D0] animate-pulse" />
+        <div className="flex items-center gap-2 text-xs font-mono text-[#9E8E92] bg-[#1E1716]/90 border border-[hsla(340,20%,80%,0.1)] px-3 py-1.5 rounded-lg shadow-sm">
+          <Activity className="h-3.5 w-3.5 text-[#C98CA2] animate-pulse" />
           <span>TOPOLOGY INTERACTION: ACTIVE</span>
         </div>
       </div>
@@ -206,7 +206,7 @@ export default function SystemsMap() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left: Domain Nodes & Sub-Tech Grid */}
         <div className="lg:col-span-7 space-y-4">
-          <p className="text-xs font-mono text-[#8C827A] uppercase tracking-wider mb-2">
+          <p className="text-xs font-mono text-[#9E8E92] uppercase tracking-wider mb-2">
             Select an Engineering Domain Node:
           </p>
 
@@ -219,8 +219,8 @@ export default function SystemsMap() {
                   onClick={() => setActiveDomainId(domain.id)}
                   className={`group relative p-5 rounded-xl border transition-all duration-300 cursor-pointer select-none ${
                     isActive
-                      ? "bg-[#1A1512]/95 border-[#FCF1D0]/60 shadow-[0_0_28px_rgba(252,241,208,0.18)] ring-1 ring-[#FCF1D0]/40"
-                      : "bg-[#1A1512]/60 border-[hsla(30,15%,85%,0.08)] hover:border-[#FCF1D0]/30 hover:bg-[#241E1A]/75"
+                      ? "bg-[#1E1716]/95 border-[#C98CA2]/60 shadow-[0_0_28px_rgba(201,140,162,0.18)] ring-1 ring-[#C98CA2]/40"
+                      : "bg-[#1E1716]/60 border-[hsla(340,20%,80%,0.1)] hover:border-[#C98CA2]/30 hover:bg-[#2A2120]/75"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-4">
@@ -228,8 +228,8 @@ export default function SystemsMap() {
                       <div
                         className={`p-2.5 rounded-lg border transition-colors ${
                           isActive
-                            ? "bg-[#FCF1D0]/15 border-[#FCF1D0]/50 text-[#FCF1D0] shadow-[0_0_12px_rgba(252,241,208,0.2)]"
-                            : "bg-[#241E1A] border-[hsla(30,15%,85%,0.08)] text-[#8C827A] group-hover:text-[#FCF1D0]"
+                            ? "bg-[#C98CA2]/15 border-[#C98CA2]/50 text-[#C98CA2] shadow-[0_0_12px_rgba(201,140,162,0.2)]"
+                            : "bg-[#2A2120] border-[hsla(340,20%,80%,0.1)] text-[#9E8E92] group-hover:text-[#C98CA2]"
                         }`}
                       >
                         {domain.icon}
@@ -240,35 +240,35 @@ export default function SystemsMap() {
                           <span
                             className={`text-[10px] font-mono tracking-wider uppercase ${
                               isActive
-                                ? "text-[#FCF1D0] font-semibold"
-                                : "text-[#8C827A]"
+                                ? "text-[#C98CA2] font-semibold"
+                                : "text-[#9E8E92]"
                             }`}
                           >
                             {domain.code}
                           </span>
                           {isActive && (
                             <span className="relative flex h-1.5 w-1.5">
-                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FCF1D0] opacity-75"></span>
-                              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#FCF1D0]"></span>
+                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C98CA2] opacity-75"></span>
+                              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#C98CA2]"></span>
                             </span>
                           )}
                         </div>
 
-                        <h3 className="text-base sm:text-lg font-bold text-[#FDFBF7] group-hover:text-[#FCF1D0] transition-colors">
+                        <h3 className="text-base sm:text-lg font-bold text-[#FDFBF7] group-hover:text-[#C98CA2] transition-colors">
                           {domain.title}
                         </h3>
 
-                        <p className="text-xs text-[#C5BDB5] mt-1 line-clamp-1">
+                        <p className="text-xs text-[#D0C5C0] mt-1 line-clamp-1">
                           {domain.tagline}
                         </p>
                       </div>
                     </div>
 
                     <div className="hidden sm:flex flex-col items-end text-right shrink-0">
-                      <span className="text-[10px] font-mono text-[#8C827A]">
+                      <span className="text-[10px] font-mono text-[#9E8E92]">
                         CORE LATENCY
                       </span>
-                      <span className="text-xs font-mono font-bold text-[#FCF1D0] mt-0.5">
+                      <span className="text-xs font-mono font-bold text-[#C98CA2] mt-0.5">
                         {domain.telemetry.latency}
                       </span>
                     </div>
@@ -276,8 +276,8 @@ export default function SystemsMap() {
 
                   {/* Connected Sub-Tech Chips for Active Domain */}
                   {isActive && (
-                    <div className="mt-4 pt-4 border-t border-[hsla(30,15%,85%,0.08)] animate-in fade-in duration-200">
-                      <p className="text-[10px] font-mono text-[#8C827A] uppercase tracking-wider mb-2">
+                    <div className="mt-4 pt-4 border-t border-[hsla(340,20%,80%,0.1)] animate-in fade-in duration-200">
+                      <p className="text-[10px] font-mono text-[#9E8E92] uppercase tracking-wider mb-2">
                         Connected Technologies & Protocols:
                       </p>
                       <div className="flex flex-wrap gap-1.5">
@@ -286,9 +286,9 @@ export default function SystemsMap() {
                             key={idx}
                             onMouseEnter={() => setHoveredTech(tech)}
                             onMouseLeave={() => setHoveredTech(null)}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono bg-[#241E1A] border border-[hsla(30,15%,85%,0.08)] text-[#FDFBF7] hover:border-[#FCF1D0]/40 hover:text-[#FCF1D0] transition-all cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono bg-[#2A2120] border border-[hsla(340,20%,80%,0.1)] text-[#FDFBF7] hover:border-[#C98CA2]/40 hover:text-[#C98CA2] transition-all cursor-pointer"
                           >
-                            <span className="h-1 w-1 rounded-full bg-[#FCF1D0]" />
+                            <span className="h-1 w-1 rounded-full bg-[#C98CA2]" />
                             {tech.name}
                           </span>
                         ))}
@@ -303,16 +303,16 @@ export default function SystemsMap() {
 
         {/* Right: Technical Inspector Panel */}
         <div className="lg:col-span-5">
-          <Card className="p-6 sm:p-7 border-[#FCF1D0]/30 bg-[#1A1512]/95 backdrop-blur-xl relative overflow-hidden shadow-2xl">
+          <Card className="p-6 sm:p-7 border-[#C98CA2]/30 bg-[#1E1716]/95 backdrop-blur-xl relative overflow-hidden shadow-2xl">
             {/* Top Inspector Status Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-[hsla(30,15%,85%,0.08)] mb-5">
+            <div className="flex items-center justify-between pb-4 border-b border-[hsla(340,20%,80%,0.1)] mb-5">
               <div className="flex items-center gap-2">
-                <Terminal className="h-4 w-4 text-[#D4B595]" />
-                <span className="font-mono text-xs text-[#FCF1D0] tracking-wide">
+                <Terminal className="h-4 w-4 text-[#C98CA2]" />
+                <span className="font-mono text-xs text-[#C98CA2] tracking-wide">
                   SYSTEM_INSPECTOR // NODE_DETAILS
                 </span>
               </div>
-              <Badge variant="cream" className="text-[10px] py-0 px-2">
+              <Badge variant="rose" className="text-[10px] py-0 px-2">
                 LIVE TELEMETRY
               </Badge>
             </div>
@@ -320,35 +320,35 @@ export default function SystemsMap() {
             {/* Active Domain Inspector Info */}
             <div className="space-y-5">
               <div>
-                <p className="text-[10px] font-mono text-[#8C827A] uppercase tracking-wider">
+                <p className="text-[10px] font-mono text-[#9E8E92] uppercase tracking-wider">
                   SELECTED DOMAIN ARCHITECTURE
                 </p>
                 <h3 className="text-xl font-bold text-[#FDFBF7] mt-1">
                   {activeDomain.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#C5BDB5] mt-2 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#D0C5C0] mt-2 leading-relaxed">
                   {activeDomain.description}
                 </p>
               </div>
 
               {/* Execution Pipeline Flow Sequence */}
               <div>
-                <p className="text-[10px] font-mono text-[#8C827A] uppercase tracking-wider mb-2.5">
+                <p className="text-[10px] font-mono text-[#9E8E92] uppercase tracking-wider mb-2.5">
                   Execution Pipeline & Verification Stages:
                 </p>
                 <div className="space-y-1.5 font-mono text-xs">
                   {activeDomain.pipelineFlow.map((stage, sIdx) => (
                     <div
                       key={sIdx}
-                      className="flex items-center gap-2.5 p-2 rounded-lg bg-[#0B0806]/85 border border-[hsla(30,15%,85%,0.06)] text-[#FDFBF7]"
+                      className="flex items-center gap-2.5 p-2 rounded-lg bg-[#120E0D]/85 border border-[hsla(340,20%,80%,0.08)] text-[#FDFBF7]"
                     >
-                      <span className="text-[10px] text-[#FCF1D0] font-bold">
+                      <span className="text-[10px] text-[#C98CA2] font-bold">
                         0{sIdx + 1}
                       </span>
-                      <span className="text-[11px] text-[#C5BDB5] flex-1">
+                      <span className="text-[11px] text-[#D0C5C0] flex-1">
                         {stage}
                       </span>
-                      <CheckCircle2 className="h-3 w-3 text-[#78B887] shrink-0" />
+                      <CheckCircle2 className="h-3 w-3 text-[#85C497] shrink-0" />
                     </div>
                   ))}
                 </div>
@@ -356,21 +356,21 @@ export default function SystemsMap() {
 
               {/* Performance Telemetry 4-Pack */}
               <div>
-                <p className="text-[10px] font-mono text-[#8C827A] uppercase tracking-wider mb-2">
+                <p className="text-[10px] font-mono text-[#9E8E92] uppercase tracking-wider mb-2">
                   Verified Production Benchmarks:
                 </p>
-                <div className="grid grid-cols-2 gap-2.5 p-3.5 rounded-lg bg-[#0B0806]/90 border border-[hsla(30,15%,85%,0.08)]">
+                <div className="grid grid-cols-2 gap-2.5 p-3.5 rounded-lg bg-[#120E0D]/90 border border-[hsla(340,20%,80%,0.1)]">
                   <div>
-                    <span className="text-[10px] font-mono text-[#8C827A] block uppercase">
+                    <span className="text-[10px] font-mono text-[#9E8E92] block uppercase">
                       Latency Bound
                     </span>
-                    <span className="text-sm sm:text-base font-mono font-bold text-[#FCF1D0]">
+                    <span className="text-sm sm:text-base font-mono font-bold text-[#C98CA2]">
                       {activeDomain.telemetry.latency}
                     </span>
                   </div>
 
                   <div>
-                    <span className="text-[10px] font-mono text-[#8C827A] block uppercase">
+                    <span className="text-[10px] font-mono text-[#9E8E92] block uppercase">
                       Throughput
                     </span>
                     <span className="text-sm sm:text-base font-mono font-bold text-[#FDFBF7]">
@@ -379,19 +379,19 @@ export default function SystemsMap() {
                   </div>
 
                   <div>
-                    <span className="text-[10px] font-mono text-[#8C827A] block uppercase">
+                    <span className="text-[10px] font-mono text-[#9E8E92] block uppercase">
                       Reliability
                     </span>
-                    <span className="text-sm sm:text-base font-mono font-bold text-[#78B887]">
+                    <span className="text-sm sm:text-base font-mono font-bold text-[#85C497]">
                       {activeDomain.telemetry.reliability}
                     </span>
                   </div>
 
                   <div>
-                    <span className="text-[10px] font-mono text-[#8C827A] block uppercase">
+                    <span className="text-[10px] font-mono text-[#9E8E92] block uppercase">
                       Active Scale
                     </span>
-                    <span className="text-sm sm:text-base font-mono font-bold text-[#D4B595]">
+                    <span className="text-sm sm:text-base font-mono font-bold text-[#F5EBE6]">
                       {activeDomain.telemetry.activeUnits}
                     </span>
                   </div>
@@ -400,16 +400,16 @@ export default function SystemsMap() {
 
               {/* Hovered Technology Quick Insight */}
               {hoveredTech && (
-                <div className="p-3 rounded-lg bg-[#241E1A] border border-[#D4B595]/30 animate-in fade-in duration-150">
+                <div className="p-3 rounded-lg bg-[#2A2120] border border-[#C98CA2]/30 animate-in fade-in duration-150">
                   <div className="flex items-center justify-between text-xs font-mono mb-1">
-                    <span className="font-bold text-[#FCF1D0]">
+                    <span className="font-bold text-[#C98CA2]">
                       {hoveredTech.name}
                     </span>
-                    <span className="text-[10px] text-[#D4B595]">
+                    <span className="text-[10px] text-[#F5EBE6]">
                       PROTOCOL: {hoveredTech.protocol}
                     </span>
                   </div>
-                  <p className="text-xs text-[#C5BDB5]">
+                  <p className="text-xs text-[#D0C5C0]">
                     Role: {hoveredTech.role}
                   </p>
                 </div>
@@ -421,7 +421,7 @@ export default function SystemsMap() {
                   <Button
                     variant="primary"
                     size="md"
-                    className="w-full justify-between group shadow-[0_0_20px_rgba(252,241,208,0.2)] hover:shadow-[0_0_28px_rgba(252,241,208,0.35)]"
+                    className="w-full justify-between group shadow-[0_0_20px_rgba(201,140,162,0.2)] hover:shadow-[0_0_28px_rgba(201,140,162,0.35)]"
                   >
                     <span>Deep-Dive Implementation Case Study</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   children: React.ReactNode;
-  variant?: "default" | "teal" | "cream" | "amber" | "gold" | "blue" | "success" | "outline";
+  variant?: "default" | "rose" | "teal" | "cream" | "amber" | "gold" | "blue" | "success" | "outline";
   className?: string;
 }
 
@@ -15,21 +15,23 @@ export default function Badge({
 }: BadgeProps) {
   const variantClasses = {
     default:
-      "bg-[#241E1A] text-[#C5BDB5] border-[hsla(30,15%,85%,0.08)]",
-    teal:
-      "bg-[#D4B595]/15 text-[#FCF1D0] border-[#D4B595]/30 shadow-[0_0_12px_rgba(212,181,149,0.15)]",
+      "bg-[#2A2120] text-[#D0C5C0] border-[hsla(20,20%,85%,0.08)]",
+    rose:
+      "bg-[#C98CA2]/15 text-[#C98CA2] border-[#C98CA2]/30 shadow-[0_0_12px_rgba(201,140,162,0.2)]",
     cream:
-      "bg-[#FCF1D0]/10 text-[#FCF1D0] border-[#FCF1D0]/30 shadow-[0_0_12px_rgba(252,241,208,0.15)]",
+      "bg-[#FCFBF9]/10 text-[#FCFBF9] border-[#FCFBF9]/30 shadow-[0_0_12px_rgba(252,251,249,0.15)]",
     amber:
-      "bg-[#D4B595]/15 text-[#D4B595] border-[#D4B595]/30 shadow-[0_0_12px_rgba(212,181,149,0.15)]",
+      "bg-[#C98CA2]/15 text-[#C98CA2] border-[#C98CA2]/30 shadow-[0_0_12px_rgba(201,140,162,0.2)]",
     gold:
-      "bg-[#C5A880]/15 text-[#C5A880] border-[#C5A880]/30",
+      "bg-[#FCFBF9]/15 text-[#FCFBF9] border-[#FCFBF9]/30",
+    teal:
+      "bg-[#C98CA2]/15 text-[#FCFBF9] border-[#C98CA2]/30",
     blue:
-      "bg-[#241E1A] text-[#D4B595] border-[#D4B595]/30",
+      "bg-[#2A2120] text-[#C98CA2] border-[#C98CA2]/30",
     success:
-      "bg-[#78B887]/15 text-[#78B887] border-[#78B887]/30",
+      "bg-[#85C497]/15 text-[#85C497] border-[#85C497]/30",
     outline:
-      "bg-transparent text-[#C5BDB5] border-[hsla(30,15%,85%,0.15)]",
+      "bg-transparent text-[#D0C5C0] border-[hsla(20,20%,85%,0.15)]",
   };
 
   return (

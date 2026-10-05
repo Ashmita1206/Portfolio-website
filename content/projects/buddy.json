@@ -1,7 +1,7 @@
 {
-  "id": "buddy-intelligent-voice",
+  "id": "buddy",
   "title": "Buddy Intelligent Voice Assistant",
-  "slug": "buddy-intelligent-voice",
+  "slug": "buddy",
   "category": "AI Voice & Automation",
   "featured": true,
   "tagline": "Voice-first assistant combining speech interaction, contextual document retrieval, and desktop/browser automation with Faster-Whisper and Qwen-based execution pipelines.",

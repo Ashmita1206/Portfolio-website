@@ -58,31 +58,31 @@ export default function ResearchPage() {
       <div className="mb-8">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-xs font-mono text-[#8C827A] hover:text-[#FCF1D0] transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-mono text-[#9E8E92] hover:text-[#C98CA2] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Back to System Overview
         </Link>
       </div>
 
-      <header className="border-b border-[hsla(30,15%,85%,0.08)] pb-10 mb-12">
-        <Badge variant="amber" className="mb-4">
+      <header className="border-b border-[hsla(340,20%,80%,0.1)] pb-10 mb-12">
+        <Badge variant="rose" className="mb-4">
           // 04. RESEARCH & WHITE PAPERS
         </Badge>
         <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#FDFBF7]">
           Technical Publications & Preprints
         </h1>
-        <p className="mt-4 text-lg text-[#C5BDB5] leading-relaxed max-w-3xl">
+        <p className="mt-4 text-lg text-[#D0C5C0] leading-relaxed max-w-3xl">
           Formal engineering research examining distributed multi-agent consensus, speculative inference acceleration, and model evaluation reliability.
         </p>
       </header>
 
       <div className="space-y-6">
         {papers.map((paper, idx) => (
-          <Card key={idx} className="p-6 sm:p-8 border-[hsla(30,15%,85%,0.08)] bg-[#1A1512]/85 hover:border-[#FCF1D0]/35 transition-all">
+          <Card key={idx} className="p-6 sm:p-8 border-[hsla(340,20%,80%,0.1)] bg-[#1E1716]/85 hover:border-[#C98CA2]/35 transition-all">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
               <div className="flex items-center gap-2">
-                <Badge variant={paper.status === "Published" ? "cream" : "amber"}>{paper.status}</Badge>
-                <span className="text-xs font-mono text-[#8C827A]">
+                <Badge variant={paper.status === "Published" ? "rose" : "cream"}>{paper.status}</Badge>
+                <span className="text-xs font-mono text-[#9E8E92]">
                   {paper.venue} • {paper.year}
                 </span>
               </div>
@@ -90,7 +90,7 @@ export default function ResearchPage() {
                 href={paper.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-mono text-[#FCF1D0] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-mono text-[#C98CA2] hover:underline"
               >
                 Read Paper <ExternalLink className="h-3.5 w-3.5" />
               </a>
@@ -100,13 +100,13 @@ export default function ResearchPage() {
               {paper.title}
             </h2>
 
-            <p className="mt-3 text-sm text-[#C5BDB5] leading-relaxed">
+            <p className="mt-3 text-sm text-[#D0C5C0] leading-relaxed">
               {paper.abstract}
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-2 pt-4 border-t border-[hsla(30,15%,85%,0.06)]">
+            <div className="mt-6 flex flex-wrap gap-2 pt-4 border-t border-[hsla(340,20%,80%,0.08)]">
               {paper.tags.map((tag, tIdx) => (
-                <Badge key={tIdx} variant="outline" className="text-[10px] text-[#C5BDB5] border-[hsla(30,15%,85%,0.12)]">
+                <Badge key={tIdx} variant="outline" className="text-[10px] text-[#D0C5C0] border-[hsla(340,20%,80%,0.12)]">
                   {tag}
                 </Badge>
               ))}

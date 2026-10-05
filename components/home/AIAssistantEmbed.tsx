@@ -51,7 +51,7 @@ const PRELOADED_QUERIES: PreloadedQuery[] = [
     deepLinks: [
       {
         label: "Buddy Assistant Case Study",
-        url: "/projects/buddy-intelligent-voice",
+        url: "/projects/buddy",
       },
     ],
   },
@@ -216,63 +216,63 @@ export default function AIAssistantEmbed() {
   return (
     <section id="ai-assistant" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 border-b border-[hsla(30,15%,85%,0.08)] pb-8">
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 border-b border-[hsla(340,20%,80%,0.1)] pb-8">
         <div>
           <div className="flex items-center gap-2 mb-3">
-            <span className="h-2 w-2 rounded-full bg-[#FCF1D0] shadow-[0_0_8px_rgba(252,241,208,0.5)]"></span>
-            <span className="font-mono text-xs text-[#D4B595] tracking-wider uppercase">
+            <span className="h-2 w-2 rounded-full bg-[#C98CA2] shadow-[0_0_8px_rgba(201,140,162,0.6)]"></span>
+            <span className="font-mono text-xs text-[#C98CA2] tracking-wider uppercase">
               // 07. RECRUITER TECHNICAL INTERACTION TERMINAL
             </span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#FDFBF7]">
             Portfolio RAG Assistant
           </h2>
-          <p className="mt-3 text-[#C5BDB5] text-base max-w-2xl leading-relaxed">
+          <p className="mt-3 text-[#D0C5C0] text-base max-w-2xl leading-relaxed">
             Query Ashmita&apos;s technical background, architecture blueprints, research papers, and engineering decisions in real-time.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs font-mono text-[#8C827A] bg-[#1A1512]/90 border border-[hsla(30,15%,85%,0.08)] px-3 py-1.5 rounded-lg shadow-sm">
-          <ShieldCheck className="h-3.5 w-3.5 text-[#78B887]" />
+        <div className="flex items-center gap-2 text-xs font-mono text-[#9E8E92] bg-[#1E1716]/90 border border-[hsla(340,20%,80%,0.1)] px-3 py-1.5 rounded-lg shadow-sm">
+          <ShieldCheck className="h-3.5 w-3.5 text-[#85C497]" />
           <span>STRICT RAG GUARDRAILS ACTIVE</span>
         </div>
       </div>
 
       {/* Terminal Main Container */}
-      <Card className="max-w-4xl mx-auto p-0 border-[#FCF1D0]/30 bg-[#1A1512]/95 backdrop-blur-xl overflow-hidden shadow-2xl">
+      <Card className="max-w-4xl mx-auto p-0 border-[#C98CA2]/30 bg-[#1E1716]/95 backdrop-blur-xl overflow-hidden shadow-2xl">
         {/* Terminal Title Bar */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[hsla(30,15%,85%,0.08)] bg-[#0B0806]/80">
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[hsla(340,20%,80%,0.1)] bg-[#120E0D]/80">
           <div className="flex items-center gap-2.5">
             <div className="flex items-center gap-1.5">
-              <span className="h-3 w-3 rounded-full bg-[#8C827A]/30 border border-[#8C827A]/40" />
-              <span className="h-3 w-3 rounded-full bg-[#8C827A]/30 border border-[#8C827A]/40" />
-              <span className="h-3 w-3 rounded-full bg-[#8C827A]/30 border border-[#8C827A]/40" />
+              <span className="h-3 w-3 rounded-full bg-[#9E8E92]/30 border border-[#9E8E92]/40" />
+              <span className="h-3 w-3 rounded-full bg-[#9E8E92]/30 border border-[#9E8E92]/40" />
+              <span className="h-3 w-3 rounded-full bg-[#9E8E92]/30 border border-[#9E8E92]/40" />
             </div>
-            <span className="text-xs font-mono text-[#C5BDB5] ml-2">
+            <span className="text-xs font-mono text-[#D0C5C0] ml-2">
               ashmita-rag-runtime // vector-index: v2.4
             </span>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono text-[#8C827A]">
-              <Cpu className="h-3 w-3 text-[#D4B595]" /> HNSW DENSE STORE
+            <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono text-[#9E8E92]">
+              <Cpu className="h-3 w-3 text-[#C98CA2]" /> HNSW DENSE STORE
             </span>
-            <Badge variant="cream" className="text-[10px] py-0 px-2">
+            <Badge variant="rose" className="text-[10px] py-0 px-2">
               ONLINE
             </Badge>
           </div>
         </div>
 
         {/* Suggestion Chips */}
-        <div className="px-5 py-3 border-b border-[hsla(30,15%,85%,0.06)] bg-[#1A1512]/60 flex items-center gap-2 overflow-x-auto scrollbar-none">
-          <span className="text-[10px] font-mono text-[#8C827A] shrink-0 uppercase tracking-wider">
+        <div className="px-5 py-3 border-b border-[hsla(340,20%,80%,0.08)] bg-[#1E1716]/60 flex items-center gap-2 overflow-x-auto scrollbar-none">
+          <span className="text-[10px] font-mono text-[#9E8E92] shrink-0 uppercase tracking-wider">
             Quick Queries:
           </span>
           {PRELOADED_QUERIES.map((item, idx) => (
             <button
               key={idx}
               onClick={() => handleSend(item.query)}
-              className="px-2.5 py-1 rounded-md text-xs font-mono bg-[#241E1A] hover:bg-[#FCF1D0]/10 border border-[hsla(30,15%,85%,0.08)] hover:border-[#FCF1D0]/40 text-[#C5BDB5] hover:text-[#FCF1D0] transition-all cursor-pointer whitespace-nowrap"
+              className="px-2.5 py-1 rounded-md text-xs font-mono bg-[#2A2120] hover:bg-[#C98CA2]/15 border border-[hsla(340,20%,80%,0.1)] hover:border-[#C98CA2]/40 text-[#D0C5C0] hover:text-[#C98CA2] transition-all cursor-pointer whitespace-nowrap"
             >
               {item.chip}
             </button>
@@ -289,7 +289,7 @@ export default function AIAssistantEmbed() {
               }`}
             >
               {msg.sender === "assistant" && (
-                <div className="h-8 w-8 rounded-lg bg-[#FCF1D0]/10 border border-[#FCF1D0]/30 flex items-center justify-center text-[#FCF1D0] shrink-0 mt-0.5 shadow-sm">
+                <div className="h-8 w-8 rounded-lg bg-[#C98CA2]/15 border border-[#C98CA2]/35 flex items-center justify-center text-[#C98CA2] shrink-0 mt-0.5 shadow-sm">
                   <Bot className="h-4 w-4" />
                 </div>
               )}
@@ -297,15 +297,15 @@ export default function AIAssistantEmbed() {
               <div
                 className={`max-w-[85%] rounded-xl p-4 sm:p-4.5 ${
                   msg.sender === "user"
-                    ? "bg-[#241E1A] border border-[hsla(30,15%,85%,0.15)] text-[#FDFBF7]"
-                    : "bg-[#0B0806]/80 border border-[hsla(30,15%,85%,0.08)] text-[#C5BDB5]"
+                    ? "bg-[#2A2120] border border-[hsla(340,20%,80%,0.15)] text-[#FDFBF7]"
+                    : "bg-[#120E0D]/85 border border-[hsla(340,20%,80%,0.1)] text-[#D0C5C0]"
                 }`}
               >
                 <div className="flex items-center justify-between gap-4 mb-1.5">
-                  <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#D4B595]">
+                  <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#C98CA2]">
                     {msg.sender === "user" ? "Recruiter / Evaluator" : "Ashmita AI Assistant"}
                   </span>
-                  <span className="text-[10px] font-mono text-[#8C827A]">
+                  <span className="text-[10px] font-mono text-[#9E8E92]">
                     {msg.timestamp}
                   </span>
                 </div>
@@ -316,14 +316,14 @@ export default function AIAssistantEmbed() {
 
                 {/* Telemetry info for assistant responses */}
                 {msg.telemetry && (
-                  <div className="mt-3 pt-2.5 border-t border-[hsla(30,15%,85%,0.06)] flex flex-wrap items-center gap-3 text-[10px] font-mono text-[#8C827A]">
+                  <div className="mt-3 pt-2.5 border-t border-[hsla(340,20%,80%,0.08)] flex flex-wrap items-center gap-3 text-[10px] font-mono text-[#9E8E92]">
                     <span className="inline-flex items-center gap-1">
-                      <Clock className="h-3 w-3 text-[#FCF1D0]" />
-                      LATENCY: <strong className="text-[#FCF1D0]">{msg.telemetry.latency}</strong>
+                      <Clock className="h-3 w-3 text-[#C98CA2]" />
+                      LATENCY: <strong className="text-[#C98CA2]">{msg.telemetry.latency}</strong>
                     </span>
                     <span>//</span>
                     <span>
-                      SIMILARITY: <strong className="text-[#78B887]">{msg.telemetry.similarity}</strong>
+                      SIMILARITY: <strong className="text-[#85C497]">{msg.telemetry.similarity}</strong>
                     </span>
                     <span>//</span>
                     <span>TOKENS: {msg.telemetry.tokens}</span>
@@ -332,12 +332,12 @@ export default function AIAssistantEmbed() {
 
                 {/* Deep links attached to response */}
                 {msg.deepLinks && msg.deepLinks.length > 0 && (
-                  <div className="mt-3.5 pt-3 border-t border-[hsla(30,15%,85%,0.08)] flex flex-wrap gap-2">
+                  <div className="mt-3.5 pt-3 border-t border-[hsla(340,20%,80%,0.1)] flex flex-wrap gap-2">
                     {msg.deepLinks.map((link, lIdx) => (
                       <Link
                         key={lIdx}
                         href={link.url}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono bg-[#FCF1D0]/10 hover:bg-[#FCF1D0]/20 text-[#FCF1D0] border border-[#FCF1D0]/30 transition-all"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono bg-[#C98CA2]/15 hover:bg-[#C98CA2]/25 text-[#C98CA2] border border-[#C98CA2]/35 transition-all"
                       >
                         <span>{link.label}</span>
                         <ArrowUpRight className="h-3 w-3" />
@@ -348,7 +348,7 @@ export default function AIAssistantEmbed() {
               </div>
 
               {msg.sender === "user" && (
-                <div className="h-8 w-8 rounded-lg bg-[#241E1A] border border-[hsla(30,15%,85%,0.1)] flex items-center justify-center text-[#C5BDB5] shrink-0 mt-0.5">
+                <div className="h-8 w-8 rounded-lg bg-[#2A2120] border border-[hsla(340,20%,80%,0.15)] flex items-center justify-center text-[#D0C5C0] shrink-0 mt-0.5">
                   <User className="h-4 w-4" />
                 </div>
               )}
@@ -357,11 +357,11 @@ export default function AIAssistantEmbed() {
 
           {isTyping && (
             <div className="flex gap-3.5 items-start">
-              <div className="h-8 w-8 rounded-lg bg-[#FCF1D0]/10 border border-[#FCF1D0]/30 flex items-center justify-center text-[#FCF1D0] shrink-0 mt-0.5">
+              <div className="h-8 w-8 rounded-lg bg-[#C98CA2]/15 border border-[#C98CA2]/35 flex items-center justify-center text-[#C98CA2] shrink-0 mt-0.5">
                 <Bot className="h-4 w-4" />
               </div>
-              <div className="p-3.5 rounded-xl bg-[#0B0806]/80 border border-[hsla(30,15%,85%,0.08)] text-xs font-mono text-[#D4B595] flex items-center gap-2">
-                <RefreshCw className="h-3.5 w-3.5 animate-spin text-[#FCF1D0]" />
+              <div className="p-3.5 rounded-xl bg-[#120E0D]/80 border border-[hsla(340,20%,80%,0.1)] text-xs font-mono text-[#C98CA2] flex items-center gap-2">
+                <RefreshCw className="h-3.5 w-3.5 animate-spin text-[#C98CA2]" />
                 <span>Traversing dense vector indices & generating verified response...</span>
               </div>
             </div>
@@ -371,17 +371,17 @@ export default function AIAssistantEmbed() {
         </div>
 
         {/* Input Bar */}
-        <div className="p-4 border-t border-[hsla(30,15%,85%,0.08)] bg-[#0B0806]/90">
+        <div className="p-4 border-t border-[hsla(340,20%,80%,0.1)] bg-[#120E0D]/90">
           <div className="flex items-center gap-3">
             <div className="relative flex-1">
-              <Terminal className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#D4B595]" />
+              <Terminal className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#C98CA2]" />
               <input
                 type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Ask about Ashmita's architecture, latency metrics, or engineering background..."
-                className="w-full bg-[#1A1512] border border-[hsla(30,15%,85%,0.12)] rounded-lg pl-10 pr-4 py-2.5 text-xs sm:text-sm text-[#FDFBF7] placeholder:text-[#8C827A] focus:outline-none focus:border-[#FCF1D0]/50 transition-colors font-mono"
+                className="w-full bg-[#1E1716] border border-[hsla(340,20%,80%,0.15)] rounded-lg pl-10 pr-4 py-2.5 text-xs sm:text-sm text-[#FDFBF7] placeholder:text-[#9E8E92] focus:outline-none focus:border-[#C98CA2]/50 transition-colors font-mono"
               />
             </div>
 
@@ -396,7 +396,7 @@ export default function AIAssistantEmbed() {
             </Button>
           </div>
 
-          <div className="mt-2.5 flex items-center justify-between text-[10px] font-mono text-[#8C827A]">
+          <div className="mt-2.5 flex items-center justify-between text-[10px] font-mono text-[#9E8E92]">
             <span>PRESS ENTER TO SUBMIT QUERY</span>
             <span className="hidden sm:inline">TRAINED ON VERIFIED PORTFOLIO TELEMETRY</span>
           </div>

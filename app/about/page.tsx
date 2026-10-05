@@ -128,13 +128,13 @@ export default function AboutPage() {
   const skillCategories = [
     {
       title: "Programming Languages",
-      icon: <Code2 className="h-4 w-4 text-[#FCF1D0]" />,
+      icon: <Code2 className="h-4 w-4 text-[#C98CA2]" />,
       items: ["C", "C++", "Python", "SQL"],
       note: "Working Knowledge: Java, JavaScript",
     },
     {
       title: "AI / Machine Learning",
-      icon: <Zap className="h-4 w-4 text-[#FCF1D0]" />,
+      icon: <Zap className="h-4 w-4 text-[#C98CA2]" />,
       items: [
         "Scikit-learn",
         "TensorFlow",
@@ -146,12 +146,12 @@ export default function AboutPage() {
     },
     {
       title: "Web & Backend Engineering",
-      icon: <Terminal className="h-4 w-4 text-[#FCF1D0]" />,
+      icon: <Terminal className="h-4 w-4 text-[#C98CA2]" />,
       items: ["HTML", "CSS", "React", "Flask", "FastAPI", "Node.js", "Next.js"],
     },
     {
       title: "Databases & DevOps Tools",
-      icon: <Layers className="h-4 w-4 text-[#FCF1D0]" />,
+      icon: <Layers className="h-4 w-4 text-[#C98CA2]" />,
       items: ["MySQL", "PostgreSQL", "MongoDB", "Git", "GitHub", "Linux", "Docker"],
     },
   ];
@@ -166,17 +166,17 @@ export default function AboutPage() {
 
   const principles = [
     {
-      icon: <Zap className="h-5 w-5 text-[#FCF1D0]" />,
+      icon: <Zap className="h-5 w-5 text-[#C98CA2]" />,
       title: "Deterministic Latency over Brute Force",
       desc: "Optimizing streaming inference, memory bounds, and GPU/CPU efficiency to guarantee instantaneous, real-time user responsiveness.",
     },
     {
-      icon: <ShieldCheck className="h-5 w-5 text-[#78B887]" />,
+      icon: <ShieldCheck className="h-5 w-5 text-[#85C497]" />,
       title: "Verifiable AI Security & Safety",
       desc: "Grounded in NSUT Centre of Excellence in AI research, evaluating adversarial robustness and enforcing strict verification gates.",
     },
     {
-      icon: <Cpu className="h-5 w-5 text-[#D4B595]" />,
+      icon: <Cpu className="h-5 w-5 text-[#C98CA2]" />,
       title: "Modular, Resilient Architecture",
       desc: "Designing decoupled speech, RAG, and microservice pipelines that remain robust across diverse local and distributed environments.",
     },
@@ -188,24 +188,24 @@ export default function AboutPage() {
       <div className="mb-8">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-xs font-mono text-[#8C827A] hover:text-[#FCF1D0] transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-mono text-[#9E8E92] hover:text-[#C98CA2] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Back to System Overview
         </Link>
       </div>
 
       {/* Header */}
-      <header className="border-b border-[hsla(30,15%,85%,0.08)] pb-10 mb-12">
-        <Badge variant="amber" className="mb-4">
+      <header className="border-b border-[hsla(340,20%,80%,0.1)] pb-10 mb-12">
+        <Badge variant="rose" className="mb-4">
           // 03. BIOGRAPHY, EXPERIENCE & CREDENTIALS
         </Badge>
         <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#FDFBF7]">
           Ashmita Goyal
         </h1>
-        <p className="mt-2 text-xl font-mono text-[#FCF1D0]">
+        <p className="mt-2 text-xl font-mono text-[#C98CA2]">
           AI/ML Engineer & Systems Builder
         </p>
-        <p className="mt-4 text-base sm:text-lg text-[#C5BDB5] leading-relaxed max-w-3xl">
+        <p className="mt-4 text-base sm:text-lg text-[#D0C5C0] leading-relaxed max-w-3xl">
           Data Science undergraduate at DSEU (CGPA: 9.31/10) with industry experience at C-DOT and research experience at NSUT Centre of Excellence in AI. Focused on modular speech-processing pipelines, local LLM execution, adversarial robustness, and high-performance intelligent applications.
         </p>
       </header>
@@ -213,8 +213,8 @@ export default function AboutPage() {
       {/* 01. Career Experience */}
       <section className="mb-16">
         <div className="flex items-center gap-2 mb-6">
-          <Briefcase className="h-4 w-4 text-[#FCF1D0]" />
-          <h2 className="text-xs font-mono uppercase tracking-wider text-[#D4B595]">
+          <Briefcase className="h-4 w-4 text-[#C98CA2]" />
+          <h2 className="text-xs font-mono uppercase tracking-wider text-[#C98CA2]">
             01. Professional Experience & Internships
           </h2>
         </div>
@@ -223,16 +223,16 @@ export default function AboutPage() {
           {experiences.map((exp, idx) => (
             <Card
               key={idx}
-              className="p-6 sm:p-8 border-[hsla(30,15%,85%,0.08)] bg-[#1A1512]/90 hover:border-[#FCF1D0]/30 transition-all"
+              className="p-6 sm:p-8 border-[hsla(340,20%,80%,0.1)] bg-[#1E1716]/90 hover:border-[#C98CA2]/30 transition-all"
             >
               <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
                 <div>
-                  <span className="font-mono text-xs font-semibold text-[#FCF1D0] bg-[#241E1A] px-2.5 py-1 rounded-md border border-[hsla(30,15%,85%,0.1)]">
+                  <span className="font-mono text-xs font-semibold text-[#C98CA2] bg-[#2A2120] px-2.5 py-1 rounded-md border border-[hsla(340,20%,80%,0.15)]">
                     {exp.period}
                   </span>
                 </div>
-                <div className="flex items-center gap-1.5 text-xs font-mono text-[#8C827A]">
-                  <MapPin className="h-3.5 w-3.5 text-[#D4B595]" />
+                <div className="flex items-center gap-1.5 text-xs font-mono text-[#9E8E92]">
+                  <MapPin className="h-3.5 w-3.5 text-[#C98CA2]" />
                   <span>{exp.location}</span>
                 </div>
               </div>
@@ -240,27 +240,27 @@ export default function AboutPage() {
               <h3 className="text-xl font-bold text-[#FDFBF7] mt-2">
                 {exp.role}
               </h3>
-              <p className="text-sm font-medium font-mono text-[#D4B595] mb-4">
+              <p className="text-sm font-medium font-mono text-[#C98CA2] mb-4">
                 @ {exp.organization}
               </p>
 
-              <p className="text-sm text-[#C5BDB5] leading-relaxed mb-5">
+              <p className="text-sm text-[#D0C5C0] leading-relaxed mb-5">
                 {exp.summary}
               </p>
 
               <div className="space-y-2 mb-6">
                 {exp.highlights.map((h, hIdx) => (
-                  <div key={hIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#C5BDB5]">
-                    <CheckCircle2 className="h-4 w-4 text-[#78B887] shrink-0 mt-0.5" />
+                  <div key={hIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#D0C5C0]">
+                    <CheckCircle2 className="h-4 w-4 text-[#85C497] shrink-0 mt-0.5" />
                     <span>{h}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="flex flex-wrap gap-1.5 pt-4 border-t border-[hsla(30,15%,85%,0.08)]">
-                <span className="text-xs font-mono text-[#8C827A] mr-2">TECH:</span>
+              <div className="flex flex-wrap gap-1.5 pt-4 border-t border-[hsla(340,20%,80%,0.1)]">
+                <span className="text-xs font-mono text-[#9E8E92] mr-2">TECH:</span>
                 {exp.skills.map((s, sIdx) => (
-                  <Badge key={sIdx} variant="outline" className="text-[10px] py-0.5 px-2 text-[#C5BDB5]">
+                  <Badge key={sIdx} variant="outline" className="text-[10px] py-0.5 px-2 text-[#D0C5C0] border-[hsla(340,20%,80%,0.12)]">
                     {s}
                   </Badge>
                 ))}
@@ -273,8 +273,8 @@ export default function AboutPage() {
       {/* 02. Education Section */}
       <section className="mb-16">
         <div className="flex items-center gap-2 mb-6">
-          <GraduationCap className="h-4 w-4 text-[#FCF1D0]" />
-          <h2 className="text-xs font-mono uppercase tracking-wider text-[#D4B595]">
+          <GraduationCap className="h-4 w-4 text-[#C98CA2]" />
+          <h2 className="text-xs font-mono uppercase tracking-wider text-[#C98CA2]">
             02. Academic Education
           </h2>
         </div>
@@ -283,11 +283,11 @@ export default function AboutPage() {
           {education.map((edu, idx) => (
             <Card
               key={idx}
-              className="p-6 border-[hsla(30,15%,85%,0.08)] bg-[#1A1512]/90 flex flex-col justify-between"
+              className="p-6 border-[hsla(340,20%,80%,0.1)] bg-[#1E1716]/90 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="font-mono text-xs text-[#FCF1D0] bg-[#241E1A] px-2.5 py-1 rounded-md border border-[hsla(30,15%,85%,0.1)]">
+                  <span className="font-mono text-xs text-[#C98CA2] bg-[#2A2120] px-2.5 py-1 rounded-md border border-[hsla(340,20%,80%,0.15)]">
                     {edu.period}
                   </span>
                   <Badge variant="cream" className="text-[11px] font-mono">
@@ -297,10 +297,10 @@ export default function AboutPage() {
                 <h3 className="text-lg font-bold text-[#FDFBF7] mt-2">
                   {edu.degree}
                 </h3>
-                <p className="text-sm font-medium font-mono text-[#D4B595] mt-1 mb-3">
+                <p className="text-sm font-medium font-mono text-[#C98CA2] mt-1 mb-3">
                   {edu.institution}
                 </p>
-                <p className="text-xs sm:text-sm text-[#C5BDB5] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#D0C5C0] leading-relaxed">
                   {edu.description}
                 </p>
               </div>
@@ -312,8 +312,8 @@ export default function AboutPage() {
       {/* 03. Achievements & Honors */}
       <section className="mb-16">
         <div className="flex items-center gap-2 mb-6">
-          <Trophy className="h-4 w-4 text-[#FCF1D0]" />
-          <h2 className="text-xs font-mono uppercase tracking-wider text-[#D4B595]">
+          <Trophy className="h-4 w-4 text-[#C98CA2]" />
+          <h2 className="text-xs font-mono uppercase tracking-wider text-[#C98CA2]">
             03. Honors, Hackathon Podiums & Open Source Leadership
           </h2>
         </div>
@@ -322,18 +322,18 @@ export default function AboutPage() {
           {achievements.map((item, idx) => (
             <Card
               key={idx}
-              className="p-5 border-[hsla(30,15%,85%,0.08)] bg-[#1A1512]/85 hover:border-[#FCF1D0]/30 transition-all flex flex-col justify-between"
+              className="p-5 border-[hsla(340,20%,80%,0.1)] bg-[#1E1716]/85 hover:border-[#C98CA2]/30 transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="mb-3">
-                  <Badge variant="amber" className="text-[10px]">
+                  <Badge variant="rose" className="text-[10px]">
                     {item.badge}
                   </Badge>
                 </div>
                 <h3 className="text-base font-bold text-[#FDFBF7] mb-2 leading-snug">
                   {item.title}
                 </h3>
-                <p className="text-xs text-[#C5BDB5] leading-relaxed">
+                <p className="text-xs text-[#D0C5C0] leading-relaxed">
                   {item.desc}
                 </p>
               </div>
@@ -345,8 +345,8 @@ export default function AboutPage() {
       {/* 04. Positions of Responsibility */}
       <section className="mb-16">
         <div className="flex items-center gap-2 mb-6">
-          <Users className="h-4 w-4 text-[#FCF1D0]" />
-          <h2 className="text-xs font-mono uppercase tracking-wider text-[#D4B595]">
+          <Users className="h-4 w-4 text-[#C98CA2]" />
+          <h2 className="text-xs font-mono uppercase tracking-wider text-[#C98CA2]">
             04. Positions of Responsibility & Community Leadership
           </h2>
         </div>
@@ -355,21 +355,21 @@ export default function AboutPage() {
           {responsibilities.map((pos, idx) => (
             <Card
               key={idx}
-              className="p-6 border-[hsla(30,15%,85%,0.08)] bg-[#1A1512]/85 flex flex-col justify-between"
+              className="p-6 border-[hsla(340,20%,80%,0.1)] bg-[#1E1716]/85 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <Badge variant="outline" className="text-[10px] text-[#FCF1D0] border-[#FCF1D0]/30">
+                  <Badge variant="outline" className="text-[10px] text-[#C98CA2] border-[#C98CA2]/30">
                     {pos.period}
                   </Badge>
                 </div>
                 <h3 className="text-lg font-bold text-[#FDFBF7]">
                   {pos.role}
                 </h3>
-                <p className="text-xs font-mono text-[#D4B595] mt-1 mb-3">
+                <p className="text-xs font-mono text-[#C98CA2] mt-1 mb-3">
                   {pos.organization}
                 </p>
-                <p className="text-xs sm:text-sm text-[#C5BDB5] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#D0C5C0] leading-relaxed">
                   {pos.desc}
                 </p>
               </div>
@@ -381,8 +381,8 @@ export default function AboutPage() {
       {/* 05. Technical Skills Matrix */}
       <section className="mb-16">
         <div className="flex items-center gap-2 mb-6">
-          <Code2 className="h-4 w-4 text-[#FCF1D0]" />
-          <h2 className="text-xs font-mono uppercase tracking-wider text-[#D4B595]">
+          <Code2 className="h-4 w-4 text-[#C98CA2]" />
+          <h2 className="text-xs font-mono uppercase tracking-wider text-[#C98CA2]">
             05. Technical Skills Matrix
           </h2>
         </div>
@@ -391,9 +391,9 @@ export default function AboutPage() {
           {skillCategories.map((cat, idx) => (
             <Card
               key={idx}
-              className="p-5 border-[hsla(30,15%,85%,0.08)] bg-[#1A1512]/85"
+              className="p-5 border-[hsla(340,20%,80%,0.1)] bg-[#1E1716]/85"
             >
-              <div className="flex items-center gap-2.5 mb-3 pb-2.5 border-b border-[hsla(30,15%,85%,0.06)]">
+              <div className="flex items-center gap-2.5 mb-3 pb-2.5 border-b border-[hsla(340,20%,80%,0.08)]">
                 {cat.icon}
                 <h3 className="text-sm font-bold text-[#FDFBF7] font-mono">
                   {cat.title}
@@ -404,14 +404,14 @@ export default function AboutPage() {
                   <Badge
                     key={iIdx}
                     variant="outline"
-                    className="text-xs py-0.5 px-2 text-[#FDFBF7] border-[hsla(30,15%,85%,0.15)] bg-[#241E1A]/60"
+                    className="text-xs py-0.5 px-2 text-[#FDFBF7] border-[hsla(340,20%,80%,0.15)] bg-[#2A2120]/60"
                   >
                     {item}
                   </Badge>
                 ))}
               </div>
               {cat.note && (
-                <p className="text-[11px] font-mono text-[#8C827A] mt-2">
+                <p className="text-[11px] font-mono text-[#9E8E92] mt-2">
                   * {cat.note}
                 </p>
               )}
@@ -420,10 +420,10 @@ export default function AboutPage() {
         </div>
 
         {/* Relevant Coursework */}
-        <Card className="p-5 border-[hsla(30,15%,85%,0.08)] bg-[#1A1512]/85">
+        <Card className="p-5 border-[hsla(340,20%,80%,0.1)] bg-[#1E1716]/85">
           <div className="flex items-center gap-2 mb-3">
-            <BookOpen className="h-4 w-4 text-[#FCF1D0]" />
-            <h3 className="text-xs font-mono uppercase tracking-wider text-[#D4B595]">
+            <BookOpen className="h-4 w-4 text-[#C98CA2]" />
+            <h3 className="text-xs font-mono uppercase tracking-wider text-[#C98CA2]">
               Relevant Computer Science & Data Science Coursework:
             </h3>
           </div>
@@ -443,19 +443,19 @@ export default function AboutPage() {
 
       {/* 06. Core Principles */}
       <section className="mb-12">
-        <h2 className="text-xs font-mono uppercase tracking-wider text-[#D4B595] mb-6">
+        <h2 className="text-xs font-mono uppercase tracking-wider text-[#C98CA2] mb-6">
           06. Engineering Philosophy & Systems Principles
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {principles.map((p, idx) => (
-            <Card key={idx} className="p-6 border-[hsla(30,15%,85%,0.08)] bg-[#1A1512]/85">
-              <div className="p-2.5 rounded-lg bg-[#241E1A] border border-[hsla(30,15%,85%,0.08)] w-fit mb-4">
+            <Card key={idx} className="p-6 border-[hsla(340,20%,80%,0.1)] bg-[#1E1716]/85">
+              <div className="p-2.5 rounded-lg bg-[#2A2120] border border-[hsla(340,20%,80%,0.1)] w-fit mb-4">
                 {p.icon}
               </div>
               <h3 className="text-base font-bold text-[#FDFBF7] mb-2">
                 {p.title}
               </h3>
-              <p className="text-sm text-[#C5BDB5] leading-relaxed">
+              <p className="text-sm text-[#D0C5C0] leading-relaxed">
                 {p.desc}
               </p>
             </Card>
