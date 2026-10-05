@@ -40,7 +40,7 @@ export default function Button({
     <Component
       data-button-variant={variant}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-lg font-mono transition-all duration-200 cursor-pointer disabled:pointer-events-none disabled:opacity-50 select-none",
+        "inline-flex items-center justify-center gap-2 rounded-lg font-mono transition-all duration-200 cursor-pointer disabled:pointer-events-none disabled:opacity-50 select-none hover:translate-y-[-2px] active:translate-y-0",
         sizeClasses[size],
         variantClasses[variant],
         className

@@ -20,7 +20,7 @@ export default function Card({
       className={cn(
         "rounded-xl bg-[#1E1716]/85 backdrop-blur-md border border-[hsla(20,20%,85%,0.08)] shadow-[0_8px_32px_0_rgba(0,0,0,0.5)] transition-all duration-300",
         hoverGlow &&
-          "hover:border-[#C98CA2]/40 hover:bg-[#2A2120]/90 hover:shadow-[0_12px_40px_rgba(201,140,162,0.15)]",
+          "hover:border-[#C98CA2]/40 hover:bg-[#2A2120]/90 hover:shadow-[0_12px_40px_rgba(201,140,162,0.15)] hover:translate-y-[-2px]",
         className
       )}
       {...props}

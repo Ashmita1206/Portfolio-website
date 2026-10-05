@@ -407,3 +407,13 @@ section,
   background-color: #FBF6F7 !important;
   color: #B85B78 !important;
 }
+
+/* Preloader Curtain Backgrounds */
+.preloader-curtain {
+  background-color: #0B0806;
+}
+
+.light .preloader-curtain,
+[data-theme="light"] .preloader-curtain {
+  background-color: #FCFBF9;
+}

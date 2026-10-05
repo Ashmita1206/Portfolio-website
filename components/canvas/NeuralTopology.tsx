@@ -17,7 +17,7 @@ export default function NeuralTopology({ className = "" }: NeuralTopologyProps) 
   const frameCounterRef = useRef(0);
   const isVisibleRef = useRef(true);
   const mouseRef = useRef({ x: 0, y: 0 });
-  const clockRef = useRef(new THREE.Clock());
+  const startTimeRef = useRef(typeof performance !== "undefined" ? performance.now() : Date.now());
   const pointsRef = useRef<THREE.Points | null>(null);
   const linesRef = useRef<THREE.Line | null>(null);
 
@@ -149,7 +149,7 @@ export default function NeuralTopology({ className = "" }: NeuralTopologyProps) 
         <NeuralPoints
           pointsRef={pointsRef}
           mouseRef={mouseRef}
-          clockRef={clockRef}
+          startTimeRef={startTimeRef}
           theme={currentTheme}
         />
 
@@ -171,21 +171,27 @@ export default function NeuralTopology({ className = "" }: NeuralTopologyProps) 
 function NeuralPoints({
   pointsRef,
   mouseRef,
-  clockRef,
+  startTimeRef,
   theme = "dark",
 }: {
   pointsRef: React.RefObject<THREE.Points | null>;
   mouseRef: React.RefObject<{ x: number; y: number }>;
-  clockRef: React.RefObject<THREE.Clock>;
+  startTimeRef: React.RefObject<number>;
   theme?: string;
 }) {
   // Initialize mouse tracking is now in the outer function
 
   useFrame((state, delta) => {
-    if (!pointsRef.current) return;
+    if (!pointsRef.current || !pointsRef.current.geometry) return;
 
-    const elapsedTime = clockRef.current.getElapsedTime();
-    const positions = pointsRef.current.geometry.attributes.position.array;
+    const positionAttribute = pointsRef.current.geometry.attributes?.position;
+    if (!positionAttribute || !positionAttribute.array) return;
+
+    const currentTime = typeof performance !== "undefined" ? performance.now() : Date.now();
+    const elapsedTime = (currentTime - (startTimeRef.current ?? currentTime)) * 0.001;
+    const mouseX = mouseRef.current?.x ?? 0;
+    const mouseY = mouseRef.current?.y ?? 0;
+    const positions = positionAttribute.array as Float32Array;
     const particleCount = positions.length / 3;
 
     // Apply gentle wave/drift animation and mouse repulsion
@@ -197,18 +203,18 @@ function NeuralPoints({
       positions[i3] =
         Math.sin(elapsedTime * 0.1 + offset) * 0.5 +
         Math.cos(elapsedTime * 0.15 + offset) * 0.3 +
-        (mouseRef.current.x * 0.5); // Mouse influence
+        (mouseX * 0.5); // Mouse influence
 
       positions[i3 + 1] =
         Math.cos(elapsedTime * 0.08 + offset) * 0.4 +
         Math.sin(elapsedTime * 0.12 + offset) * 0.3 +
-        (mouseRef.current.y * 0.5); // Mouse influence
+        (mouseY * 0.5); // Mouse influence
 
       positions[i3 + 2] =
         Math.sin(elapsedTime * 0.06 + offset) * 0.3;
     }
 
-    pointsRef.current.geometry.attributes.position.needsUpdate = true;
+    positionAttribute.needsUpdate = true;
   });
 
   return (

@@ -6,7 +6,7 @@ import SystemsMap from "@/components/home/SystemsMap";
 import ExperienceTimeline from "@/components/home/ExperienceTimeline";
 import HonorsSection from "@/components/home/HonorsSection";
 import PublicationsSection from "@/components/home/PublicationsSection";
-import AIAssistantEmbed from "@/components/home/AIAssistantEmbed";
+import FloatingRAGWidget from "@/components/home/FloatingRAGWidget";
 import { getFeaturedProjects } from "@/lib/projects";
 
 export const metadata = {
@@ -20,7 +20,7 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col w-full">
-      {/* 01. Hero Section with Dusty Rose & Crema Marfil Primary CTA */}
+      {/* 01. Hero Section with Editorial Glassmorphic Photo & Tech Stack */}
       <HeroSection />
 
       {/* 02. Live System Telemetry Banner */}
@@ -41,8 +41,8 @@ export default async function Home() {
       {/* 07. Research Papers & Technical Publications */}
       <PublicationsSection />
 
-      {/* 08. Embedded AI Assistant Terminal */}
-      <AIAssistantEmbed />
+      {/* 08. Floating RAG & Faster-Whisper Speech Assistant Widget */}
+      <FloatingRAGWidget />
     </div>
   );
 }
