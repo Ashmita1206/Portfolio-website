@@ -1,27 +1,28 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import CommandMenu from "@/components/layout/CommandMenu";
-import CanvasWrapper from "@/components/canvas/CanvasWrapper";
-import Preloader from "@/components/layout/Preloader";
-import { LenisWrapper } from "@/components/layout/ClientProviders";
+import { portfolioData } from "@/content/portfolio";
+import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
+import SiteHeader from "@/components/layout/SiteHeader";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Ashmita Goyal | AI/ML Engineer & Systems Builder",
-  description:
-    "Portfolio of Ashmita Goyal — B.Tech Data Science (CGPA 9.31), AI/ML at C-DOT and NSUT CoE in AI. Speech pipelines, local LLM execution, and intelligent applications.",
+  title: portfolioData.seo.title,
+  description: portfolioData.seo.description,
 };
 
 export default function RootLayout({
@@ -32,18 +33,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${plusJakarta.variable} ${cormorantGaramond.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <LenisWrapper>
-          <Preloader />
-          {/* Neural Topology Background - dynamically loaded via client wrapper */}
-          <CanvasWrapper className="fixed inset-0 z-[-1]" />
-          <Header />
-          <main className="flex-1 pb-20">{children}</main>
-          <Footer />
-          <CommandMenu />
-        </LenisWrapper>
+        <SmoothScrollProvider>
+          <SiteHeader />
+          <main className="flex-1">{children}</main>
+        </SmoothScrollProvider>
       </body>
     </html>
   );
