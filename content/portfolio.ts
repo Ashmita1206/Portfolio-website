@@ -16,21 +16,39 @@ export interface ProjectEntry {
 }
 
 export interface AchievementEntry {
+  id: string;
   title: string;
+  issuer: string;
+  date?: string;
+  category: "Hackathon" | "Recognition" | "Certification" | "Open Source";
   detail: string;
+  certificateImage?: string;
+  verificationUrl?: string;
 }
 
 export interface LeadershipEntry {
   role: string;
   organization: string;
   period: string;
+  focus: string;
   description: string;
+}
+
+export interface TechItem {
+  name: string;
+  context?: string;
 }
 
 export interface CapabilityGroup {
   id: string;
   label: string;
-  items: string[];
+  items: TechItem[];
+}
+
+export interface SocialLink {
+  id: "linkedin" | "github" | "leetcode" | "x";
+  label: string;
+  href: string;
 }
 
 export interface PortfolioData {
@@ -74,27 +92,30 @@ export interface PortfolioData {
     heading: string;
     items: ProjectEntry[];
   };
-  achievementsAndLeadership: {
+  achievements: {
     eyebrow: string;
     heading: string;
-    achievements: AchievementEntry[];
-    leadership: LeadershipEntry[];
+    subtitle: string;
+    items: AchievementEntry[];
+  };
+  leadership: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    items: LeadershipEntry[];
   };
   contact: {
     eyebrow: string;
     heading: string;
     email: string;
     location: string;
-    links: {
-      label: string;
-      href: string;
-    }[];
+    links: SocialLink[];
   };
 }
 
 export const portfolioData: PortfolioData = {
   name: {
-    first: "ASHMITA",
+    first: "Ashmita",
     last: "Goyal",
     full: "Ashmita Goyal",
   },
@@ -115,8 +136,8 @@ export const portfolioData: PortfolioData = {
     eyebrow: "About",
     heading: "Curiosity across systems, data, and design.",
     paragraphs: [
-      "Whether I am structuring speech-to-action pipelines, investigating adversarial robustness in machine learning models, or mapping user conversion funnels, I enjoy work where clear thinking turns into something people can genuinely use.",
-      "Alongside internships and building software projects, I spend time mentoring peers through student developer communities and contributing to open-source engineering.",
+      "I enjoy building practical software and AI-driven projects — from speech-processing and LLM pipelines to full-stack web applications and product analytics funnels. Working across engineering, machine learning, and data-oriented problem solving lets me turn open-ended ideas into grounded tools people can genuinely use.",
+      "Beyond coursework and internships, I actively participate in national and international hackathons across developer communities, collaborating under tight timelines to prototype ideas from scratch. I also contribute on the organizing and leadership side — coordinating hackathons, mentoring peers, and supporting open-source communities.",
     ],
     portraitSrc: "/images/ashmita-about.jpg",
     portraitAlt: "Ashmita Goyal standing portrait",
@@ -128,33 +149,86 @@ export const portfolioData: PortfolioData = {
     },
     capabilities: [
       {
-        id: "ai-speech",
-        label: "AI & Speech",
+        id: "ai-ml",
+        label: "AI, ML & LLMs",
         items: [
-          "Qwen",
-          "Whisper / Faster-Whisper",
-          "RAG",
-          "LangChain",
-          "LangGraph",
-          "Sentence Transformers",
-          "Scikit-learn",
-          "TensorFlow",
+          { name: "Python", context: "Core language for AI pipelines, APIs, and data analysis" },
+          { name: "Machine Learning", context: "Supervised modeling, evaluation & adversarial robustness" },
+          { name: "Deep Learning", context: "Neural model experimentation and security benchmarks" },
+          { name: "Generative AI", context: "Conversational assistants and document synthesis" },
+          { name: "LLMs", context: "Local inference & prompt orchestration" },
+          { name: "Qwen", context: "Local LLM pipelines at C-DOT and in Buddy" },
+          { name: "Llama", context: "Open-weights LLM experimentation" },
+          { name: "Whisper", context: "Speech transcription pipelines" },
+          { name: "Faster-Whisper", context: "Low-latency streaming ASR at C-DOT and Buddy" },
+          { name: "Hugging Face", context: "Pretrained transformers and speech/embedding models" },
+          { name: "LangChain", context: "Composable LLM & retrieval chains" },
+          { name: "LangGraph", context: "Stateful agentic workflows (Paytm-Raah & RAG)" },
+          { name: "RAG", context: "Grounded retrieval over local and clinical documents" },
+          { name: "Sentence Transformers", context: "Dense semantic embeddings for retrieval" },
+          { name: "Scikit-learn", context: "Preprocessing, classification & tabular ML" },
+          { name: "TensorFlow", context: "Model evaluation & adversarial ML research" },
         ],
       },
       {
         id: "web-backend",
         label: "Web & Backend",
-        items: ["React", "Next.js", "Node.js", "Flask", "FastAPI", "Angular", "HTML", "CSS"],
+        items: [
+          { name: "React", context: "Interactive UI applications (StackIt, HealthSphere, SaathiAi)" },
+          { name: "Next.js", context: "Full-stack App Router apps (HealthSphere, VoltGuard)" },
+          { name: "Node.js", context: "REST backends and real-time services" },
+          { name: "TypeScript", context: "Type-safe frontend and full-stack development" },
+          { name: "JavaScript", context: "Interactive web applications & scripting" },
+          { name: "Flask", context: "Python backend APIs (Buddy, Money Mentor, FundGuard)" },
+          { name: "FastAPI", context: "Async Python APIs (Paytm-Raah, SaathiAi)" },
+          { name: "Angular", context: "Task management application built at C-DOT" },
+          { name: "REST APIs", context: "Service design & client-server integration" },
+          { name: "Tailwind CSS", context: "Responsive design systems and UI styling" },
+          { name: "Vite", context: "Fast React/TypeScript frontend tooling" },
+          { name: "HTML", context: "Semantic web markup" },
+          { name: "CSS", context: "Responsive layouts & styling" },
+          { name: "Prisma", context: "Type-safe ORM & PostgreSQL schema modeling" },
+        ],
       },
       {
-        id: "languages-data",
-        label: "Languages & Databases",
-        items: ["Python", "C++", "C", "SQL", "PostgreSQL", "MySQL", "MongoDB", "ChromaDB"],
+        id: "databases-vectors",
+        label: "Databases & Vectors",
+        items: [
+          { name: "PostgreSQL", context: "Relational application storage (HealthSphere)" },
+          { name: "MySQL", context: "Relational database querying & schemas" },
+          { name: "MongoDB", context: "Document storage for full-stack apps (StackIt)" },
+          { name: "SQLite", context: "Embedded relational storage (Paytm-Raah, Buddy)" },
+          { name: "SQL", context: "Queries, views, triggers & database design" },
+          { name: "ChromaDB", context: "Local vector persistence for Buddy RAG" },
+          { name: "FAISS", context: "Dense similarity indexing & vector search" },
+          { name: "Vector Databases", context: "Semantic indexing and retrieval pipelines" },
+        ],
       },
       {
-        id: "analytics-tools",
-        label: "Analytics & Tools",
-        items: ["Mixpanel", "Metabase", "Microsoft Clarity", "Git", "GitHub", "Linux"],
+        id: "data-analytics",
+        label: "Data & Analytics",
+        items: [
+          { name: "Data Analytics", context: "Product funnel & cohort analysis at Race AI" },
+          { name: "Data Visualization", context: "Trend storytelling and KPI dashboards" },
+          { name: "Mixpanel", context: "Event tracking & conversion funnels at Race AI" },
+          { name: "Metabase", context: "Business & product reporting queries at Race AI" },
+          { name: "Microsoft Clarity", context: "User behavior & drop-off inspection at Race AI" },
+          { name: "Tableau", context: "Exploratory visual dashboards" },
+          { name: "Power BI", context: "Structured analytics reporting" },
+        ],
+      },
+      {
+        id: "languages-devops",
+        label: "Languages & DevOps",
+        items: [
+          { name: "C", context: "Foundational systems & problem solving" },
+          { name: "C++", context: "Data structures, algorithms & competitive coding" },
+          { name: "Git", context: "Version control & open-source collaboration" },
+          { name: "GitHub", context: "Repositories, pull requests & project maintenance" },
+          { name: "Linux", context: "Automation, shell workflows & C-DOT log rotation" },
+          { name: "Docker", context: "Containerized full-stack & API setups" },
+          { name: "AWS", context: "Cloud deployment & infrastructure familiarity" },
+        ],
       },
     ],
   },
@@ -242,46 +316,79 @@ export const portfolioData: PortfolioData = {
       },
     ],
   },
-  achievementsAndLeadership: {
-    eyebrow: "Recognition & Community",
-    heading: "Achievements & Leadership",
-    achievements: [
+  achievements: {
+    eyebrow: "Achievements & Recognition",
+    heading: "Competitions, Awards & Certificates",
+    subtitle:
+      "Verified hackathon podiums, finalist recognitions, and open-source honors — structured to showcase certificate images as they are added.",
+    items: [
       {
-        title: "3rd Place — Cognizance ’25, IIT Roorkee",
+        id: "cognizance-25",
+        title: "3rd Place — Cognizance ’25",
+        issuer: "IIT Roorkee",
+        date: "2025",
+        category: "Hackathon",
         detail: "National podium finish at IIT Roorkee’s annual technical festival.",
       },
       {
+        id: "dev-delight-hack",
         title: "5th Place — Dev-Delight Hack",
-        detail: "Placed top 5 among 1,000+ participants.",
+        issuer: "Dev-Delight (1,000+ Participants)",
+        category: "Hackathon",
+        detail: "Ranked top 5 across a competitive nationwide hackathon field.",
       },
       {
+        id: "hackathon-finalist",
         title: "10× Hackathon Finalist",
-        detail: "Finalist across Odoo Hackathon, HackSmart, Ascendant Agents, and others.",
+        issuer: "Odoo Hackathon, HackSmart, Ascendant Agents & others",
+        category: "Recognition",
+        detail: "Selected as a finalist across ten national and campus hackathon editions.",
       },
       {
+        id: "open-source-honors",
         title: "Open-Source Contributor & Project Admin",
-        detail: "Contributor at GSSoC & SSoC (2025); StackIt Project Admin (2026).",
+        issuer: "GSSoC, SSoC & StackIt",
+        date: "2025 – 2026",
+        category: "Open Source",
+        detail: "Selected contributor at GSSoC & SSoC (2025) and Project Admin for StackIt (2026).",
       },
     ],
-    leadership: [
+  },
+  leadership: {
+    eyebrow: "Leadership & Responsibilities",
+    heading: "Communities & Campus Roles",
+    subtitle:
+      "Leading technical societies, organizing hackathons, mentoring open-source contributors, and supporting university placement initiatives.",
+    items: [
       {
         role: "Vice President",
         organization: "Geek Room, DSEU",
         period: "2025 – Present",
+        focus: "Society Leadership & Technical Events",
         description:
-          "Co-led technical events, hackathons, society operations, and member coordination.",
+          "Co-led technical events, hackathons, society operations, and member coordination across student developer cohorts.",
       },
       {
         role: "Marketing & Outreach Team",
         organization: "Geek Room",
         period: "2026 – Present",
+        focus: "Hackathon Organizing & Community Outreach",
         description:
           "Contributed to community outreach and hackathon organisation, including Code Cubicle 6.0, Global AI Hackathon, Infer-a-Thon, and Vibe-a-thon.",
       },
       {
+        role: "Project Admin — StackIt",
+        organization: "Open-Source Community",
+        period: "2026",
+        focus: "Open-Source Maintainer & Mentorship",
+        description:
+          "Directed issue triage, code reviews, and feature coordination for community contributors building on StackIt.",
+      },
+      {
         role: "Placement Cell Member",
-        organization: "DSEU",
+        organization: "Delhi Skill and Entrepreneurship University (DSEU)",
         period: "2024 – Present",
+        focus: "Industry Outreach & Student Readiness",
         description:
           "Supported placement drives, recruiter outreach, and career-focused workshops.",
       },
@@ -293,9 +400,10 @@ export const portfolioData: PortfolioData = {
     email: "ashmitagoyal1206@gmail.com",
     location: "Delhi, India",
     links: [
-      { label: "LinkedIn", href: "https://www.linkedin.com/in/ashmita-goyal" },
-      { label: "GitHub", href: "https://github.com/Ashmita1206" },
-      { label: "LeetCode", href: "https://leetcode.com/u/Ashmita1206/" },
+      { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/ashmita-goyal" },
+      { id: "github", label: "GitHub", href: "https://github.com/Ashmita1206" },
+      { id: "leetcode", label: "LeetCode", href: "https://leetcode.com/u/Ashmita1206/" },
+      { id: "x", label: "X", href: "https://x.com/ashmita_120906" },
     ],
   },
 };

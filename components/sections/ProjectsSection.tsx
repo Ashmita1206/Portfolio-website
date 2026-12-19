@@ -1,6 +1,8 @@
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import { portfolioData, ProjectEntry } from "@/content/portfolio";
+import SectionHeading from "@/components/ui/SectionHeading";
+import { TechIcon } from "@/components/ui/TechIcon";
 
 function ProjectArtwork({ theme }: { theme: ProjectEntry["visualTheme"] }) {
   const bgMap: Record<ProjectEntry["visualTheme"], string> = {
@@ -160,14 +162,9 @@ export default function ProjectsSection() {
   const { projects } = portfolioData;
 
   return (
-    <section id="projects" className="py-16 sm:py-20 lg:py-24">
+    <section id="projects" className="scroll-mt-24 py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-[1180px] px-5 sm:px-7">
-        <span className="block font-serif italic text-[20px] text-[#8A4E57] mb-1.5">
-          {projects.eyebrow}
-        </span>
-        <h2 className="font-serif italic font-semibold text-[clamp(2.15rem,4.2vw,3.15rem)] tracking-[-0.02em] leading-[1.08] text-[#8A4E57] mb-9">
-          {projects.heading}
-        </h2>
+        <SectionHeading label={projects.eyebrow} title={projects.heading} />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {projects.items.map((project) => (
@@ -189,9 +186,10 @@ export default function ProjectsSection() {
                     {project.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="text-[11.5px] font-medium px-2.5 py-1 rounded-full bg-[#F4EDE3] text-[#5E534F] border border-[#C9AA7A]/25"
+                        className="inline-flex items-center gap-1.5 text-[11.5px] font-medium px-2.5 py-1 rounded-full bg-[#F4EDE3] text-[#5E534F] border border-[#C9AA7A]/25"
                       >
-                        {tech}
+                        <TechIcon name={tech} className="h-3 w-3 shrink-0" />
+                        <span>{tech}</span>
                       </span>
                     ))}
                   </div>
