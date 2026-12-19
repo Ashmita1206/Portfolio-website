@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { portfolioData } from "@/content/portfolio";
+import SectionHeading from "@/components/ui/SectionHeading";
+import { TechIcon } from "@/components/ui/TechIcon";
 
 export default function AboutSection() {
   const { about } = portfolioData;
@@ -12,19 +14,18 @@ export default function AboutSection() {
     about.capabilities.find((g) => g.id === activeGroupId) ?? about.capabilities[0];
 
   return (
-    <section id="about" className="py-16 sm:py-20 lg:py-24">
+    <section id="about" className="scroll-mt-24 py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-[1180px] px-5 sm:px-7">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* LEFT: Concise Narrative, Education & Quiet Capability Tabs */}
+          {/* LEFT: Concise Narrative, Education & Categorized Technology Logos */}
           <div className="lg:col-span-7 min-w-0">
-            <span className="block font-serif italic text-[20px] text-[#8A4E57] mb-1.5">
-              {about.eyebrow}
-            </span>
-            <h2 className="font-serif italic font-semibold text-[clamp(2.15rem,4.2vw,3.15rem)] tracking-[-0.02em] leading-[1.08] text-[#8A4E57] mb-6">
-              {about.heading}
-            </h2>
+            <SectionHeading
+              label={about.eyebrow}
+              title={about.heading}
+              className="mb-6 sm:mb-7"
+            />
 
-            <div className="space-y-4 text-[15.5px] sm:text-[16px] leading-[1.68] text-[#5E534F]">
+            <div className="space-y-4 text-[15.5px] sm:text-[16px] leading-[1.7] text-[#5E534F]">
               {about.paragraphs.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
@@ -45,9 +46,13 @@ export default function AboutSection() {
               </span>
             </div>
 
-            {/* Interactive Capability Index */}
-            <div className="mt-7 pt-6 border-t border-[#C9AA7A]/28">
-              <div className="flex flex-wrap gap-2 mb-3.5" role="tablist" aria-label="Areas of work">
+            {/* Categorized Technology Stack with Official Logos */}
+            <div className="mt-8 pt-6 border-t border-[#C9AA7A]/30">
+              <div
+                className="flex flex-wrap gap-2 mb-4"
+                role="tablist"
+                aria-label="Technology categories"
+              >
                 {about.capabilities.map((group) => {
                   const isSelected = group.id === activeGroup.id;
                   return (
@@ -59,8 +64,8 @@ export default function AboutSection() {
                       onClick={() => setActiveGroupId(group.id)}
                       className={`px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold transition-colors cursor-pointer border ${
                         isSelected
-                          ? "bg-[#A66770] border-[#A66770] text-[#FFFDF9]"
-                          : "bg-transparent border-[#C9AA7A]/38 text-[#5E534F] hover:text-[#241D1B] hover:border-[#A66770]/50"
+                          ? "bg-[#A66770] border-[#A66770] text-[#FFFDF9] shadow-[0_6px_16px_-8px_rgba(166,103,112,0.55)]"
+                          : "bg-[#FFFDF9]/80 border-[#C9AA7A]/38 text-[#5E534F] hover:text-[#241D1B] hover:border-[#A66770]/50"
                       }`}
                     >
                       {group.label}
@@ -69,9 +74,25 @@ export default function AboutSection() {
                 })}
               </div>
 
-              <p className="text-[14px] font-medium text-[#241D1B] leading-relaxed">
-                {activeGroup.items.join(" \u00b7 ")}
-              </p>
+              <div
+                role="tabpanel"
+                aria-label={activeGroup.label}
+                className="flex flex-wrap gap-2.5"
+              >
+                {activeGroup.items.map((tech) => (
+                  <span
+                    key={tech.name}
+                    title={tech.context || tech.name}
+                    className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FFFDF9] border border-[#C9AA7A]/35 text-[13px] font-medium text-[#241D1B] shadow-[0_4px_12px_-6px_rgba(72,48,42,0.08)] hover:border-[#A66770]/55 hover:-translate-y-0.5 transition-all duration-200"
+                  >
+                    <TechIcon
+                      name={tech.name}
+                      className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:scale-110"
+                    />
+                    <span>{tech.name}</span>
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 

@@ -107,13 +107,9 @@ export default function HeroSection() {
 
           {/* RIGHT: Prominent Name, Two-Line Intro & Quiet Actions */}
           <div className="order-1 lg:order-2 lg:col-span-7 min-w-0 reveal-soft">
-            <h1 className="mb-6 sm:mb-7">
-              <span className="block font-serif italic font-semibold tracking-[-0.015em] leading-[0.92] text-[#8A4E57] text-[clamp(2.9rem,11.2vw,6.2rem)] lg:text-[clamp(4rem,6.6vw,6.4rem)]">
-                {portfolioData.name.first}
-              </span>
-              <span className="block font-serif italic font-semibold tracking-[-0.02em] leading-[0.92] text-[#8A4E57] text-[clamp(2.7rem,10vw,5.4rem)] lg:text-[clamp(3.5rem,5.6vw,5.4rem)] mt-0.5 sm:mt-1 ml-0.5">
-                {portfolioData.name.last}
-              </span>
+            <h1 className="mb-6 sm:mb-7 font-serif italic font-semibold tracking-[-0.02em] leading-[0.96] text-[#8A4E57] text-[clamp(3.25rem,11vw,5.9rem)] lg:text-[clamp(4.1rem,6.3vw,5.9rem)]">
+              <span className="block">{portfolioData.name.first}</span>
+              <span className="block mt-1">{portfolioData.name.last}</span>
             </h1>
 
             <p className="max-w-[50ch] text-[15.5px] sm:text-[17px] leading-[1.68] text-[#5E534F] font-normal mb-8">

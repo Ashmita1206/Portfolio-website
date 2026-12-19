@@ -1,5 +1,6 @@
 import React from "react";
 import { portfolioData } from "@/content/portfolio";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 export default function ExperienceSection() {
   const { experience } = portfolioData;
@@ -7,15 +8,10 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="py-16 sm:py-20 lg:py-24 bg-[#F4EDE3] border-y border-[#C9AA7A]/25"
+      className="scroll-mt-24 py-16 sm:py-20 lg:py-24 bg-[#F4EDE3] border-y border-[#C9AA7A]/25"
     >
       <div className="mx-auto max-w-[1180px] px-5 sm:px-7">
-        <span className="block font-serif italic text-[20px] text-[#8A4E57] mb-1.5">
-          {experience.eyebrow}
-        </span>
-        <h2 className="font-serif italic font-semibold text-[clamp(2.15rem,4.2vw,3.15rem)] tracking-[-0.02em] leading-[1.08] text-[#8A4E57] mb-9">
-          {experience.heading}
-        </h2>
+        <SectionHeading label={experience.eyebrow} title={experience.heading} />
 
         <div className="relative pl-7 sm:pl-9 flex flex-col gap-5 sm:gap-6">
           {/* Hairline vertical guide */}

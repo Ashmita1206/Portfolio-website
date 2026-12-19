@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { portfolioData } from "@/content/portfolio";
+import { BrandSocialIcon } from "@/components/ui/TechIcon";
 
 export default function ContactSection() {
   const { contact, name } = portfolioData;
@@ -15,14 +16,14 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="pt-16 sm:pt-20 pb-10">
+    <section id="contact" className="scroll-mt-24 pt-16 sm:pt-20 pb-10">
       <div className="mx-auto max-w-[1180px] px-5 sm:px-7">
-        <div className="fluted-rose-surface rounded-[2rem] sm:rounded-[2.4rem] px-6 py-9 sm:px-12 sm:py-13 border-[1.5px] border-[#E2C18A]/65 shadow-[0_28px_60px_-22px_rgba(105,55,62,0.42)] text-[#FFFDF9] grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-8 lg:gap-10 items-end">
+        <div className="fluted-rose-surface rounded-[2rem] sm:rounded-[2.4rem] px-6 py-9 sm:px-12 sm:py-13 border-[1.5px] border-[#E2C18A]/65 shadow-[0_28px_60px_-22px_rgba(105,55,62,0.42)] text-[#FFFDF9] grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-8 lg:gap-10 items-end">
           <div>
             <span className="block font-serif italic text-[21px] text-[#FFFDF9]/85 mb-1.5">
               {contact.eyebrow}
             </span>
-            <h2 className="font-serif italic font-semibold text-[clamp(2.2rem,4.6vw,3.45rem)] tracking-[-0.02em] leading-[1.06] text-[#FFFDF9] mb-6">
+            <h2 className="font-serif italic font-bold text-[clamp(2.2rem,4.6vw,3.45rem)] tracking-[-0.02em] leading-[1.06] text-[#FFFDF9] mb-6">
               {contact.heading}
             </h2>
 
@@ -51,12 +52,14 @@ export default function ContactSection() {
             <div className="flex flex-wrap gap-2.5 lg:justify-end">
               {contact.links.map((link) => (
                 <a
-                  key={link.label}
+                  key={link.id}
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#FFFDF9]/44 bg-[#FFFDF9]/10 text-[#FFFDF9] text-[13px] font-medium hover:bg-[#FFFDF9]/20 transition-colors"
+                  aria-label={`${link.label} profile`}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#FFFDF9]/44 bg-[#FFFDF9]/10 text-[#FFFDF9] text-[13px] font-medium hover:bg-[#FFFDF9]/20 transition-colors"
                 >
+                  <BrandSocialIcon id={link.id} className="h-3.5 w-3.5 shrink-0" />
                   <span>{link.label}</span>
                   <ArrowUpRight className="h-3.5 w-3.5 opacity-85" />
                 </a>
