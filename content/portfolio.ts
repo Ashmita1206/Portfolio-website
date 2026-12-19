@@ -5,14 +5,20 @@ export interface ExperienceEntry {
   highlights: string[];
 }
 
+export type ProjectStatus = "Completed" | "In Progress" | "Experimental";
+
 export interface ProjectEntry {
   id: string;
   title: string;
   description: string;
+  status: ProjectStatus;
   technologies: string[];
   githubUrl: string;
   demoUrl?: string;
-  visualTheme: "buddy" | "healthsphere" | "money-mentor" | "stackit";
+  coverImage?: string;
+  coverAlt?: string;
+  highlights?: string[];
+  visualTheme?: "buddy" | "healthsphere" | "money-mentor" | "stackit" | "default";
 }
 
 export interface AchievementEntry {
@@ -267,10 +273,12 @@ export const portfolioData: PortfolioData = {
   projects: {
     eyebrow: "Selected Projects",
     heading: "Things I’ve built",
+    // Add, remove, or reorder entries here — the carousel adapts automatically.
     items: [
       {
         id: "buddy",
         title: "Buddy – Intelligent Voice Assistant",
+        status: "Completed",
         description:
           "Python-based voice assistant integrating speech recognition, contextual document retrieval, and desktop and browser automation using Qwen and Faster-Whisper.",
         technologies: [
@@ -283,35 +291,57 @@ export const portfolioData: PortfolioData = {
           "Linux",
         ],
         githubUrl: "https://github.com/Ashmita1206/AI-VOICE-ASSISTANT",
+        highlights: [
+          "Converts spoken commands into structured actions using Faster-Whisper speech recognition and local Qwen inference.",
+          "Indexes local documents with Sentence Transformers and ChromaDB for grounded contextual Q&A.",
+          "Supports desktop and browser automation workflows orchestrated behind a Python/Flask service layer.",
+        ],
         visualTheme: "buddy",
       },
       {
         id: "healthsphere",
         title: "HealthSphere – Personal Healthcare Companion",
+        status: "Completed",
         description:
           "Full-stack application for health tracking, conversational assistance, document understanding, and personalized insights.",
         technologies: ["Next.js", "Node.js", "PostgreSQL", "Prisma"],
         githubUrl: "https://github.com/Ashmita1206/HealthSphere",
         demoUrl: "https://health-sphere-2lo5.vercel.app/",
+        highlights: [
+          "Unites personal health metric tracking and longitudinal medical history in a Next.js full-stack experience.",
+          "Persists structured records reliably in PostgreSQL via Prisma schemas and Node.js APIs.",
+          "Provides conversational assistance and report comprehension tailored to user health documents.",
+        ],
         visualTheme: "healthsphere",
       },
       {
         id: "money-mentor",
         title: "Money Mentor – AI Financial Assistant",
+        status: "In Progress",
         description:
           "Flask-based financial assistant combining expense tracking with AI-powered conversational guidance using the OpenAI API.",
         technologies: ["Python", "Flask", "OpenAI API"],
         githubUrl: "https://github.com/Ashmita1206/money-mentor",
+        highlights: [
+          "Pairs everyday expense recording and categorization with conversational budgeting prompts.",
+          "Connects a lightweight Python/Flask backend to OpenAI API reasoning for contextual financial explanations.",
+        ],
         visualTheme: "money-mentor",
       },
       {
         id: "stackit",
         title: "StackIt – Collaborative Q&A Platform",
+        status: "Completed",
         description:
           "Full-stack Q&A platform built for asking questions, sharing technical knowledge, and collaborative learning.",
         technologies: ["React", "Node.js", "MongoDB", "Tailwind CSS"],
         githubUrl: "https://github.com/Ashmita1206/StackIt",
         demoUrl: "https://stack-it-v6rz.vercel.app/",
+        highlights: [
+          "Enables developers and students to post technical questions, answers, and structured community threads.",
+          "Built with React, Tailwind CSS, Node.js, and MongoDB for responsive navigation and persistent threads.",
+          "Maintained as an active open-source community project with verified live deployment on Vercel.",
+        ],
         visualTheme: "stackit",
       },
     ],
