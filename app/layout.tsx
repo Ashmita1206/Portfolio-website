@@ -5,6 +5,7 @@ import { portfolioData } from "@/content/portfolio";
 import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
 import SiteHeader from "@/components/layout/SiteHeader";
 import PortfolioAssistant from "@/components/chat/PortfolioAssistant";
+import { Analytics } from '@vercel/analytics/next';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -42,6 +43,7 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <PortfolioAssistant />
         </SmoothScrollProvider>
+        <Analytics />
       </body>
     </html>
   );
