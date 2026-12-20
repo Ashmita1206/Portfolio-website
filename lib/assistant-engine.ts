@@ -27,7 +27,7 @@ IDENTITY & EDUCATION:
 - Education: ${about.education.degree} at ${about.education.institution} (${about.education.period}), ${about.education.location}.
 - Summary: ${about.paragraphs.join(" ")}
 
-EXPERIENCE (Reverse chronological):
+EXPERIENCE (Chronological — oldest to newest):
 ${experience.items.map((e) => `- ${e.role} at ${e.organization} (${e.period}): ${e.highlights.join(" ")}`).join("\n")}
 
 SELECTED PROJECTS:
@@ -182,11 +182,8 @@ export function generateGroundedReply(history: ChatTurn[]): AssistantReply {
   if (topic === "projects" && /live|demo|deployed/.test(q)) {
     return {
       reply:
-        "Among her verified public deployments, HealthSphere (https://health-sphere-2lo5.vercel.app/), StackIt (https://stack-it-v6rz.vercel.app/), and PulseOs (https://full-stack-to-do-app-psi.vercel.app) are deployed live. Projects like Buddy, Money Mentor, and Paytm-Raah are available as source repositories on GitHub.",
-      links: [
-        { label: "Selected Projects", href: "#projects" },
-        { label: "Explore All Repositories", href: "#explore" },
-      ],
+        "Among her verified live public deployments, HealthSphere (https://health-sphere-2lo5.vercel.app/), StackIt (https://stack-it-v6rz.vercel.app/), CityPulse (https://city-pulse-eight.vercel.app), EduTrack / Smart India Hackathon (https://smart-india-hackathon-gules.vercel.app), and FinLearn / Appnova (https://appnova-rose.vercel.app) are deployed online. Repositories like Buddy, Money Mentor, and Paytm-Raah are available as source code on GitHub.",
+      links: [{ label: "Browse Projects", href: "#projects" }],
       mode: "grounded-engine",
     };
   }
@@ -203,8 +200,8 @@ export function generateGroundedReply(history: ChatTurn[]): AssistantReply {
     case "experience":
       return {
         reply:
-          "Ashmita has completed three internships:\n1. Data Analyst Intern at Race AI (Oct – Nov 2026): Analyzed product performance with Mixpanel, Metabase, and Microsoft Clarity, evaluating conversion funnels, marketing campaigns, and payment drop-offs.\n2. AI/ML Intern at C-DOT (Jun – Aug 2026): Built modular Qwen and Whisper/Faster-Whisper speech/LLM pipelines, automated Linux log rotation, and built an Angular task management app.\n3. AI/ML Research Intern at NSUT's Centre of Excellence in AI (Jun – Aug 2025): Researched AI security, adversarial robustness, and secure ML systems.",
-        links: [{ label: "View Experience Timeline", href: "#experience" }],
+          "Ashmita has completed three internships (in chronological order):\n1. AI/ML Research Intern at NSUT's Centre of Excellence in AI (Jun – Aug 2025): Researched AI security, adversarial robustness, and secure ML systems.\n2. AI/ML Intern at C-DOT (Jun – Aug 2026): Built modular Qwen and Whisper/Faster-Whisper speech/LLM pipelines, automated Linux log rotation, and built an Angular task management app.\n3. Data Analyst Intern at Race AI (Oct – Nov 2026): Analyzed product performance with Mixpanel, Metabase, and Microsoft Clarity, evaluating conversion funnels, marketing campaigns, and payment drop-offs.",
+        links: [{ label: "View Experience Showcase", href: "#experience" }],
         mode: "grounded-engine",
       };
 
@@ -281,11 +278,8 @@ export function generateGroundedReply(history: ChatTurn[]): AssistantReply {
     case "projects":
       return {
         reply:
-          "Her four featured projects are:\n1. Buddy – Intelligent Voice Assistant (Python, Flask, Faster-Whisper, Qwen, ChromaDB, Linux)\n2. HealthSphere – Personal Healthcare Companion (Next.js, Node.js, PostgreSQL, Prisma — live on Vercel)\n3. Money Mentor – AI Financial Assistant (Python, Flask, OpenAI API)\n4. StackIt – Collaborative Q&A Platform (React, Node.js, MongoDB, Tailwind CSS — live on Vercel)\n\nYou can also search and filter all 34 of her public GitHub repositories — including Paytm-Raah, VoltGuard, CleanData, and SaathiAi — in the Explore My Work section!",
-        links: [
-          { label: "Selected Projects", href: "#projects" },
-          { label: "Explore All Repositories", href: "#explore" },
-        ],
+          "Her featured projects include:\n1. Buddy – Intelligent Voice Assistant (Python, Flask, Faster-Whisper, Qwen, ChromaDB, Linux)\n2. HealthSphere – Personal Healthcare Companion (React, TypeScript, Next.js, Node.js, PostgreSQL, Prisma — live on Vercel)\n3. Money Mentor – AI Financial Assistant (Python, Flask, OpenAI API)\n4. StackIt – Collaborative Q&A Platform (React, Node.js, MongoDB, Tailwind CSS — live on Vercel)\n\nYou can also search and filter all of her public GitHub repositories — including Paytm-Raah, VoltGuard, CleanData, SaathiAi, and CityPulse — directly inside the unified Projects section!",
+        links: [{ label: "Browse All Projects", href: "#projects" }],
         mode: "grounded-engine",
       };
 

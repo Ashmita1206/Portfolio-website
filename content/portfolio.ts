@@ -1,8 +1,43 @@
+export type ExperienceBrandKey = "nsut" | "cdot" | "race-ai";
+
+export interface ExperienceWorkStream {
+  id: string;
+  title: string;
+  subtitle?: string;
+  overview: string;
+  implemented: string[];
+  technologies: string[];
+  learnings?: string[];
+  repoUrl?: string;
+  demoUrl?: string;
+}
+
+export interface ExperienceLinkResource {
+  label: string;
+  url: string;
+  kind?: "website" | "repository" | "demo" | "certificate" | "documentation";
+}
+
 export interface ExperienceEntry {
+  id: string;
+  brandKey: ExperienceBrandKey;
   period: string;
   organization: string;
+  organizationShort: string;
+  department?: string;
   role: string;
+  location?: string;
+  summary: string;
   highlights: string[];
+  keyWorkPreview: string[];
+  technologies: string[];
+  skillsDeveloped: string[];
+  workStreams?: ExperienceWorkStream[];
+  organizationUrl?: string;
+  certificateImage?: string;
+  certificateUrl?: string;
+  resources?: ExperienceLinkResource[];
+  editableNote?: string;
 }
 
 export type ProjectStatus = "Completed" | "In Progress" | "Experimental";
@@ -96,6 +131,7 @@ export interface PortfolioData {
   projects: {
     eyebrow: string;
     heading: string;
+    intro: string;
     items: ProjectEntry[];
   };
   achievements: {
@@ -241,38 +277,250 @@ export const portfolioData: PortfolioData = {
   experience: {
     eyebrow: "Experience",
     heading: "Where I’ve contributed",
+    // Chronological order (oldest to newest)
     items: [
       {
+        id: "nsut",
+        brandKey: "nsut",
+        period: "Jun 2025 – Aug 2025",
+        organization: "Netaji Subhas University of Technology (NSUT)",
+        organizationShort: "NSUT",
+        department: "Centre of Excellence in AI",
+        role: "AI/ML Research Intern",
+        location: "Delhi, India",
+        summary:
+          "Conducted applied research at NSUT’s Centre of Excellence in AI examining AI security, adversarial robustness, and resilient machine learning systems.",
+        highlights: [
+          "Conducted research at the Centre of Excellence in AI focusing on AI security, adversarial robustness, and secure machine learning systems.",
+          "Investigated how adversarial perturbations affect model behavior and documented safeguards for building trustworthy ML pipelines.",
+        ],
+        keyWorkPreview: [
+          "AI Security Research",
+          "Adversarial Robustness",
+          "Secure ML Evaluation",
+        ],
+        technologies: [
+          "Python",
+          "Machine Learning",
+          "Deep Learning",
+          "TensorFlow",
+          "Scikit-learn",
+          "AI Security",
+        ],
+        skillsDeveloped: [
+          "Adversarial threat evaluation methodology for ML classifiers",
+          "Structured academic research and model robustness analysis",
+          "Documenting security assumptions in machine learning workflows",
+        ],
+        workStreams: [
+          {
+            id: "nsut-ai-security",
+            title: "Adversarial Robustness & Secure ML Research",
+            subtitle: "Centre of Excellence in AI",
+            overview:
+              "Explored vulnerability patterns in supervised machine learning and deep learning models alongside defensive practices for robust inference.",
+            implemented: [
+              "Studied adversarial input behavior and model reliability at the Centre of Excellence in AI.",
+              "Evaluated secure machine learning principles and robustness benchmarks using Python, TensorFlow, and Scikit-learn.",
+            ],
+            technologies: [
+              "Python",
+              "Machine Learning",
+              "Deep Learning",
+              "TensorFlow",
+              "Scikit-learn",
+              "AI Security",
+            ],
+            learnings: [
+              "Understanding failure modes under adversarial distribution shifts and why robustness evaluation matters alongside standard accuracy.",
+            ],
+          },
+        ],
+        organizationUrl: "https://www.nsut.ac.in/",
+        editableNote:
+          "Certificates and additional research resources can be configured directly inside content/portfolio.ts once supplied.",
+      },
+      {
+        id: "cdot",
+        brandKey: "cdot",
+        period: "Jun 2026 – Aug 2026",
+        organization: "Centre for Development of Telematics (C-DOT)",
+        organizationShort: "C-DOT",
+        department: "AI, Speech Systems & Engineering",
+        role: "AI/ML Intern",
+        location: "Delhi, India",
+        summary:
+          "Developed modular speech-processing and Qwen/Whisper LLM pipelines for an intelligent voice assistant, automated Linux log rotation, and built an Angular task management application.",
+        highlights: [
+          "Developed modular speech-processing and LLM inference pipelines using Qwen and Whisper/Faster-Whisper for an intelligent voice assistant.",
+          "Implemented Linux log rotation automation and contributed log-rotation functionality alongside engineering workflow tools.",
+          "Built an Angular-based task management application supporting team task workflows.",
+        ],
+        keyWorkPreview: [
+          "AI Voice Assistant",
+          "Speech Recognition (Whisper)",
+          "Linux Log Rotation & Pulse OS",
+        ],
+        technologies: [
+          "Python",
+          "Qwen",
+          "Whisper",
+          "Faster-Whisper",
+          "Flask",
+          "Angular",
+          "TypeScript",
+          "JavaScript",
+          "Linux",
+          "TensorFlow",
+          "Git",
+        ],
+        skillsDeveloped: [
+          "Modular voice-to-LLM pipeline architecture using Qwen and Whisper / Faster-Whisper",
+          "Linux system automation, speech audio preprocessing, and operational log rotation",
+          "Frontend workflow development with Angular, TypeScript, and Flask backends",
+        ],
+        workStreams: [
+          {
+            id: "cdot-voice-assistant",
+            title: "AI Voice Assistant",
+            subtitle: "Qwen LLM & Modular Voice Pipeline",
+            overview:
+              "Built modular speech-processing and LLM inference components using Qwen and Whisper/Faster-Whisper to interpret voice commands cleanly.",
+            implemented: [
+              "Structured modular pipelines separating audio intake, transcription, LLM reasoning (Qwen), and action dispatch.",
+              "Exposed assistant workflow orchestration through lightweight Python and Flask backend interfaces.",
+            ],
+            technologies: ["Python", "Qwen", "Flask", "Faster-Whisper", "Linux"],
+            learnings: [
+              "Decoupling speech inference from LLM prompting makes local model swaps and latency tuning predictable.",
+            ],
+            repoUrl: "https://github.com/Ashmita1206/AI-VOICE-ASSISTANT",
+          },
+          {
+            id: "cdot-speech-recognition",
+            title: "Speech Recognition & Audio Processing",
+            subtitle: "Whisper / Faster-Whisper & Linux Workflow",
+            overview:
+              "Implemented Linux speech recognition and transcription workflows using Whisper/Faster-Whisper alongside lightweight ML classification.",
+            implemented: [
+              "Integrated Whisper and Faster-Whisper transcription stages tailored for responsiveness on Linux.",
+              "Combined audio feature preprocessing with a TensorFlow-based Yes/No intent classifier and Flask web interface.",
+            ],
+            technologies: [
+              "Python",
+              "Whisper",
+              "Faster-Whisper",
+              "TensorFlow",
+              "Flask",
+              "JavaScript",
+              "Linux",
+            ],
+            learnings: [
+              "Practical audio chunking, transcription pipeline design, and balancing accuracy against runtime latency.",
+            ],
+            repoUrl: "https://github.com/Ashmita1206/Speech-Recognition",
+          },
+          {
+            id: "cdot-linux-angular",
+            title: "Linux Log Rotation, Pulse OS & Angular Task App",
+            subtitle: "System Automation & Task Interface",
+            overview:
+              "Implemented automated Linux log rotation and developed an Angular-based task management application.",
+            implemented: [
+              "Implemented Linux log rotation automation to prevent unbounded log growth during sustained service operation.",
+              "Developed an Angular-based task management application with TypeScript and contributed log-rotation improvements in Pulse OS.",
+            ],
+            technologies: ["Linux", "Angular", "TypeScript", "JavaScript", "Git"],
+            learnings: [
+              "Combining Linux operational safeguards with structured frontend task workflows in Angular.",
+            ],
+            repoUrl: "https://github.com/Ashmita1206/PulseOs",
+          },
+        ],
+        organizationUrl: "https://www.cdot.in/",
+        editableNote:
+          "Official internship certificates and internal documentation links remain hidden until supplied.",
+      },
+      {
+        id: "race-ai",
+        brandKey: "race-ai",
         period: "Oct 2026 – Nov 2026",
         organization: "Race AI",
+        organizationShort: "Race AI",
+        department: "Product & Data Analytics",
         role: "Data Analyst Intern",
+        summary:
+          "Analyzed product performance across signups, GPU launches, purchases, and revenue using Mixpanel, Metabase, and Microsoft Clarity — evaluating conversion funnels and payment drop-offs.",
         highlights: [
           "Analyzed product performance using Mixpanel, Metabase, and Microsoft Clarity, tracking signups, GPU launches, purchases, and revenue.",
           "Evaluated user conversion funnels, marketing campaigns, and payment drop-offs to identify product and growth opportunities.",
         ],
-      },
-      {
-        period: "Jun 2026 – Aug 2026",
-        organization: "Centre for Development of Telematics (C-DOT)",
-        role: "AI/ML Intern",
-        highlights: [
-          "Developed modular speech-processing and LLM inference pipelines using Qwen and Whisper/Faster-Whisper for an intelligent voice assistant.",
-          "Implemented Linux log rotation automation and developed an Angular-based task management application.",
+        keyWorkPreview: [
+          "Product & Funnel Analytics",
+          "User Journeys & Drop-Offs",
+          "Campaign & Revenue Insights",
         ],
-      },
-      {
-        period: "Jun 2025 – Aug 2025",
-        organization: "Netaji Subhas University of Technology (NSUT)",
-        role: "AI/ML Research Intern",
-        highlights: [
-          "Conducted research at the Centre of Excellence in AI, focusing on AI security, adversarial robustness, and secure machine learning systems.",
+        technologies: [
+          "Mixpanel",
+          "Metabase",
+          "Microsoft Clarity",
+          "Data Analytics",
+          "Data Visualization",
+          "SQL",
+          "Python",
         ],
+        skillsDeveloped: [
+          "Measuring conversion funnels across acquisition, GPU compute launches, and checkout",
+          "Diagnosing behavioral drop-offs by pairing quantitative analytics with session insights",
+          "Translating data gaps and user journey findings into product discussions",
+        ],
+        workStreams: [
+          {
+            id: "race-funnel-analytics",
+            title: "Product Performance & Conversion Funnel Tracking",
+            subtitle: "Mixpanel, Metabase & Campaign Analysis",
+            overview:
+              "Tracked core product lifecycle events from user signups and GPU launches through purchases and revenue generation.",
+            implemented: [
+              "Evaluated user conversion funnels and marketing campaign performance to pinpoint drop-off stages.",
+              "Monitored payment drop-offs and purchase behavior to support product and growth decisions.",
+            ],
+            technologies: ["Mixpanel", "Metabase", "Data Analytics", "SQL"],
+            learnings: [
+              "Connecting marketing acquisition directly to downstream GPU launch and revenue funnels reveals where onboarding friction actually sits.",
+            ],
+          },
+          {
+            id: "race-user-behavior",
+            title: "User Journey Behavior & Drop-Off Diagnostics",
+            subtitle: "Microsoft Clarity & Product Collaboration",
+            overview:
+              "Examined qualitative session journeys alongside funnel metrics to surface behavioral friction and reporting gaps.",
+            implemented: [
+              "Analyzed user interactions via Microsoft Clarity alongside product analytics dashboards.",
+              "Surfaced conversion friction points across product and data discussions to guide flow refinements.",
+            ],
+            technologies: [
+              "Microsoft Clarity",
+              "Data Visualization",
+              "Data Analytics",
+              "Python",
+            ],
+            learnings: [
+              "Pairing session behavior with structured funnel telemetry provides clearer hypotheses than either view alone.",
+            ],
+          },
+        ],
+        editableNote:
+          "Additional product-research documents, PRDs, competitor briefs, certificates, and official links will appear here once supplied.",
       },
     ],
   },
   projects: {
-    eyebrow: "Selected Projects",
+    eyebrow: "Projects",
     heading: "Things I’ve built",
+    intro:
+      "One unified showcase syncing all public repositories from GitHub — explore AI/ML systems, full-stack web apps, data science notebooks, and open-source tools by keyword, category, source ownership, or live deployment status.",
     // Add, remove, or reorder entries here — the carousel adapts automatically.
     items: [
       {

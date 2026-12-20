@@ -18,6 +18,16 @@ import {
   siPostgresql,
   siMysql,
   siSqlite,
+  siExpress,
+  siBootstrap,
+  siStreamlit,
+  siGnubash,
+  siJupyter,
+  siPhp,
+  siPytorch,
+  siVercel,
+  siFirebase,
+  siGooglegemini,
   siLangchain,
   siLanggraph,
   siHuggingface,
@@ -45,6 +55,7 @@ import {
   Bot,
   Brain,
   Cloud,
+  Cpu,
   Database,
   Eye,
   GitBranch,
@@ -52,7 +63,9 @@ import {
   Network,
   PieChart,
   Search,
+  Shield,
   Sparkles,
+  Terminal,
   Waypoints,
 } from "lucide-react";
 
@@ -75,6 +88,18 @@ const SIMPLE_ICON_MAP: Record<string, { icon: SimpleIcon; color?: string }> = {
   PostgreSQL: { icon: siPostgresql },
   MySQL: { icon: siMysql },
   SQLite: { icon: siSqlite },
+  Express: { icon: siExpress },
+  "Express.js": { icon: siExpress },
+  Bootstrap: { icon: siBootstrap },
+  Streamlit: { icon: siStreamlit },
+  Shell: { icon: siGnubash },
+  "Jupyter Notebook": { icon: siJupyter },
+  PHP: { icon: siPhp },
+  PyTorch: { icon: siPytorch },
+  Vercel: { icon: siVercel },
+  Firebase: { icon: siFirebase },
+  Gemini: { icon: siGooglegemini },
+  "Gemini API": { icon: siGooglegemini },
   LangChain: { icon: siLangchain, color: "#1C3C3C" },
   LangGraph: { icon: siLanggraph, color: "#1C3C3C" },
   "Hugging Face": { icon: siHuggingface, color: "#C98A00" },
@@ -123,6 +148,8 @@ export function TechIcon({
   switch (name) {
     case "Whisper":
     case "Faster-Whisper":
+    case "Speech Recognition":
+    case "Librosa":
       return <AudioLines aria-hidden="true" className={`${className} text-[#8A4E57]`} />;
     case "RAG":
       return <Search aria-hidden="true" className={`${className} text-[#8A4E57]`} />;
@@ -132,17 +159,30 @@ export function TechIcon({
       return <Brain aria-hidden="true" className={`${className} text-[#8A4E57]`} />;
     case "Deep Learning":
       return <Network aria-hidden="true" className={`${className} text-[#8A4E57]`} />;
+    case "AI Security":
+    case "Adversarial Robustness":
+      return <Shield aria-hidden="true" className={`${className} text-[#8A4E57]`} />;
     case "Generative AI":
       return <Sparkles aria-hidden="true" className={`${className} text-[#8A4E57]`} />;
     case "LLMs":
+    case "AI/LLMs":
+    case "OpenAI API":
+    case "MCP":
       return <Bot aria-hidden="true" className={`${className} text-[#8A4E57]`} />;
     case "ChromaDB":
     case "FAISS":
+    case "Qdrant":
     case "Vector Databases":
     case "SQL":
+    case "TSQL":
       return <Database aria-hidden="true" className={`${className} text-[#8A4E57]`} />;
     case "REST APIs":
       return <GitBranch aria-hidden="true" className={`${className} text-[#8A4E57]`} />;
+    case "Playwright":
+    case "Linux Log Rotation":
+      return <Terminal aria-hidden="true" className={`${className} text-[#8A4E57]`} />;
+    case "GPU Telemetry":
+      return <Cpu aria-hidden="true" className={`${className} text-[#8A4E57]`} />;
     case "AWS":
       return <Cloud aria-hidden="true" className={`${className} text-[#D97706]`} />;
     case "Tableau":
