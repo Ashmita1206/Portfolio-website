@@ -1,6 +1,7 @@
 <div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,55:3B0722,100:EC4899&height=210&section=header&text=Ashmita%20Goyal&fontSize=48&fontColor=FFFFFF&fontAlignY=38&desc=AI%2FML%20Developer%20%7C%20GenAI%20and%20LLM%20Builder%20%7C%20Data%20Science%20%40%20DSEU&descSize=16&descAlignY=62&animation=fadeIn" alt="Ashmita Goyal Header Banner" width="100%" />
+
 <br />
 
 <a href="https://github.com/Ashmita1206">
@@ -10,9 +11,9 @@
 <br />
 
 <a href="https://github.com/Ashmita1206"><img src="https://img.shields.io/badge/GitHub-Ashmita1206-0D1117?style=for-the-badge&logo=github&logoColor=EC4899" alt="GitHub" /></a>
+<a href="https://www.linkedin.com/in/ashmita-goyal/"><img src="https://img.shields.io/badge/LinkedIn-Ashmita_Goyal-0D1117?style=for-the-badge" alt="LinkedIn" /></a>
+<a href="https://ashmita12.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-ashmita12.vercel.app-0D1117?style=for-the-badge&logo=vercel&logoColor=EC4899" alt="Portfolio" /></a>
 <a href="https://x.com/ashmita_120906"><img src="https://img.shields.io/badge/X-@ashmita__120906-0D1117?style=for-the-badge&logo=x&logoColor=EC4899" alt="X (Twitter)" /></a>
-<a href="https://www.linkedin.com/in/ashmita-goyal/"><img src="https://img.shields.io/badge/LinkedIn-URL_Pending-0D1117?style=for-the-badge" alt="LinkedIn Placeholder" /></a>
-<a href="https:/ashmita12.vercel.app"><img src="https://img.shields.io/badge/Portfolio-Deploying_Soon-0D1117?style=for-the-badge&logo=vercel&logoColor=EC4899" alt="Portfolio Placeholder" /></a>
 <a href="mailto:ashmitagoyal1206@gmail.com"><img src="https://img.shields.io/badge/Email-ashmitagoyal1206%40gmail.com-0D1117?style=for-the-badge&logo=gmail&logoColor=EC4899" alt="Email" /></a>
 <img src="https://komarev.com/ghpvc/?username=Ashmita1206&label=PROFILE%20VIEWS&color=EC4899&style=for-the-badge" alt="Profile Views Counter" />
 
@@ -31,6 +32,7 @@ I build practical AI-powered software across the full stack — from **voice-fir
 | **Education** | B.Tech in Data Science, Delhi Skill and Entrepreneurship University (DSEU) · *Expected 2028* |
 | **Core Focus** | Generative AI, LLMs, RAG Pipelines, Agentic AI, Speech/Voice Systems, Full-Stack Software |
 | **Roles & Identity** | AI/ML Developer · Data Science Student · Software Developer · Open Source Contributor · Hackathon Organizer |
+| **Portfolio** | [ashmita12.vercel.app](https://ashmita12.vercel.app/) |
 | **Location** | Delhi, India |
 
 ---
@@ -255,8 +257,6 @@ A collection of retrieval-augmented generation and stateful agentic workflows bu
 
 | Item | Placeholder Status |
 | :--- | :--- |
-| **Portfolio Website Live URL** | `[PLACEHOLDER: Portfolio Live URL — Deployment In Progress]` |
-| **LinkedIn Profile URL** | `[PLACEHOLDER: Add LinkedIn Profile URL]` |
 | **AI Voice Assistant — Live & Demo** | `[PLACEHOLDER: AI Voice Assistant Live URL]` · `[PLACEHOLDER: AI Voice Assistant Demo Video]` |
 | **VoltGuard — Live & Demo** | `[PLACEHOLDER: VoltGuard Live URL]` · `[PLACEHOLDER: VoltGuard Demo Video]` |
 | **Silent Co-Driver — Live & Demo** | `[PLACEHOLDER: Silent Co-Driver Live URL]` · `[PLACEHOLDER: Silent Co-Driver Demo Video]` |
@@ -272,9 +272,9 @@ A collection of retrieval-augmented generation and stateful agentic workflows bu
 <div align="center">
 
 <a href="https://github.com/Ashmita1206"><img src="https://img.shields.io/badge/GitHub-Ashmita1206-0D1117?style=for-the-badge&logo=github&logoColor=EC4899" alt="GitHub" /></a>
+<a href="https://www.linkedin.com/in/ashmita-goyal/"><img src="https://img.shields.io/badge/LinkedIn-Ashmita_Goyal-0D1117?style=for-the-badge" alt="LinkedIn" /></a>
+<a href="https://ashmita12.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-ashmita12.vercel.app-0D1117?style=for-the-badge&logo=vercel&logoColor=EC4899" alt="Portfolio" /></a>
 <a href="https://x.com/ashmita_120906"><img src="https://img.shields.io/badge/X-@ashmita__120906-0D1117?style=for-the-badge&logo=x&logoColor=EC4899" alt="X" /></a>
-<a href="#pending-links--placeholders"><img src="https://img.shields.io/badge/LinkedIn-URL_Pending-0D1117?style=for-the-badge" alt="LinkedIn Placeholder" /></a>
-<a href="#pending-links--placeholders"><img src="https://img.shields.io/badge/Portfolio-Deploying_Soon-0D1117?style=for-the-badge&logo=vercel&logoColor=EC4899" alt="Portfolio Placeholder" /></a>
 <a href="mailto:ashmitagoyal1206@gmail.com"><img src="https://img.shields.io/badge/Email-ashmitagoyal1206%40gmail.com-0D1117?style=for-the-badge&logo=gmail&logoColor=EC4899" alt="Email" /></a>
 
 <br /><br />
