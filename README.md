@@ -1,7 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,55:3B0722,100:EC4899&height=210&section=header&text=Ashmita%20Goyal&fontSize=48&fontColor=FFFFFF&fontAlignY=38&desc=AI/ML%20Developer%20%7C%20GenAI%20%26%20LLM%20Builder%20%7C%20Data%20Science%20%40%20DSEU&descSize=16&descColor=FBCFE8&descAlignY=60&animation=fadeIn" alt="Ashmita Goyal Header Banner" width="100%" />
-
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,55:3B0722,100:EC4899&height=210&section=header&text=Ashmita%20Goyal&fontSize=48&fontColor=FFFFFF&fontAlignY=38&desc=AI%2FML%20Developer%20%7C%20GenAI%20and%20LLM%20Builder%20%7C%20Data%20Science%20%40%20DSEU&descSize=16&descAlignY=62&animation=fadeIn" alt="Ashmita Goyal Header Banner" width="100%" />
 <br />
 
 <a href="https://github.com/Ashmita1206">
