@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Cormorant_Garamond } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+
 import "./globals.css";
+
 import { portfolioData } from "@/content/portfolio";
 import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
 import SiteHeader from "@/components/layout/SiteHeader";
@@ -42,6 +45,9 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <PortfolioAssistant />
         </SmoothScrollProvider>
+
+        {/* Vercel Web Analytics */}
+        <Analytics />
       </body>
     </html>
   );
