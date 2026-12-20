@@ -11,8 +11,8 @@
 
 <a href="https://github.com/Ashmita1206"><img src="https://img.shields.io/badge/GitHub-Ashmita1206-0D1117?style=for-the-badge&logo=github&logoColor=EC4899" alt="GitHub" /></a>
 <a href="https://x.com/ashmita_120906"><img src="https://img.shields.io/badge/X-@ashmita__120906-0D1117?style=for-the-badge&logo=x&logoColor=EC4899" alt="X (Twitter)" /></a>
-<a href="#pending-links--placeholders"><img src="https://img.shields.io/badge/LinkedIn-URL_Pending-0D1117?style=for-the-badge" alt="LinkedIn Placeholder" /></a>
-<a href="#pending-links--placeholders"><img src="https://img.shields.io/badge/Portfolio-Deploying_Soon-0D1117?style=for-the-badge&logo=vercel&logoColor=EC4899" alt="Portfolio Placeholder" /></a>
+<a href="https://www.linkedin.com/in/ashmita-goyal/"><img src="https://img.shields.io/badge/LinkedIn-URL_Pending-0D1117?style=for-the-badge" alt="LinkedIn Placeholder" /></a>
+<a href="https:/ashmita12.vercel.app"><img src="https://img.shields.io/badge/Portfolio-Deploying_Soon-0D1117?style=for-the-badge&logo=vercel&logoColor=EC4899" alt="Portfolio Placeholder" /></a>
 <a href="mailto:ashmitagoyal1206@gmail.com"><img src="https://img.shields.io/badge/Email-ashmitagoyal1206%40gmail.com-0D1117?style=for-the-badge&logo=gmail&logoColor=EC4899" alt="Email" /></a>
 <img src="https://komarev.com/ghpvc/?username=Ashmita1206&label=PROFILE%20VIEWS&color=EC4899&style=for-the-badge" alt="Profile Views Counter" />
 
