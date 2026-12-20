@@ -12,15 +12,45 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  Code2,
+  Globe,
   Maximize2,
   Pause,
   Play,
+  RotateCcw,
+  Search,
+  Star,
+  X,
 } from "lucide-react";
-import { portfolioData, ProjectEntry } from "@/content/portfolio";
+import {
+  GitHubRepoItem,
+  ProjectCategory,
+  ProjectStatus,
+} from "@/content/github-catalog";
+import { portfolioData } from "@/content/portfolio";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { TechIcon } from "@/components/ui/TechIcon";
 import ProjectCardMedia, { getProjectStatusStyle } from "./ProjectCardMedia";
 import ProjectDetailModal from "./ProjectDetailModal";
+
+const CATEGORIES: ("All" | ProjectCategory)[] = [
+  "All",
+  "AI / ML",
+  "Web Development",
+  "Backend",
+  "Data Science",
+  "Generative AI / LLMs",
+  "Developer Tools",
+  "Other",
+];
+
+const STATUSES: ("All" | ProjectStatus)[] = [
+  "All",
+  "Completed",
+  "In Progress",
+  "Experimental",
+  "Archived",
+];
 
 const AUTOPLAY_SPEED_PX_PER_SEC = 34;
 const MANUAL_PAUSE_COOLDOWN_MS = 4500;
@@ -35,8 +65,16 @@ interface StepAnimation {
 }
 
 interface TrackMetrics {
+  bufferLeftPx: number;
   cycleWidth: number;
+  totalWidth: number;
+  stageWidth: number;
   stride: number;
+}
+
+interface ProjectsSectionProps {
+  initialRepos: GitHubRepoItem[];
+  source: "live-github" | "verified-snapshot";
 }
 
 function subscribeReducedMotion(callback: () => void): () => void {
@@ -55,13 +93,22 @@ function getReducedMotionServerSnapshot(): boolean {
   return false;
 }
 
+function formatMonthYear(iso: string) {
+  if (!iso) return "";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+}
+
 /**
- * Infinite horizontal projects showcase supporting calm autoplay, pause-on-hover/focus,
- * arrow stepping, keyboard navigation, touch swiping, reduced motion, and a detail modal.
+ * Unified GitHub projects section with live search, multi-category & repository filters
+ * above an adaptive horizontal auto-sliding carousel and accessible detail modal.
  */
-export default function ProjectsSection() {
+export default function ProjectsSection({
+  initialRepos,
+  source,
+}: ProjectsSectionProps) {
   const { projects } = portfolioData;
-  const items = projects.items;
 
   const prefersReducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
@@ -69,20 +116,147 @@ export default function ProjectsSection() {
     getReducedMotionServerSnapshot
   );
 
+  // Filter & Search States
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<"All" | ProjectCategory>("All");
+  const [selectedStatus, setSelectedStatus] = useState<"All" | ProjectStatus>("All");
+  const [onlyOriginal, setOnlyOriginal] = useState(false);
+  const [onlyDeployed, setOnlyDeployed] = useState(false);
+
+  // Carousel & Modal States
   const [isUserPaused, setIsUserPaused] = useState(false);
+  const [canScroll, setCanScroll] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [selectedProject, setSelectedProject] = useState<ProjectEntry | null>(null);
+  const [selectedRepo, setSelectedRepo] = useState<GitHubRepoItem | null>(null);
+
+  const filteredRepos = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return initialRepos.filter((repo) => {
+      if (selectedCategory !== "All" && !repo.categories.includes(selectedCategory)) {
+        return false;
+      }
+      if (selectedStatus !== "All" && repo.status !== selectedStatus) {
+        return false;
+      }
+      if (onlyOriginal && repo.fork) return false;
+      if (onlyDeployed && !repo.demoUrl) return false;
+
+      if (!q) return true;
+      return (
+        repo.name.toLowerCase().includes(q) ||
+        (repo.displayTitle ?? "").toLowerCase().includes(q) ||
+        repo.description.toLowerCase().includes(q) ||
+        repo.language.toLowerCase().includes(q) ||
+        repo.technologies.some((t) => t.toLowerCase().includes(q)) ||
+        repo.categories.some((c) => c.toLowerCase().includes(q)) ||
+        repo.topics.some((t) => t.toLowerCase().includes(q))
+      );
+    });
+  }, [
+    initialRepos,
+    searchQuery,
+    selectedCategory,
+    selectedStatus,
+    onlyOriginal,
+    onlyDeployed,
+  ]);
+
+  const isFiltering =
+    searchQuery.trim().length > 0 ||
+    selectedCategory !== "All" ||
+    selectedStatus !== "All" ||
+    onlyOriginal ||
+    onlyDeployed;
+
+  const isLoopMode = filteredRepos.length >= 3;
+
+  // Build adaptive track: NO duplication for 1-2 items; minimal prefix/suffix edge buffers for 3+ items.
+  const { trackEntries, prefixCount } = useMemo(() => {
+    const n = filteredRepos.length;
+    if (n === 0) {
+      return {
+        trackEntries: [] as {
+          key: string;
+          repo: GitHubRepoItem;
+          isPrimary: boolean;
+          flatIndex: number;
+        }[],
+        prefixCount: 0,
+      };
+    }
+
+    if (n < 3) {
+      return {
+        trackEntries: filteredRepos.map((repo, idx) => ({
+          key: `single-${repo.name}`,
+          repo,
+          isPrimary: true,
+          flatIndex: idx,
+        })),
+        prefixCount: 0,
+      };
+    }
+
+    const prefixLen = 4;
+    const suffixLen = n <= 5 ? 6 : 5;
+    const prefixRepos: GitHubRepoItem[] = [];
+    for (let i = prefixLen; i > 0; i--) {
+      prefixRepos.push(filteredRepos[(n - (i % n)) % n]);
+    }
+    const suffixRepos: GitHubRepoItem[] = [];
+    for (let i = 0; i < suffixLen; i++) {
+      suffixRepos.push(filteredRepos[i % n]);
+    }
+
+    const combined = [
+      ...prefixRepos.map((repo, idx) => ({
+        key: `prefix-${idx}-${repo.name}`,
+        repo,
+        isPrimary: false,
+      })),
+      ...filteredRepos.map((repo) => ({
+        key: `primary-${repo.name}`,
+        repo,
+        isPrimary: true,
+      })),
+      ...suffixRepos.map((repo, idx) => ({
+        key: `suffix-${idx}-${repo.name}`,
+        repo,
+        isPrimary: false,
+      })),
+    ].map((entry, flatIndex) => ({ ...entry, flatIndex }));
+
+    return { trackEntries: combined, prefixCount: prefixLen };
+  }, [filteredRepos]);
+
+  const datasetSignature = useMemo(
+    () =>
+      `${selectedCategory}|${selectedStatus}|${onlyOriginal}|${onlyDeployed}|${searchQuery.trim()}|${filteredRepos.length}`,
+    [
+      selectedCategory,
+      selectedStatus,
+      onlyOriginal,
+      onlyDeployed,
+      searchQuery,
+      filteredRepos.length,
+    ]
+  );
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const headerContainerRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
 
-  // Live animation state kept in refs to drive 60fps CSS transforms without per-frame re-renders.
   const offsetRef = useRef(0);
-  const metricsRef = useRef<TrackMetrics>({ cycleWidth: 0, stride: 360 });
+  const metricsRef = useRef<TrackMetrics>({
+    bufferLeftPx: 0,
+    cycleWidth: 0,
+    totalWidth: 0,
+    stageWidth: 0,
+    stride: 360,
+  });
   const leftGutterRef = useRef(20);
-  const initializedRef = useRef(false);
+  const activeSignatureRef = useRef("");
   const stepAnimRef = useRef<StepAnimation | null>(null);
   const lastFrameRef = useRef<number | null>(null);
   const cooldownUntilRef = useRef(0);
@@ -90,11 +264,14 @@ export default function ProjectsSection() {
   const isHoveredRef = useRef(false);
   const canHoverRef = useRef(false);
   const isFocusedWithinRef = useRef(false);
+  const isInViewRef = useRef(false);
   const isDraggingRef = useRef(false);
   const didDragRef = useRef(false);
   const isUserPausedRef = useRef(isUserPaused);
   const prefersReducedMotionRef = useRef(prefersReducedMotion);
   const modalOpenRef = useRef(false);
+  const isLoopModeRef = useRef(isLoopMode);
+  const canScrollRef = useRef(canScroll);
   const activeIndexRef = useRef(0);
 
   useEffect(() => {
@@ -106,65 +283,89 @@ export default function ProjectsSection() {
   }, [prefersReducedMotion]);
 
   useEffect(() => {
-    modalOpenRef.current = Boolean(selectedProject);
-  }, [selectedProject]);
+    modalOpenRef.current = Boolean(selectedRepo);
+  }, [selectedRepo]);
+
+  useEffect(() => {
+    isLoopModeRef.current = isLoopMode;
+  }, [isLoopMode]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
     canHoverRef.current = mq.matches;
-    const onChange = (e: MediaQueryListEvent) => {
+    const handleChange = (e: MediaQueryListEvent) => {
       canHoverRef.current = e.matches;
     };
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
+    mq.addEventListener("change", handleChange);
+    return () => mq.removeEventListener("change", handleChange);
   }, []);
 
-  // Repeat items cleanly if there are few projects so a single cycle always fills wide desktop screens.
-  const cycleItems = useMemo(() => {
-    if (items.length === 0) return [];
-    const repeats = items.length < 4 ? Math.ceil(4 / items.length) : 1;
-    const repeated: ProjectEntry[] = [];
-    for (let r = 0; r < repeats; r++) {
-      repeated.push(...items);
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      isInViewRef.current = true;
+      return;
     }
-    return repeated;
-  }, [items]);
-
-  const trackEntries = useMemo(() => {
-    return [0, 1, 2, 3].flatMap((cycleIdx) =>
-      cycleItems.map((project, idxInCycle) => ({
-        key: `${cycleIdx}-${idxInCycle}-${project.id}`,
-        project,
-        isPrimary: cycleIdx === 1 && idxInCycle < items.length,
-        flatIndex: cycleIdx * cycleItems.length + idxInCycle,
-      }))
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        isInViewRef.current = entry.isIntersecting;
+      },
+      { threshold: 0.1 }
     );
-  }, [cycleItems, items.length]);
+    io.observe(el);
+    return () => io.disconnect();
+  }, [filteredRepos.length]);
 
-  const wrapOffset = useCallback((rawOffset: number): number => {
-    const { cycleWidth } = metricsRef.current;
-    if (cycleWidth <= 0) return rawOffset;
+  const wrapLoopOffset = useCallback((rawOffset: number): number => {
+    const { bufferLeftPx, cycleWidth } = metricsRef.current;
+    if (!isLoopModeRef.current || cycleWidth <= 0) return rawOffset;
+
+    const minOffset = bufferLeftPx - leftGutterRef.current;
+    const maxOffset = minOffset + cycleWidth;
     let next = rawOffset;
-    while (next >= cycleWidth * 2.5) next -= cycleWidth;
-    while (next < cycleWidth * 0.5) next += cycleWidth;
+    while (next >= maxOffset) next -= cycleWidth;
+    while (next < minOffset) next += cycleWidth;
     return next;
   }, []);
 
-  const syncActiveDot = useCallback(
+  const clampBoundedOffset = useCallback((rawOffset: number): number => {
+    const { totalWidth, stageWidth } = metricsRef.current;
+    const minOffset = -leftGutterRef.current;
+    const maxOffset = Math.max(minOffset, totalWidth - stageWidth + leftGutterRef.current);
+    return Math.min(maxOffset, Math.max(minOffset, rawOffset));
+  }, []);
+
+  const normalizeOffset = useCallback(
+    (rawOffset: number): number =>
+      isLoopModeRef.current ? wrapLoopOffset(rawOffset) : clampBoundedOffset(rawOffset),
+    [clampBoundedOffset, wrapLoopOffset]
+  );
+
+  const syncActiveIndicator = useCallback(
     (rawOffset: number) => {
-      if (items.length === 0) return;
-      const { cycleWidth, stride } = metricsRef.current;
-      if (cycleWidth <= 0 || stride <= 0) return;
-      const focalPos = rawOffset + leftGutterRef.current + stride * 0.35;
-      const wrapped = ((focalPos % cycleWidth) + cycleWidth) % cycleWidth;
-      const idx = Math.floor(wrapped / stride) % items.length;
+      const n = filteredRepos.length;
+      if (n === 0) return;
+
+      const { bufferLeftPx, cycleWidth, stride } = metricsRef.current;
+      if (stride <= 0) return;
+
+      let idx = 0;
+      if (isLoopModeRef.current && cycleWidth > 0) {
+        const rel = rawOffset + leftGutterRef.current - bufferLeftPx + stride * 0.35;
+        const wrapped = ((rel % cycleWidth) + cycleWidth) % cycleWidth;
+        idx = Math.floor(wrapped / stride) % n;
+      } else {
+        const rel = rawOffset + leftGutterRef.current + stride * 0.35;
+        idx = Math.max(0, Math.min(n - 1, Math.floor(rel / stride)));
+      }
+
       if (idx !== activeIndexRef.current) {
         activeIndexRef.current = idx;
         setActiveIndex(idx);
       }
     },
-    [items.length]
+    [filteredRepos.length]
   );
 
   const applyTransform = useCallback(
@@ -173,55 +374,107 @@ export default function ProjectsSection() {
       if (trackRef.current) {
         trackRef.current.style.transform = `translate3d(${-nextOffset}px, 0, 0)`;
       }
-      syncActiveDot(nextOffset);
+      syncActiveIndicator(nextOffset);
     },
-    [syncActiveDot]
+    [syncActiveIndicator]
   );
 
   const measureLayout = useCallback(() => {
-    const firstCard = cardRefs.current[0];
-    const secondCard = cardRefs.current[1];
-    const cycleStartCard = cardRefs.current[cycleItems.length];
+    const stageEl = stageRef.current;
+    if (!stageEl) return;
 
-    if (!firstCard || !cycleStartCard) return;
-
-    const cycleWidth = cycleStartCard.offsetLeft - firstCard.offsetLeft;
-    const stride = secondCard
-      ? secondCard.offsetLeft - firstCard.offsetLeft
-      : cycleWidth / Math.max(1, cycleItems.length);
-
-    if (cycleWidth <= 0 || stride <= 0) return;
-
-    metricsRef.current = { cycleWidth, stride };
-
-    const stageRect = stageRef.current?.getBoundingClientRect();
+    const stageRect = stageEl.getBoundingClientRect();
     const headerRect = headerContainerRef.current?.getBoundingClientRect();
-    if (stageRect && headerRect) {
+    if (headerRect) {
       const sidePad = window.innerWidth >= 640 ? 28 : 20;
       leftGutterRef.current = Math.max(0, headerRect.left - stageRect.left + sidePad);
     }
 
-    if (!initializedRef.current) {
-      initializedRef.current = true;
-      const startOffset = wrapOffset(cycleWidth - leftGutterRef.current);
-      applyTransform(startOffset);
-    } else {
-      applyTransform(wrapOffset(offsetRef.current));
+    const n = filteredRepos.length;
+    if (n === 0) {
+      metricsRef.current = {
+        bufferLeftPx: 0,
+        cycleWidth: 0,
+        totalWidth: 0,
+        stageWidth: stageRect.width,
+        stride: 360,
+      };
+      canScrollRef.current = false;
+      setCanScroll(false);
+      applyTransform(0);
+      return;
     }
-  }, [applyTransform, cycleItems.length, wrapOffset]);
 
-  // Measure card stride / cycle width on mount and resize.
+    const firstCard = cardRefs.current[0];
+    const secondCard = cardRefs.current[1];
+    if (!firstCard) return;
+
+    const stride = secondCard
+      ? secondCard.offsetLeft - firstCard.offsetLeft
+      : firstCard.offsetWidth + (window.innerWidth >= 1024 ? 24 : 20);
+
+    let bufferLeftPx = 0;
+    let cycleWidth = n * stride;
+
+    if (n >= 3) {
+      const primaryStartCard = cardRefs.current[prefixCount];
+      const suffixStartCard = cardRefs.current[prefixCount + n];
+      if (primaryStartCard && suffixStartCard) {
+        bufferLeftPx = primaryStartCard.offsetLeft - firstCard.offsetLeft;
+        cycleWidth = suffixStartCard.offsetLeft - primaryStartCard.offsetLeft;
+      }
+    }
+
+    const lastPrimaryCard = cardRefs.current[prefixCount + n - 1];
+    const naturalSetWidth = lastPrimaryCard
+      ? lastPrimaryCard.offsetLeft +
+        lastPrimaryCard.offsetWidth -
+        (cardRefs.current[prefixCount]?.offsetLeft ?? 0)
+      : cycleWidth;
+
+    const usableViewportWidth = Math.max(0, stageRect.width - leftGutterRef.current * 1.1);
+    const needsScroll = n >= 3 || naturalSetWidth > usableViewportWidth + 16;
+
+    metricsRef.current = {
+      bufferLeftPx,
+      cycleWidth,
+      totalWidth: naturalSetWidth,
+      stageWidth: stageRect.width,
+      stride,
+    };
+
+    canScrollRef.current = needsScroll;
+    setCanScroll(needsScroll);
+
+    if (activeSignatureRef.current !== datasetSignature) {
+      activeSignatureRef.current = datasetSignature;
+      stepAnimRef.current = null;
+      const resetTarget = n >= 3 ? bufferLeftPx - leftGutterRef.current : -leftGutterRef.current;
+      applyTransform(resetTarget);
+    } else {
+      applyTransform(normalizeOffset(offsetRef.current));
+    }
+  }, [applyTransform, datasetSignature, filteredRepos.length, normalizeOffset, prefixCount]);
+
+  // Measure DOM dimensions on dataset changes & viewport resizing.
   useEffect(() => {
-    measureLayout();
+    const rafMeasure = window.requestAnimationFrame(() => {
+      measureLayout();
+    });
+
     const observer = new ResizeObserver(() => {
       measureLayout();
     });
     if (stageRef.current) observer.observe(stageRef.current);
     if (trackRef.current) observer.observe(trackRef.current);
-    return () => observer.disconnect();
+
+    return () => {
+      window.cancelAnimationFrame(rafMeasure);
+      observer.disconnect();
+    };
   }, [measureLayout]);
 
-  // Unified GPU animation loop for smooth autoplay & eased step transitions.
+  // Continuous GPU transform loop (60fps without React re-renders).
   useEffect(() => {
     let rafId = 0;
 
@@ -229,7 +482,11 @@ export default function ProjectsSection() {
       const dt = lastFrameRef.current ? Math.min(0.05, (now - lastFrameRef.current) / 1000) : 0;
       lastFrameRef.current = now;
 
-      if (!isDraggingRef.current && metricsRef.current.cycleWidth > 0) {
+      if (
+        !isDraggingRef.current &&
+        canScrollRef.current &&
+        metricsRef.current.stride > 0
+      ) {
         const anim = stepAnimRef.current;
 
         if (anim) {
@@ -240,17 +497,18 @@ export default function ProjectsSection() {
 
           if (progress >= 1) {
             stepAnimRef.current = null;
-            applyTransform(wrapOffset(anim.to));
+            applyTransform(normalizeOffset(anim.to));
           } else {
             applyTransform(current);
           }
-        } else {
-          const isPointerHovering =
+        } else if (isLoopModeRef.current && metricsRef.current.cycleWidth > 0) {
+          const pointerHovering =
             isHoveredRef.current ||
             (canHoverRef.current && Boolean(stageRef.current?.matches(":hover")));
 
           const shouldAutoplay =
-            !isPointerHovering &&
+            isInViewRef.current &&
+            !pointerHovering &&
             !isFocusedWithinRef.current &&
             !isUserPausedRef.current &&
             !prefersReducedMotionRef.current &&
@@ -258,7 +516,7 @@ export default function ProjectsSection() {
             now >= cooldownUntilRef.current;
 
           if (shouldAutoplay) {
-            const next = wrapOffset(offsetRef.current + AUTOPLAY_SPEED_PX_PER_SEC * dt);
+            const next = wrapLoopOffset(offsetRef.current + AUTOPLAY_SPEED_PX_PER_SEC * dt);
             applyTransform(next);
           }
         }
@@ -272,25 +530,39 @@ export default function ProjectsSection() {
       window.cancelAnimationFrame(rafId);
       lastFrameRef.current = null;
     };
-  }, [applyTransform, wrapOffset]);
+  }, [applyTransform, normalizeOffset, wrapLoopOffset]);
 
   const stepByCards = useCallback(
     (direction: -1 | 1) => {
-      const { cycleWidth, stride } = metricsRef.current;
-      if (cycleWidth <= 0 || stride <= 0) return;
+      const { bufferLeftPx, cycleWidth, stride } = metricsRef.current;
+      if (!canScrollRef.current || stride <= 0) return;
 
       cooldownUntilRef.current = performance.now() + MANUAL_PAUSE_COOLDOWN_MS;
-
       const baseTarget = stepAnimRef.current ? stepAnimRef.current.to : offsetRef.current;
+
+      if (!isLoopModeRef.current) {
+        const clampedTo = clampBoundedOffset(baseTarget + direction * stride);
+        stepAnimRef.current = {
+          from: offsetRef.current,
+          to: clampedTo,
+          startTime: performance.now(),
+          duration: prefersReducedMotionRef.current ? 0 : STEP_DURATION_MS,
+        };
+        return;
+      }
+
       let from = offsetRef.current;
       let to = baseTarget + direction * stride;
 
-      // Keep both endpoints comfortably inside the 4-cycle buffer for unlimited clicks either way.
-      while (to < cycleWidth * 0.5) {
+      // Keep movement cleanly inside the prefix+primary+suffix window without hitting seam edges.
+      const safeMin = Math.max(0, bufferLeftPx - stride * 2.5);
+      const safeMax = bufferLeftPx + cycleWidth + stride * 1.5;
+
+      while (to < safeMin && cycleWidth > 0) {
         from += cycleWidth;
         to += cycleWidth;
       }
-      while (to >= cycleWidth * 2.5) {
+      while (to > safeMax && cycleWidth > 0) {
         from -= cycleWidth;
         to -= cycleWidth;
       }
@@ -306,74 +578,33 @@ export default function ProjectsSection() {
         duration: prefersReducedMotionRef.current ? 0 : STEP_DURATION_MS,
       };
     },
-    [applyTransform]
+    [applyTransform, clampBoundedOffset]
   );
 
-  const goToProject = useCallback(
-    (targetIdx: number) => {
-      const { cycleWidth, stride } = metricsRef.current;
-      if (cycleWidth <= 0 || stride <= 0 || items.length === 0) return;
+  const ensureCardVisibleOnFocus = useCallback((cardEl: HTMLElement | null) => {
+    if (!cardEl || !stageRef.current || !canScrollRef.current) return;
+    const stageRect = stageRef.current.getBoundingClientRect();
+    const cardRect = cardEl.getBoundingClientRect();
+    const margin = window.innerWidth >= 640 ? 48 : 20;
 
+    let shift = 0;
+    if (cardRect.left < stageRect.left + margin) {
+      shift = cardRect.left - (stageRect.left + margin);
+    } else if (cardRect.right > stageRect.right - margin) {
+      shift = cardRect.right - (stageRect.right - margin);
+    }
+
+    if (Math.abs(shift) > 4) {
       cooldownUntilRef.current = performance.now() + MANUAL_PAUSE_COOLDOWN_MS;
-      const clamped = ((targetIdx % items.length) + items.length) % items.length;
-      const currentWrapped = wrapOffset(offsetRef.current);
-      const desiredOffset = wrapOffset(cycleWidth + clamped * stride - leftGutterRef.current);
-
-      let delta = desiredOffset - currentWrapped;
-      if (delta > cycleWidth / 2) delta -= cycleWidth;
-      if (delta < -cycleWidth / 2) delta += cycleWidth;
-
-      let from = currentWrapped;
-      let to = currentWrapped + delta;
-      while (to < cycleWidth * 0.25) {
-        from += cycleWidth;
-        to += cycleWidth;
-      }
-      while (to > cycleWidth * 2.25) {
-        from -= cycleWidth;
-        to -= cycleWidth;
-      }
-
-      if (from !== offsetRef.current) {
-        applyTransform(from);
-      }
-
       stepAnimRef.current = {
-        from,
-        to,
+        from: offsetRef.current,
+        to: offsetRef.current + shift,
         startTime: performance.now(),
-        duration: prefersReducedMotionRef.current ? 0 : STEP_DURATION_MS,
+        duration: prefersReducedMotionRef.current ? 0 : 320,
       };
-    },
-    [applyTransform, items.length, wrapOffset]
-  );
+    }
+  }, []);
 
-  const ensureCardVisibleOnFocus = useCallback(
-    (cardEl: HTMLElement | null) => {
-      if (!cardEl || !stageRef.current || metricsRef.current.cycleWidth <= 0) return;
-      const stageRect = stageRef.current.getBoundingClientRect();
-      const cardRect = cardEl.getBoundingClientRect();
-      const margin = window.innerWidth >= 640 ? 48 : 20;
-
-      let shift = 0;
-      if (cardRect.left < stageRect.left + margin) {
-        shift = cardRect.left - (stageRect.left + margin);
-      } else if (cardRect.right > stageRect.right - margin) {
-        shift = cardRect.right - (stageRect.right - margin);
-      }
-
-      if (Math.abs(shift) > 4) {
-        cooldownUntilRef.current = performance.now() + MANUAL_PAUSE_COOLDOWN_MS;
-        stepAnimRef.current = {
-          from: offsetRef.current,
-          to: offsetRef.current + shift,
-          startTime: performance.now(),
-          duration: prefersReducedMotionRef.current ? 0 : 320,
-        };
-      }
-    },
-    []
-  );
   // Touch drag handling with pan-y vertical scroll preservation.
   const touchStateRef = useRef<{
     startX: number;
@@ -384,7 +615,7 @@ export default function ProjectsSection() {
   } | null>(null);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.touches.length !== 1) return;
+    if (!canScrollRef.current || e.touches.length !== 1) return;
     const touch = e.touches[0];
     stepAnimRef.current = null;
     didDragRef.current = false;
@@ -400,7 +631,7 @@ export default function ProjectsSection() {
 
   const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
     const state = touchStateRef.current;
-    if (!state || e.touches.length !== 1) return;
+    if (!state || !canScrollRef.current || e.touches.length !== 1) return;
 
     const touch = e.touches[0];
     const dx = touch.clientX - state.startX;
@@ -416,7 +647,7 @@ export default function ProjectsSection() {
     if (state.axis === "x") {
       didDragRef.current = true;
       state.lastDx = dx;
-      applyTransform(wrapOffset(state.startOffset - dx));
+      applyTransform(normalizeOffset(state.startOffset - dx));
     }
   };
 
@@ -429,28 +660,19 @@ export default function ProjectsSection() {
     isDraggingRef.current = false;
     cooldownUntilRef.current = performance.now() + MANUAL_PAUSE_COOLDOWN_MS;
 
-    if (wasHorizontal) {
-      const { cycleWidth, stride } = metricsRef.current;
-      if (cycleWidth > 0 && stride > 0 && Math.abs(state.lastDx) > 36) {
+    if (wasHorizontal && canScrollRef.current) {
+      const { stride } = metricsRef.current;
+      if (stride > 0 && Math.abs(state.lastDx) > 36) {
         const direction: -1 | 1 = state.lastDx < 0 ? 1 : -1;
         const remainder = stride - (Math.abs(state.lastDx) % stride);
         const step = direction * Math.max(72, Math.min(stride, remainder));
-        let from = offsetRef.current;
-        let to = from + step;
-        while (to < cycleWidth * 0.25) {
-          from += cycleWidth;
-          to += cycleWidth;
-        }
-        while (to > cycleWidth * 2.25) {
-          from -= cycleWidth;
-          to -= cycleWidth;
-        }
-        if (from !== offsetRef.current) {
-          applyTransform(from);
-        }
+        const target = isLoopModeRef.current
+          ? offsetRef.current + step
+          : clampBoundedOffset(offsetRef.current + step);
+
         stepAnimRef.current = {
-          from,
-          to,
+          from: offsetRef.current,
+          to: target,
           startTime: performance.now(),
           duration: prefersReducedMotionRef.current ? 0 : 320,
         };
@@ -463,6 +685,7 @@ export default function ProjectsSection() {
   };
 
   const handleCarouselKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!canScrollRef.current) return;
     if (e.key === "ArrowLeft") {
       e.preventDefault();
       stepByCards(-1);
@@ -472,269 +695,483 @@ export default function ProjectsSection() {
     }
   };
 
-  const handleFocusCapture = () => {
-    isFocusedWithinRef.current = true;
+  const handleResetFilters = () => {
+    setSearchQuery("");
+    setSelectedCategory("All");
+    setSelectedStatus("All");
+    setOnlyOriginal(false);
+    setOnlyDeployed(false);
+    setActiveIndex(0);
   };
 
-  const handleBlurCapture = (e: React.FocusEvent<HTMLDivElement>) => {
-    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-      isFocusedWithinRef.current = false;
-    }
-  };
-
-  if (items.length === 0) return null;
+  const deployedCount = useMemo(
+    () => initialRepos.filter((r) => Boolean(r.demoUrl)).length,
+    [initialRepos]
+  );
 
   const effectivelyPaused = isUserPaused || prefersReducedMotion;
 
   return (
     <section
       id="projects"
-      aria-label="Selected Projects"
-      className="scroll-mt-24 py-14 sm:py-16 lg:py-20"
+      aria-label="Projects and GitHub Showcase"
+      className="scroll-mt-24 py-16 sm:py-20 lg:py-24"
     >
-      {/* Aligned Editorial Heading + Carousel Controls */}
+      {/* 1. Projects Heading + 2. Short Intro + 3. Search + 4. Category Filters + 5. Additional Filters */}
       <div
         ref={headerContainerRef}
         className="mx-auto max-w-[1180px] px-5 sm:px-7"
       >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-6 sm:mb-8">
-          <SectionHeading
-            label={projects.eyebrow}
-            title={projects.heading}
-            className="mb-0"
-          />
+        <SectionHeading
+          label={projects.eyebrow}
+          title={projects.heading}
+          className="mb-3"
+        />
 
-          <div className="flex items-center gap-2.5 self-start sm:self-auto">
-            {!prefersReducedMotion && (
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-7">
+          <p className="max-w-[66ch] text-[15px] sm:text-[15.5px] leading-relaxed text-[#5E534F]">
+            {projects.intro} ({initialRepos.length} repositories synced ·{" "}
+            {deployedCount} verified live deployments).
+          </p>
+
+          <span className="text-[11.5px] font-medium px-3 py-1 rounded-full bg-[#F4EDE3] border border-[#C9AA7A]/35 text-[#8C7F7A]">
+            {source === "live-github"
+              ? "Synced via GitHub API"
+              : "Verified GitHub snapshot"}
+          </span>
+        </div>
+
+        {/* Search Bar + Category & Repository Filters */}
+        <div className="rounded-[1.75rem] bg-[#FFFDF9] border border-[#C9AA7A]/35 p-4 sm:p-5 editorial-shadow mb-6 space-y-4">
+          {/* 3. Search Input */}
+          <div className="relative">
+            <Search
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8C7F7A]"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setActiveIndex(0);
+              }}
+              placeholder="Search repositories by name, description, technology, or tag..."
+              aria-label="Search GitHub repositories"
+              className="w-full h-11 pl-10 pr-10 rounded-full bg-[#FAF7F2] border border-[#C9AA7A]/40 text-[14px] text-[#241D1B] placeholder:text-[#8C7F7A] focus:outline-none focus:border-[#A66770] transition-colors"
+            />
+            {searchQuery.length > 0 && (
               <button
                 type="button"
-                onClick={() => setIsUserPaused((prev) => !prev)}
-                aria-pressed={isUserPaused}
-                aria-label={isUserPaused ? "Resume auto-sliding" : "Pause auto-sliding"}
-                className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full bg-[#FFFDF9] border border-[#C9AA7A]/45 text-[12px] font-semibold text-[#5E534F] hover:text-[#8A4E57] hover:border-[#A66770] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A66770] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF7F2]"
+                onClick={() => {
+                  setSearchQuery("");
+                  setActiveIndex(0);
+                }}
+                aria-label="Clear search query"
+                className="absolute right-3 top-1/2 -translate-y-1/2 h-7 w-7 rounded-full inline-flex items-center justify-center text-[#8C7F7A] hover:text-[#241D1B] hover:bg-[#F4EDE3] cursor-pointer"
               >
-                {effectivelyPaused ? (
-                  <>
-                    <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                    <span>Paused</span>
-                  </>
-                ) : (
-                  <>
-                    <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Auto</span>
-                  </>
-                )}
+                <X className="h-3.5 w-3.5" />
               </button>
             )}
+          </div>
 
-            <button
-              type="button"
-              onClick={() => stepByCards(-1)}
-              aria-label="Previous project"
-              className="h-11 w-11 rounded-full bg-[#FFFDF9] border border-[#C9AA7A]/45 text-[#241D1B] inline-flex items-center justify-center shadow-[0_10px_24px_-12px_rgba(72,48,42,0.16)] hover:bg-[#A66770] hover:text-[#FFFDF9] hover:border-[#A66770] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A66770] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF7F2]"
-            >
-              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-            </button>
+          {/* 4. Category Filters (Multi-category matching) */}
+          <div
+            role="group"
+            aria-label="Filter projects by category"
+            className="flex flex-wrap gap-2"
+          >
+            {CATEGORIES.map((category) => {
+              const active = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory(category);
+                    setActiveIndex(0);
+                  }}
+                  aria-pressed={active}
+                  className={`px-3.5 py-1.5 rounded-full text-[12.5px] font-medium transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A66770] ${
+                    active
+                      ? "bg-[#A66770] text-[#FFFDF9] shadow-[0_8px_18px_-10px_rgba(138,78,87,0.75)]"
+                      : "bg-[#FAF7F2] border border-[#C9AA7A]/35 text-[#5E534F] hover:text-[#241D1B] hover:border-[#A66770]/50"
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
 
-            <button
-              type="button"
-              onClick={() => stepByCards(1)}
-              aria-label="Next project"
-              className="h-11 w-11 rounded-full bg-[#FFFDF9] border border-[#C9AA7A]/45 text-[#241D1B] inline-flex items-center justify-center shadow-[0_10px_24px_-12px_rgba(72,48,42,0.16)] hover:bg-[#A66770] hover:text-[#FFFDF9] hover:border-[#A66770] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A66770] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF7F2]"
-            >
-              <ChevronRight className="h-5 w-5" aria-hidden="true" />
-            </button>
+          {/* 5. Additional Repository Filters + Carousel Navigation Bar */}
+          <div className="pt-3 border-t border-[#C9AA7A]/22 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <label className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF7F2] border border-[#C9AA7A]/35 text-[12.5px] font-medium text-[#241D1B] cursor-pointer select-none hover:border-[#A66770]/55 transition-colors">
+                <input
+                  type="checkbox"
+                  checked={onlyOriginal}
+                  onChange={(e) => {
+                    setOnlyOriginal(e.target.checked);
+                    setActiveIndex(0);
+                  }}
+                  className="accent-[#A66770] h-3.5 w-3.5 rounded"
+                />
+                <span>Original Only</span>
+              </label>
+
+              <label className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF7F2] border border-[#C9AA7A]/35 text-[12.5px] font-medium text-[#241D1B] cursor-pointer select-none hover:border-[#A66770]/55 transition-colors">
+                <input
+                  type="checkbox"
+                  checked={onlyDeployed}
+                  onChange={(e) => {
+                    setOnlyDeployed(e.target.checked);
+                    setActiveIndex(0);
+                  }}
+                  className="accent-[#A66770] h-3.5 w-3.5 rounded"
+                />
+                <span>Deployed Live</span>
+              </label>
+
+              <select
+                value={selectedStatus}
+                onChange={(e) => {
+                  setSelectedStatus(e.target.value as "All" | ProjectStatus);
+                  setActiveIndex(0);
+                }}
+                aria-label="Filter projects by status"
+                className="h-9 px-3.5 rounded-full bg-[#FAF7F2] border border-[#C9AA7A]/40 text-[12.5px] font-medium text-[#241D1B] focus:outline-none focus:border-[#A66770] cursor-pointer"
+              >
+                {STATUSES.map((status) => (
+                  <option key={status} value={status}>
+                    {status === "All" ? "All Statuses" : status}
+                  </option>
+                ))}
+              </select>
+
+              {isFiltering && (
+                <button
+                  type="button"
+                  onClick={handleResetFilters}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12.5px] font-semibold text-[#8A4E57] hover:bg-[#F4EAEB] transition-colors cursor-pointer"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Reset</span>
+                </button>
+              )}
+            </div>
+
+            {/* Carousel Controls cleanly placed outside cards (hidden when unneeded) */}
+            {filteredRepos.length > 0 && canScroll && (
+              <div className="flex items-center gap-2 ml-auto">
+                {isLoopMode && !prefersReducedMotion && (
+                  <button
+                    type="button"
+                    onClick={() => setIsUserPaused((prev) => !prev)}
+                    aria-pressed={isUserPaused}
+                    aria-label={
+                      isUserPaused ? "Resume auto-sliding" : "Pause auto-sliding"
+                    }
+                    className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full bg-[#FAF7F2] border border-[#C9AA7A]/45 text-[12px] font-semibold text-[#5E534F] hover:text-[#8A4E57] hover:border-[#A66770] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A66770]"
+                  >
+                    {effectivelyPaused ? (
+                      <>
+                        <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                        <span>Paused</span>
+                      </>
+                    ) : (
+                      <>
+                        <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Auto</span>
+                      </>
+                    )}
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => stepByCards(-1)}
+                  aria-label="Previous project"
+                  className="h-10 w-10 rounded-full bg-[#FAF7F2] border border-[#C9AA7A]/45 text-[#241D1B] inline-flex items-center justify-center hover:bg-[#A66770] hover:text-[#FFFDF9] hover:border-[#A66770] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A66770]"
+                >
+                  <ChevronLeft className="h-4.5 w-4.5" aria-hidden="true" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => stepByCards(1)}
+                  aria-label="Next project"
+                  className="h-10 w-10 rounded-full bg-[#FAF7F2] border border-[#C9AA7A]/45 text-[#241D1B] inline-flex items-center justify-center hover:bg-[#A66770] hover:text-[#FFFDF9] hover:border-[#A66770] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A66770]"
+                >
+                  <ChevronRight className="h-4.5 w-4.5" aria-hidden="true" />
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>
 
-      {/* Horizontal Carousel Stage */}
-      <div
-        ref={stageRef}
-        role="region"
-        aria-roledescription="carousel"
-        aria-label="Featured projects showcase"
-        tabIndex={0}
-        onKeyDown={handleCarouselKeyDown}
-        onMouseEnter={() => {
-          isHoveredRef.current = true;
-        }}
-        onMouseOver={() => {
-          isHoveredRef.current = true;
-        }}
-        onMouseLeave={() => {
-          isHoveredRef.current = false;
-        }}
-        onPointerEnter={(e) => {
-          if (e.pointerType === "mouse") isHoveredRef.current = true;
-        }}
-        onPointerMove={(e) => {
-          if (e.pointerType === "mouse") isHoveredRef.current = true;
-        }}
-        onPointerLeave={(e) => {
-          if (e.pointerType === "mouse") isHoveredRef.current = false;
-        }}
-        onFocusCapture={handleFocusCapture}
-        onBlurCapture={handleBlurCapture}
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={finishTouchSwipe}
-        onTouchCancel={finishTouchSwipe}
-        style={{ touchAction: "pan-y" }}
-        className="relative w-full overflow-hidden py-6 -my-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A66770]/60"
-      >
-        {/* Subtle Editorial Edge Masks */}
+      {/* 6. Horizontal Project Carousel or Clean Empty State */}
+      {filteredRepos.length === 0 ? (
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-7">
+          <div className="rounded-[2rem] bg-[#FFFDF9] border border-[#C9AA7A]/35 p-10 text-center editorial-shadow">
+            <p className="text-[16px] font-semibold text-[#241D1B] mb-2">
+              No repositories match your current search or filter combination.
+            </p>
+            <p className="text-[13.5px] text-[#5E534F] mb-5">
+              Try broadening your search keyword or clearing active filters.
+            </p>
+            <button
+              type="button"
+              onClick={handleResetFilters}
+              className="px-5 py-2.5 rounded-full bg-[#A66770] text-[#FFFDF9] text-[13.5px] font-semibold hover:bg-[#8A4E57] transition-colors cursor-pointer"
+            >
+              Show all {initialRepos.length} repositories
+            </button>
+          </div>
+        </div>
+      ) : (
         <div
-          aria-hidden="true"
-          className="pointer-events-none hidden sm:block absolute inset-y-0 left-0 w-10 md:w-16 xl:w-24 bg-gradient-to-r from-[#FAF7F2] via-[#FAF7F2]/70 to-transparent z-10"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none hidden sm:block absolute inset-y-0 right-0 w-10 md:w-16 xl:w-24 bg-gradient-to-l from-[#FAF7F2] via-[#FAF7F2]/70 to-transparent z-10"
-        />
-
-        <div
-          ref={trackRef}
-          className="flex items-stretch will-change-transform"
+          ref={stageRef}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="GitHub repositories showcase"
+          tabIndex={0}
+          onKeyDown={handleCarouselKeyDown}
+          onMouseEnter={() => {
+            isHoveredRef.current = true;
+          }}
+          onMouseOver={() => {
+            isHoveredRef.current = true;
+          }}
+          onMouseLeave={() => {
+            isHoveredRef.current = false;
+          }}
+          onPointerEnter={(e) => {
+            if (e.pointerType === "mouse") isHoveredRef.current = true;
+          }}
+          onPointerMove={(e) => {
+            if (e.pointerType === "mouse") isHoveredRef.current = true;
+          }}
+          onPointerLeave={(e) => {
+            if (e.pointerType === "mouse") isHoveredRef.current = false;
+          }}
+          onFocusCapture={() => {
+            isFocusedWithinRef.current = true;
+          }}
+          onBlurCapture={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+              isFocusedWithinRef.current = false;
+            }
+          }}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={finishTouchSwipe}
+          onTouchCancel={finishTouchSwipe}
+          style={{ touchAction: "pan-y" }}
+          className="relative w-full overflow-hidden py-6 -my-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A66770]/60"
         >
-          {trackEntries.map((entry) => {
-            const { project, isPrimary, key, flatIndex } = entry;
-            const visibleTechs = project.technologies.slice(0, MAX_VISIBLE_CARD_TECHS);
-            const hiddenTechCount = project.technologies.length - visibleTechs.length;
+          {/* Edge Fade Masks shown when carousel overflows viewport */}
+          {canScroll && isLoopMode && (
+            <>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none hidden sm:block absolute inset-y-0 left-0 w-10 md:w-16 xl:w-24 bg-gradient-to-r from-[#FAF7F2] via-[#FAF7F2]/75 to-transparent z-10"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none hidden sm:block absolute inset-y-0 right-0 w-10 md:w-16 xl:w-24 bg-gradient-to-l from-[#FAF7F2] via-[#FAF7F2]/75 to-transparent z-10"
+              />
+            </>
+          )}
 
-            return (
-              <article
-                key={key}
-                ref={(el) => {
-                  cardRefs.current[flatIndex] = el;
-                }}
-                aria-hidden={!isPrimary}
-                className="group shrink-0 w-[78vw] max-w-[308px] sm:max-w-none sm:w-[332px] lg:w-[336px] xl:w-[348px] mr-4 sm:mr-5 lg:mr-6 rounded-[1.85rem] bg-[#FFFDF9] border border-[#C9AA7A]/36 p-4 sm:p-5 editorial-shadow flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#A66770]/55 hover:shadow-[0_26px_54px_-18px_rgba(138,78,87,0.20)]"
-              >
-                <button
-                  type="button"
-                  tabIndex={isPrimary ? 0 : -1}
-                  onFocus={() => ensureCardVisibleOnFocus(cardRefs.current[flatIndex])}
-                  onClick={() => {
-                    if (!didDragRef.current) {
-                      setSelectedProject(project);
-                    }
+          <div
+            ref={trackRef}
+            className="flex items-stretch will-change-transform"
+          >
+            {trackEntries.map((entry) => {
+              const { repo, isPrimary, key, flatIndex } = entry;
+              const visibleTechs = repo.technologies.slice(0, MAX_VISIBLE_CARD_TECHS);
+              const hiddenTechCount = repo.technologies.length - visibleTechs.length;
+              const titleText = repo.displayTitle || repo.name;
+              const updatedLabel = formatMonthYear(repo.updatedAt);
+
+              return (
+                <article
+                  key={key}
+                  ref={(el) => {
+                    cardRefs.current[flatIndex] = el;
                   }}
-                  aria-label={`Inspect details for ${project.title}`}
-                  className="text-left w-full flex-1 flex flex-col cursor-pointer rounded-[1.25rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A66770]"
+                  aria-hidden={!isPrimary}
+                  className="group shrink-0 w-[78vw] max-w-[308px] sm:max-w-none sm:w-[332px] lg:w-[336px] xl:w-[348px] mr-4 sm:mr-5 lg:mr-6 rounded-[1.85rem] bg-[#FFFDF9] border border-[#C9AA7A]/36 p-4 sm:p-5 editorial-shadow flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#A66770]/55 hover:shadow-[0_26px_54px_-18px_rgba(138,78,87,0.20)]"
                 >
-                  <ProjectCardMedia
-                    project={project}
-                    className="aspect-[16/9] w-full rounded-[1.25rem] mb-3.5"
-                  />
+                  <button
+                    type="button"
+                    tabIndex={isPrimary ? 0 : -1}
+                    onFocus={() =>
+                      ensureCardVisibleOnFocus(cardRefs.current[flatIndex])
+                    }
+                    onClick={() => {
+                      if (!didDragRef.current) {
+                        setSelectedRepo(repo);
+                      }
+                    }}
+                    aria-label={`Inspect details for ${titleText}`}
+                    className="text-left w-full flex-1 flex flex-col cursor-pointer rounded-[1.25rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A66770]"
+                  >
+                    <ProjectCardMedia
+                      repo={repo}
+                      className="aspect-[16/9] w-full rounded-[1.25rem] mb-3.5"
+                    />
 
-                  <div className="flex items-center justify-between gap-2 mb-2.5 px-1">
-                    <span
-                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-semibold tracking-[0.02em] ${getProjectStatusStyle(
-                        project.status
-                      )}`}
-                    >
-                      {project.status}
-                    </span>
+                    {/* Status + Deployment / Origin Meta */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2 px-1">
+                      <span
+                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-semibold tracking-[0.02em] ${getProjectStatusStyle(
+                          repo.status
+                        )}`}
+                      >
+                        {repo.status}
+                      </span>
 
-                    <span className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#8C7F7A] group-hover:text-[#8A4E57] transition-colors">
-                      <span>Details</span>
-                      <Maximize2 className="h-3 w-3" aria-hidden="true" />
-                    </span>
-                  </div>
+                      <div className="inline-flex items-center gap-2 text-[11px]">
+                        {repo.demoUrl ? (
+                          <span className="inline-flex items-center gap-1 font-semibold text-[#2F6841]">
+                            <Globe className="h-3 w-3" aria-hidden="true" />
+                            Live
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 font-medium text-[#8C7F7A]">
+                            <Code2 className="h-3 w-3" aria-hidden="true" />
+                            Source
+                          </span>
+                        )}
+                        <span className="text-[#C9AA7A]">·</span>
+                        <span className="inline-flex items-center gap-1 font-medium text-[#8C7F7A] group-hover:text-[#8A4E57] transition-colors">
+                          <span>Details</span>
+                          <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                        </span>
+                      </div>
+                    </div>
 
-                  <div className="px-1 flex-1 flex flex-col">
-                    <h3 className="text-[18px] sm:text-[19px] font-bold tracking-[-0.02em] leading-snug text-[#241D1B] group-hover:text-[#8A4E57] transition-colors mb-2 line-clamp-2">
-                      {project.title}
-                    </h3>
+                    <div className="px-1 flex-1 flex flex-col">
+                      <div className="flex items-baseline justify-between gap-2 mb-1.5">
+                        <h3 className="text-[17.5px] sm:text-[18.5px] font-bold tracking-[-0.02em] leading-snug text-[#241D1B] group-hover:text-[#8A4E57] transition-colors line-clamp-2">
+                          {titleText}
+                        </h3>
+                        {repo.fork && (
+                          <span className="text-[10.5px] font-medium text-[#8C7F7A] shrink-0">
+                            Fork
+                          </span>
+                        )}
+                      </div>
 
-                    <p className="text-[13.5px] leading-relaxed text-[#5E534F] mb-4 line-clamp-3">
-                      {project.description}
-                    </p>
+                      <p className="text-[13.5px] leading-relaxed text-[#5E534F] mb-3.5 line-clamp-3">
+                        {repo.description}
+                      </p>
 
-                    <div className="mt-auto flex flex-wrap gap-1.5">
-                      {visibleTechs.map((tech) => (
-                        <span
-                          key={tech}
-                          className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#F4EDE3] text-[#5E534F] border border-[#C9AA7A]/25"
+                      {/* Verified Tech Stack Pills */}
+                      <div className="mt-auto flex flex-wrap items-center gap-1.5">
+                        {visibleTechs.map((tech) => (
+                          <span
+                            key={tech}
+                            className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#F4EDE3] text-[#5E534F] border border-[#C9AA7A]/25"
+                          >
+                            <TechIcon name={tech} className="h-3 w-3 shrink-0" />
+                            <span>{tech}</span>
+                          </span>
+                        ))}
+                        {hiddenTechCount > 0 && (
+                          <span className="inline-flex items-center text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#FAF7F2] text-[#8A4E57] border border-[#C9AA7A]/28">
+                            +{hiddenTechCount} more
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </button>
+
+                  {/* Repository Footer: Links + Stars/Date */}
+                  <div className="px-1 pt-3.5 mt-3.5 border-t border-[#C9AA7A]/25 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-4">
+                      <a
+                        href={repo.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        tabIndex={isPrimary ? 0 : -1}
+                        onFocus={() =>
+                          ensureCardVisibleOnFocus(cardRefs.current[flatIndex])
+                        }
+                        className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#241D1B] hover:text-[#8A4E57] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A66770] rounded-sm"
+                      >
+                        <span>GitHub</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+
+                      {repo.demoUrl && (
+                        <a
+                          href={repo.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          tabIndex={isPrimary ? 0 : -1}
+                          onFocus={() =>
+                            ensureCardVisibleOnFocus(cardRefs.current[flatIndex])
+                          }
+                          className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#8A4E57] hover:text-[#241D1B] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A66770] rounded-sm"
                         >
-                          <TechIcon name={tech} className="h-3 w-3 shrink-0" />
-                          <span>{tech}</span>
-                        </span>
-                      ))}
-                      {hiddenTechCount > 0 && (
-                        <span className="inline-flex items-center text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#FAF7F2] text-[#8A4E57] border border-[#C9AA7A]/28">
-                          +{hiddenTechCount} more
-                        </span>
+                          <span>Live Demo</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
                       )}
                     </div>
+
+                    <div className="inline-flex items-center gap-2 text-[11px] text-[#8C7F7A]">
+                      {repo.stars > 0 && (
+                        <span className="inline-flex items-center gap-0.5">
+                          <Star className="h-3 w-3 text-[#C9AA7A]" aria-hidden="true" />
+                          {repo.stars}
+                        </span>
+                      )}
+                      {updatedLabel && <span>{updatedLabel}</span>}
+                    </div>
                   </div>
-                </button>
-
-                <div className="px-1 pt-3.5 mt-4 border-t border-[#C9AA7A]/25 flex flex-wrap items-center gap-5">
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    tabIndex={isPrimary ? 0 : -1}
-                    onFocus={() => ensureCardVisibleOnFocus(cardRefs.current[flatIndex])}
-                    className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#241D1B] hover:text-[#8A4E57] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A66770] rounded-sm"
-                  >
-                    <span>GitHub Repository</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-
-                  {project.demoUrl && (
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      tabIndex={isPrimary ? 0 : -1}
-                      onFocus={() => ensureCardVisibleOnFocus(cardRefs.current[flatIndex])}
-                      className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#8A4E57] hover:text-[#241D1B] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A66770] rounded-sm"
-                    >
-                      <span>Live Demo</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
-              </article>
-            );
-          })}
+                </article>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
 
-      {/* Subtle Progress Indicator & Helper Cue */}
-      <div className="mx-auto max-w-[1180px] px-5 sm:px-7 mt-5 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2" aria-label="Slide position">
-          {items.map((proj, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <button
-                key={proj.id}
-                type="button"
-                onClick={() => goToProject(idx)}
-                aria-label={`Jump to ${proj.title}`}
-                aria-current={isActive ? "true" : undefined}
-                className={`h-2 rounded-full transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A66770] ${
-                  isActive
-                    ? "w-7 bg-[#A66770]"
-                    : "w-2 bg-[#C9AA7A]/45 hover:bg-[#A66770]/60"
-                }`}
-              />
-            );
-          })}
+      {/* 7. Bottom Count & Slide Indicators */}
+      {filteredRepos.length > 0 && (
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-7 mt-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="text-[12.5px] font-semibold text-[#5E534F]">
+              Showing {filteredRepos.length} of {initialRepos.length} repositories
+            </span>
+
+            {canScroll && (
+              <span className="text-[12px] font-medium px-2.5 py-0.5 rounded-full bg-[#F4EDE3] border border-[#C9AA7A]/30 text-[#8A4E57] tabular-nums">
+                {activeIndex + 1} / {filteredRepos.length}
+              </span>
+            )}
+          </div>
+
+          <p className="text-[12px] text-[#8C7F7A]">
+            {isLoopMode && canScroll ? (
+              <>
+                <span className="hidden sm:inline">Hover or focus to pause · </span>
+                Click any card for project details
+              </>
+            ) : (
+              "Click any card for project details"
+            )}
+          </p>
         </div>
-
-        <p className="text-[12px] text-[#8C7F7A]">
-          {items.length} selected {items.length === 1 ? "project" : "projects"}
-          <span className="hidden sm:inline"> · Hover or focus to pause</span> · Click any card for details
-        </p>
-      </div>
+      )}
 
       <ProjectDetailModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
+        repo={selectedRepo}
+        onClose={() => setSelectedRepo(null)}
       />
     </section>
   );

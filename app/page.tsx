@@ -3,7 +3,6 @@ import HeroSection from "@/components/sections/HeroSection";
 import AboutSection from "@/components/sections/AboutSection";
 import ExperienceSection from "@/components/sections/ExperienceSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
-import ExploreProjectsSection from "@/components/sections/ExploreProjectsSection";
 import AchievementsSection from "@/components/sections/AchievementsSection";
 import LeadershipSection from "@/components/sections/LeadershipSection";
 import ContactSection from "@/components/sections/ContactSection";
@@ -17,8 +16,7 @@ export default async function Home() {
       <HeroSection />
       <AboutSection />
       <ExperienceSection />
-      <ProjectsSection />
-      <ExploreProjectsSection initialRepos={repos} source={source} />
+      <ProjectsSection initialRepos={repos} source={source} />
       <AchievementsSection />
       <LeadershipSection />
       <ContactSection />

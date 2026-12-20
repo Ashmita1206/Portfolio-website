@@ -1,675 +1,548 @@
 export type ProjectCategory =
-  | "AI/ML"
+  | "AI / ML"
   | "Web Development"
   | "Backend"
   | "Data Science"
-  | "Tools"
+  | "Generative AI / LLMs"
+  | "Developer Tools"
   | "Other";
 
 export type ProjectStatus =
   | "Completed"
   | "In Progress"
-  | "Research/Experimental"
+  | "Experimental"
   | "Archived";
+
+export type ProjectVisualTheme =
+  | "buddy"
+  | "healthsphere"
+  | "money-mentor"
+  | "stackit"
+  | "ai-ml"
+  | "web"
+  | "data"
+  | "tools"
+  | "default";
 
 export interface GitHubRepoItem {
   name: string;
+  displayTitle?: string;
   url: string;
   description: string;
   language: string;
+  technologies: string[];
   topics: string[];
-  category: ProjectCategory;
+  categories: ProjectCategory[];
   status: ProjectStatus;
   fork: boolean;
   archived: boolean;
   stars: number;
   updatedAt: string;
   demoUrl?: string;
+  coverImage?: string;
+  coverAlt?: string;
+  visualTheme?: ProjectVisualTheme;
+  featuredRank?: number;
+  overview?: string;
+  problemStatement?: string;
+  features?: string[];
+  architecture?: string;
 }
 
-interface RepoCatalogMeta {
-  category: ProjectCategory;
+export interface RepoCatalogMeta {
+  displayTitle?: string;
+  categories: ProjectCategory[];
   status: ProjectStatus;
-  summary?: string;
+  summary: string;
+  technologies?: string[];
   demoUrl?: string;
+  coverImage?: string;
+  coverAlt?: string;
+  visualTheme?: ProjectVisualTheme;
+  featuredRank?: number;
+  overview?: string;
+  problemStatement?: string;
+  features?: string[];
+  architecture?: string;
 }
 
+/**
+ * Curated metadata layer keyed by GitHub repository name.
+ * Add screenshots (coverImage), verified live deployment links (demoUrl), categories,
+ * statuses, or architectural notes here without editing UI components.
+ */
 export const REPO_OVERRIDES: Record<string, RepoCatalogMeta> = {
-  "Paytm-Raah": {
-    category: "AI/ML",
+  "AI-VOICE-ASSISTANT": {
+    displayTitle: "Buddy – Intelligent Voice Assistant",
+    categories: ["AI / ML", "Generative AI / LLMs", "Backend", "Developer Tools"],
     status: "Completed",
+    featuredRank: 1,
+    visualTheme: "buddy",
     summary:
-      "Autonomous payment intelligence and recovery layer built for the Paytm Build for India AI Hackathon using FastAPI, LangGraph, MCP, and SQLite.",
+      "Python-based voice assistant integrating speech recognition, contextual document retrieval, and desktop/browser automation with Qwen and Faster-Whisper.",
+    technologies: [
+      "Python",
+      "Flask",
+      "Faster-Whisper",
+      "Qwen",
+      "Sentence Transformers",
+      "ChromaDB",
+      "Playwright",
+      "SQLite",
+      "Linux",
+    ],
+    overview:
+      "Modular intelligent voice assistant combining low-latency speech transcription, local LLM reasoning, vector document retrieval, and desktop/browser automation.",
+    problemStatement:
+      "Everyday workflows across local files, commands, and browser tasks require stitching speech recognition, private context retrieval, and automation into a single responsive interface.",
+    features: [
+      "Translates spoken voice commands via Faster-Whisper into Qwen LLM actions.",
+      "Retrieves grounded context across user documents using Sentence Transformers and ChromaDB.",
+      "Executes desktop commands and browser automation tasks orchestrated behind Flask APIs and Playwright.",
+    ],
+    architecture:
+      "Python & Flask core service decoupling streaming audio capture (Faster-Whisper), semantic retrieval (ChromaDB + SQLite), and local Qwen inference from the web client.",
   },
   HealthSphere: {
-    category: "Web Development",
+    displayTitle: "HealthSphere – Personal Healthcare Companion",
+    categories: ["Web Development", "Backend", "Generative AI / LLMs"],
     status: "Completed",
-    summary:
-      "AI-powered personal healthcare companion uniting health tracking, longitudinal timelines, report comprehension, and conversational assistance.",
+    featuredRank: 2,
+    visualTheme: "healthsphere",
     demoUrl: "https://health-sphere-2lo5.vercel.app/",
-  },
-  "AI-VOICE-ASSISTANT": {
-    category: "AI/ML",
-    status: "Completed",
     summary:
-      "Buddy — voice automation assistant translating natural speech into desktop and browser actions with Faster-Whisper, Qwen, and ChromaDB.",
+      "Full-stack personal healthcare platform integrating health tracking, longitudinal timelines, report storage, SOS support, and conversational AI guidance.",
+    technologies: [
+      "React",
+      "TypeScript",
+      "Next.js",
+      "Node.js",
+      "Express.js",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "MongoDB",
+      "Prisma",
+      "Gemini API",
+    ],
+    overview:
+      "Longitudinal healthcare companion uniting personal health records, clinical timelines, prescription tracking, and conversational medical document understanding.",
+    problemStatement:
+      "Patients accumulate fragmented prescriptions, vitals, and lab documents across clinics without a coherent timeline or plain-language interpretation tool.",
+    features: [
+      "Personal health tracking and interactive chronological care timelines.",
+      "Medical report storage, prescription organization, and emergency SOS locator.",
+      "Server-side AI medical Q&A and personalized insights grounded in tracked user context.",
+    ],
+    architecture:
+      "Component-based frontend paired with Node/Express & database persistence layers and server-side Gemini API integration deployed on Vercel.",
   },
   StackIt: {
-    category: "Web Development",
+    displayTitle: "StackIt – Collaborative Q&A Platform",
+    categories: ["Web Development", "Backend"],
     status: "Completed",
-    summary:
-      "Collaborative Q&A platform built with React, Node.js, MongoDB, and Tailwind CSS for technical knowledge sharing.",
+    featuredRank: 3,
+    visualTheme: "stackit",
     demoUrl: "https://stack-it-v6rz.vercel.app/",
-  },
-  VoltGuard: {
-    category: "AI/ML",
-    status: "Completed",
     summary:
-      "AI-assisted quality assurance platform for EV battery swapping networks combining speech processing with telemetry verification.",
-  },
-  EcoGuard: {
-    category: "Web Development",
-    status: "Completed",
-    summary: "Auto-QA and agent coaching web application built with TypeScript.",
-  },
-  SaathiAi: {
-    category: "AI/ML",
-    status: "Completed",
-    summary:
-      "Bilingual Hindi/English voice-first community access assistant backed by FastAPI, React, TypeScript, and Docker.",
-  },
-  "Speech-Recognition": {
-    category: "AI/ML",
-    status: "Research/Experimental",
-    summary:
-      "Linux speech recognition system combining Whisper / Faster-Whisper transcription with a yes/no intent classifier.",
-  },
-  CleanData: {
-    category: "Data Science",
-    status: "Research/Experimental",
-    summary:
-      "DataForge — modular, leak-free tabular dataset analysis and preprocessing system built with Python, Pandas, and Scikit-learn.",
-  },
-  "Amazon-ML-Challenge-": {
-    category: "Data Science",
-    status: "Research/Experimental",
-    summary: "Entity resolution solution exploring noisy multi-source matching for ML Challenge 2026.",
-  },
-  "Machine-Learning-Data-Analysis": {
-    category: "Data Science",
-    status: "In Progress",
-    summary: "Exploratory Jupyter notebooks covering machine learning and data analysis workflows.",
-  },
-  ProfileSync: {
-    category: "Web Development",
-    status: "Completed",
-    summary:
-      "Student professional profile synchronization and achievement tracker built with JavaScript, Node.js, Express, and MongoDB.",
-  },
-  Appnova: {
-    category: "Web Development",
-    status: "Completed",
-    summary: "FinLearn — beginner stock and financial literacy learning web interface in TypeScript.",
-  },
-  "Smart-India-Hackathon-": {
-    category: "Web Development",
-    status: "Completed",
-    summary:
-      "EduTrack — student activity tracking and faculty validation platform developed for Smart India Hackathon.",
-  },
-  CityPulse: {
-    category: "Web Development",
-    status: "Completed",
-    summary:
-      "Real-time urban metrics dashboard built for the Google Agentic Hackathon 2025 covering air quality, weather, and city alerts.",
-  },
-  "Stock-market-analysis": {
-    category: "Data Science",
-    status: "Research/Experimental",
-    summary:
-      "Stock performance analysis for Bajaj Finance Ltd. using Python, Pandas, NumPy, and yFinance.",
-  },
-  "inventory-database-sql": {
-    category: "Backend",
-    status: "Completed",
-    summary:
-      "SQL-based inventory management database featuring normalized tables, views, functions, triggers, and stored procedures.",
-  },
-  pglife: {
-    category: "Web Development",
-    status: "Completed",
-    summary: "Responsive PG listing web application built with HTML, CSS, Bootstrap, and JavaScript.",
-  },
-  "summer-analytics-training-": {
-    category: "Data Science",
-    status: "In Progress",
-    summary: "Coursework and analytics training notebooks in Python.",
-  },
-  "netflix-clone": {
-    category: "Web Development",
-    status: "In Progress",
-    summary: "Frontend interface practice project built with HTML.",
-  },
-  "Goyal-Trading-Company": {
-    category: "Other",
-    status: "Research/Experimental",
-    summary: "Discovery and research repository for a B2B wholesale apparel website.",
-  },
-  EnterpriseFlow: {
-    category: "Web Development",
-    status: "Completed",
-    summary: "Workflow automation dashboard built with Next.js, TypeScript, and Tailwind CSS.",
-  },
-  PulseOs: {
-    category: "Web Development",
-    status: "Completed",
-    summary:
-      "Full-stack task productivity application built with React, Node.js, Express, and MongoDB.",
-  },
-  kiwiq: {
-    category: "AI/ML",
-    status: "Research/Experimental",
-    summary: "Forked multi-agent orchestration platform repository.",
+      "Full-stack collaborative Q&A platform built for asking questions, sharing technical knowledge, and structured community discussions.",
+    technologies: ["React", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
+    overview:
+      "Full-stack technical Q&A workspace enabling developers and students to post questions, collaborate on answers, and build structured topic discussions.",
+    problemStatement:
+      "Peer developer communities benefit from a focused, lightweight question-and-answer environment with persistent threads and authentication.",
+    features: [
+      "JWT-based authentication and role-safe user sessions.",
+      "Rich question and answer authoring flows with searchable topics.",
+      "Active open-source community project with verified live Vercel deployment.",
+    ],
+    architecture:
+      "React and Tailwind CSS client communicating with Node.js/Express REST endpoints backed by MongoDB collections.",
   },
   "money-mentor": {
-    category: "AI/ML",
+    displayTitle: "Money Mentor – AI Financial Assistant",
+    categories: ["AI / ML", "Generative AI / LLMs", "Backend", "Web Development"],
     status: "In Progress",
+    featuredRank: 4,
+    visualTheme: "money-mentor",
     summary:
-      "Flask-based AI financial assistant combining expense tracking with conversational guidance via the OpenAI API.",
+      "Flask-based AI financial assistant combining everyday expense tracking with conversational budgeting guidance via the OpenAI API.",
+    technologies: ["Python", "Flask", "TypeScript", "OpenAI API"],
+    overview:
+      "Personal expense companion combining structured spending logs with conversational financial assistance powered by the OpenAI API.",
+    features: [
+      "Expense categorization and straightforward spending summaries.",
+      "Conversational guidance on financial habits driven by Python/Flask backend prompts.",
+    ],
+  },
+  "Paytm-Raah": {
+    displayTitle: "RAAH – Autonomous Payment Intelligence",
+    categories: ["AI / ML", "Generative AI / LLMs", "Backend"],
+    status: "Completed",
+    featuredRank: 5,
+    visualTheme: "ai-ml",
+    summary:
+      "Autonomous UPI payment intelligence and recovery layer built for the Paytm Build for India AI Hackathon using FastAPI, LangGraph, MCP, and SQLite.",
+    technologies: ["Python", "FastAPI", "LangGraph", "MCP", "SQLite"],
+    overview:
+      "Autonomous payment resolution system designed for Paytm Build for India AI Hackathon (Track 3: Autonomous AI Teammates).",
+    problemStatement:
+      "When bank debits clear without merchant confirmation during QR payments, customers lack visibility and face uncertainty over double-debits and manual support waits.",
+    features: [
+      "Stateful LangGraph recovery agent correlating transaction telemetry.",
+      "Model Context Protocol (MCP) tool layer on FastAPI and SQLite state tracking.",
+    ],
+    architecture:
+      "FastAPI backend hosting LangGraph agent orchestration and MCP tool integrations over lightweight SQLite persistence.",
+  },
+  VoltGuard: {
+    displayTitle: "VoltGuard – EV Auto-QA Platform",
+    categories: ["AI / ML", "Generative AI / LLMs", "Web Development", "Data Science"],
+    status: "Completed",
+    featuredRank: 6,
+    visualTheme: "ai-ml",
+    summary:
+      "AI-assisted quality assurance platform for EV battery swapping networks cross-referencing agent calls against live station telemetry.",
+    technologies: ["TypeScript", "React", "Python", "Speech Recognition"],
+    overview:
+      "Quality assurance and driver-call verification platform built for EV battery swapping operations.",
+    problemStatement:
+      "Manual QA cannot audit every support call or detect mismatch between agent resolution claims and physical battery station telemetry.",
+    features: [
+      "Cross-references support agent resolutions against station telemetry state.",
+      "Hinglish-aware speech processing and live risk/sentiment monitoring.",
+    ],
+  },
+  SaathiAi: {
+    displayTitle: "SaathiAi – Bilingual Voice Community Assistant",
+    categories: ["AI / ML", "Generative AI / LLMs", "Web Development", "Backend"],
+    status: "Completed",
+    featuredRank: 7,
+    visualTheme: "ai-ml",
+    summary:
+      "Voice-first bilingual Hindi and English community access PWA built with FastAPI, React, TypeScript, and Docker.",
+    technologies: ["Python", "FastAPI", "React", "TypeScript", "Docker", "Speech Recognition"],
+    overview:
+      "Voice-first bilingual assistant helping underserved users discover government schemes, educational links, and job resources under low-bandwidth conditions.",
+    features: [
+      "Hindi and English voice interaction with text-to-speech and speech-to-text workflows.",
+      "Offline-friendly Progressive Web App structure containerized with Docker.",
+    ],
+  },
+  CleanData: {
+    displayTitle: "CleanData (DataForge) – Leak-Free ML Prep",
+    categories: ["Data Science", "AI / ML", "Developer Tools"],
+    status: "Experimental",
+    featuredRank: 8,
+    visualTheme: "data",
+    summary:
+      "Modular, leak-free tabular dataset profiling and preprocessing toolkit built with Python, Pandas, Scikit-learn, and Streamlit.",
+    technologies: ["Python", "Pandas", "NumPy", "Scikit-learn", "Streamlit", "Machine Learning"],
+    overview:
+      "Automated tabular CSV analysis and preprocessing workflow emphasizing strict separation of fit/transform state to prevent data leakage.",
+    problemStatement:
+      "Data scientists spend 70–80% of project time on repetitive CSV cleaning where accidental fit-on-full-dataset steps cause silent data leakage.",
+    features: [
+      "Interactive dataset profiling, missing-value diagnostics, and encoding pipelines.",
+      "Explainable preprocessing steps built on Scikit-learn transformers.",
+    ],
+  },
+  "Speech-Recognition": {
+    displayTitle: "Speech Recognition – Whisper & Classifier",
+    categories: ["AI / ML", "Backend", "Developer Tools"],
+    status: "Experimental",
+    featuredRank: 9,
+    visualTheme: "buddy",
+    summary:
+      "Linux speech recognition system pairing Whisper / Faster-Whisper transcription with a TensorFlow intent classifier and Flask web interface.",
+    technologies: ["Python", "Whisper", "Faster-Whisper", "TensorFlow", "Flask", "Librosa", "JavaScript", "Linux"],
+    overview:
+      "End-to-end speech recognition and classification system developed alongside C-DOT / Linux audio experimentation.",
+    features: [
+      "Speech-to-text transcription pipeline via Whisper and Faster-Whisper.",
+      "Audio preprocessing with Librosa and Yes/No TensorFlow classifier served over Flask.",
+    ],
+  },
+  CityPulse: {
+    displayTitle: "CityPulse – Urban Intelligence Dashboard",
+    categories: ["Web Development", "Data Science", "Generative AI / LLMs"],
+    status: "Completed",
+    featuredRank: 10,
+    demoUrl: "https://city-pulse-eight.vercel.app",
+    visualTheme: "web",
+    summary:
+      "Real-time urban insights dashboard built for Google Agentic Hackathon 2025 tracking AQI, weather, population data, and city alerts.",
+    technologies: ["JavaScript", "HTML", "CSS", "REST APIs", "Vercel"],
+    overview:
+      "Geolocation-aware city monitoring application unifying air quality index, weather metrics, population telemetry, and civic alerts.",
+    features: [
+      "Automatic city detection with live WAQI AQI and OpenWeatherMap feeds.",
+      "Verified live deployment on Vercel.",
+    ],
+  },
+  "Smart-India-Hackathon-": {
+    displayTitle: "EduTrack (Smart India Hackathon)",
+    categories: ["Web Development", "Backend"],
+    status: "Completed",
+    featuredRank: 11,
+    demoUrl: "https://smart-india-hackathon-gules.vercel.app",
+    visualTheme: "web",
+    summary:
+      "Student activity tracking and faculty validation platform with certificate uploads and portfolio generation built for Smart India Hackathon.",
+    technologies: ["JavaScript", "React", "Node.js", "Vercel"],
+    overview:
+      "Smart Student Hub empowering students to log verified academic and co-curricular milestones reviewed by faculty.",
+  },
+  Appnova: {
+    displayTitle: "FinLearn (Appnova)",
+    categories: ["Web Development", "Data Science"],
+    status: "Completed",
+    featuredRank: 12,
+    demoUrl: "https://appnova-rose.vercel.app",
+    visualTheme: "web",
+    summary:
+      "Interactive beginner stock market and financial literacy learning web interface built with TypeScript.",
+    technologies: ["TypeScript", "React", "Tailwind CSS", "Vercel"],
+  },
+  ProfileSync: {
+    categories: ["Web Development", "Backend"],
+    status: "Completed",
+    visualTheme: "web",
+    summary:
+      "Centralized student professional profile and achievement tracker built with JavaScript, Node.js, Express, and MongoDB.",
+    technologies: ["JavaScript", "HTML", "CSS", "Node.js", "Express.js", "MongoDB"],
+  },
+  EcoGuard: {
+    displayTitle: "EchoGuard – Call Center Auto-QA",
+    categories: ["AI / ML", "Web Development", "Backend"],
+    status: "Completed",
+    visualTheme: "ai-ml",
+    summary:
+      "AI-powered Auto-QA and coaching dashboard built with TypeScript for call monitoring, scoring, and agent feedback.",
+    technologies: ["TypeScript", "React", "REST APIs"],
+  },
+  "Amazon-ML-Challenge-": {
+    categories: ["Data Science", "AI / ML"],
+    status: "Experimental",
+    visualTheme: "data",
+    summary: "Entity resolution and multi-source matching experiments exploring tabular ML pipelines.",
+    technologies: ["Python", "Machine Learning", "Pandas", "Scikit-learn"],
+  },
+  "Machine-Learning-Data-Analysis": {
+    categories: ["Data Science", "AI / ML"],
+    status: "In Progress",
+    visualTheme: "data",
+    summary: "Exploratory Jupyter notebooks covering supervised modeling, cleaning, and data analysis.",
+    technologies: ["Python", "Jupyter Notebook", "Pandas", "NumPy", "Scikit-learn"],
+  },
+  "Stock-market-analysis": {
+    categories: ["Data Science"],
+    status: "Experimental",
+    visualTheme: "data",
+    summary: "Stock performance exploration for Bajaj Finance Ltd. using Python, Pandas, NumPy, and Jupyter.",
+    technologies: ["Python", "Jupyter Notebook", "Pandas", "NumPy"],
+  },
+  "inventory-database-sql": {
+    categories: ["Backend", "Data Science"],
+    status: "Completed",
+    visualTheme: "tools",
+    summary:
+      "SQL inventory database implementing normalized tables, views, triggers, stored procedures, and analytical reporting queries.",
+    technologies: ["SQL", "TSQL"],
+  },
+  pglife: {
+    categories: ["Web Development"],
+    status: "Completed",
+    visualTheme: "web",
+    summary: "Responsive PG accommodation listing web app built with HTML, CSS, Bootstrap, and JavaScript.",
+    technologies: ["HTML", "CSS", "Bootstrap", "JavaScript"],
+  },
+  "summer-analytics-training-": {
+    categories: ["Data Science"],
+    status: "In Progress",
+    visualTheme: "data",
+    summary: "Coursework notebooks covering foundational Python analytics and statistical problem sets.",
+    technologies: ["Python", "Jupyter Notebook", "Pandas"],
+  },
+  "netflix-clone": {
+    categories: ["Web Development"],
+    status: "In Progress",
+    visualTheme: "web",
+    summary: "Frontend streaming interface layout practice built with semantic HTML and CSS.",
+    technologies: ["HTML", "CSS"],
+  },
+  "Goyal-Trading-Company": {
+    categories: ["Web Development", "Other"],
+    status: "Experimental",
+    visualTheme: "web",
+    summary: "Discovery and repository setup for a B2B wholesale apparel web experience.",
+    technologies: ["TypeScript"],
+  },
+  EnterpriseFlow: {
+    categories: ["Web Development"],
+    status: "Completed",
+    visualTheme: "web",
+    summary: "Workflow automation dashboard interface built with Next.js, TypeScript, and Tailwind CSS.",
+    technologies: ["TypeScript", "Next.js", "Tailwind CSS"],
+  },
+  PulseOs: {
+    categories: ["Web Development", "Backend", "Developer Tools"],
+    status: "Completed",
+    visualTheme: "tools",
+    summary:
+      "Full-stack productivity workspace built with React, Node.js, Express, MongoDB — featuring Ashmita's log rotation contribution.",
+    technologies: ["JavaScript", "React", "Node.js", "Express.js", "MongoDB", "Linux"],
+  },
+  kiwiq: {
+    categories: ["AI / ML", "Generative AI / LLMs"],
+    status: "Experimental",
+    visualTheme: "ai-ml",
+    summary: "Forked multi-agent LLM orchestration workspace repository.",
+    technologies: ["Python", "LLMs"],
+  },
+  "partner-matchmaker": {
+    categories: ["AI / ML", "Developer Tools", "Backend"],
+    status: "Experimental",
+    visualTheme: "tools",
+    summary: "Forked repository exploring typed agent tools over Qdrant hybrid vector search and MCP.",
+    technologies: ["TypeScript", "Qdrant", "MCP"],
   },
   "Shadow-trace": {
-    category: "AI/ML",
-    status: "Research/Experimental",
-    summary: "Real-time deepfake and anomaly detection web app using React, FastAPI, and Scikit-learn.",
+    categories: ["AI / ML", "Web Development"],
+    status: "Experimental",
+    visualTheme: "ai-ml",
+    summary: "Real-time deepfake and anomaly monitoring web application built with React, FastAPI, and Python.",
+    technologies: ["Python", "FastAPI", "React", "PostgreSQL"],
   },
   "Euphoric-2025": {
-    category: "Web Development",
+    categories: ["Web Development"],
     status: "In Progress",
-    summary: "Event web project repository.",
+    visualTheme: "web",
+    summary: "Event web portal repository built with PHP and web templates.",
+    technologies: ["PHP", "HTML", "CSS"],
   },
   "CITY-PULSE-GSSOC": {
-    category: "Data Science",
+    categories: ["Data Science", "Web Development"],
     status: "Completed",
-    summary: "Streamlit city insights dashboard integrating live weather, air quality, and city data.",
+    visualTheme: "data",
+    summary: "GSSoC Streamlit city insights dashboard displaying live weather and air quality feeds.",
+    technologies: ["Python", "Streamlit"],
   },
   CodeClip: {
-    category: "Tools",
+    categories: ["Developer Tools", "Web Development"],
     status: "Completed",
-    summary:
-      "Client-side coding challenge vault built with HTML, CSS, and JavaScript for GSSoC contributors.",
+    visualTheme: "tools",
+    summary: "Open-source client-side coding challenge vault built with HTML, CSS, and JavaScript under GSSoC.",
+    technologies: ["HTML", "CSS", "JavaScript"],
   },
   "Quiz-App-": {
-    category: "Web Development",
+    categories: ["Web Development"],
     status: "In Progress",
-    summary: "Interactive browser quiz application built with JavaScript.",
+    visualTheme: "web",
+    summary: "Interactive browser-based quiz application in JavaScript.",
+    technologies: ["JavaScript", "HTML", "CSS"],
   },
   LearnHub: {
-    category: "Web Development",
+    categories: ["Web Development"],
     status: "Completed",
-    summary: "Interactive course platform organizing content across web development, AI, and DSA.",
+    visualTheme: "web",
+    summary: "Open-source learning platform structuring web development, AI, and DSA resources in TypeScript.",
+    technologies: ["TypeScript", "React", "Tailwind CSS"],
   },
   "ISRO-Air-Quality-Monitoring-Project": {
-    category: "Data Science",
-    status: "Research/Experimental",
-    summary: "Streamlit web application for air quality monitoring across major Indian cities.",
+    categories: ["Data Science"],
+    status: "Experimental",
+    visualTheme: "data",
+    summary: "Streamlit web application monitoring air quality trends across Indian cities.",
+    technologies: ["Python", "Streamlit", "Pandas"],
   },
   "FundGuard-Project": {
-    category: "Backend",
+    categories: ["Backend", "Data Science", "AI / ML"],
     status: "Completed",
-    summary:
-      "Government tender risk analyzer uncovering anomalous procurement patterns with data analysis and a Flask dashboard.",
+    visualTheme: "data",
+    summary: "Government tender anomaly explorer backed by Python data analysis and a Flask dashboard.",
+    technologies: ["Python", "Flask", "HTML", "CSS"],
   },
   "FuelOnGo-app": {
-    category: "Web Development",
+    categories: ["Web Development"],
     status: "In Progress",
-    summary: "Emergency fuel delivery platform prototype built with JavaScript.",
+    visualTheme: "web",
+    summary: "On-demand emergency fuel delivery prototype built with JavaScript.",
+    technologies: ["JavaScript"],
   },
 };
 
-// Verified snapshot from github.com/Ashmita1206 (used gracefully if GitHub API rate-limits)
+function buildSnapshotEntry(
+  raw: {
+    name: string;
+    language: string;
+    fork: boolean;
+    updatedAt: string;
+    demoUrl?: string;
+    archived?: boolean;
+  }
+): GitHubRepoItem {
+  const meta = REPO_OVERRIDES[raw.name];
+  return {
+    name: raw.name,
+    displayTitle: meta?.displayTitle,
+    url: `https://github.com/Ashmita1206/${raw.name}`,
+    description: meta?.summary || "Source repository on GitHub.",
+    language: raw.language,
+    technologies: meta?.technologies ?? [raw.language],
+    topics: [],
+    categories: meta?.categories ?? ["Other"],
+    status: meta?.status ?? "Completed",
+    fork: raw.fork,
+    archived: raw.archived ?? false,
+    stars: 0,
+    updatedAt: raw.updatedAt,
+    demoUrl: raw.demoUrl ?? meta?.demoUrl,
+    coverImage: meta?.coverImage,
+    coverAlt: meta?.coverAlt,
+    visualTheme: meta?.visualTheme,
+    featuredRank: meta?.featuredRank,
+    overview: meta?.overview,
+    problemStatement: meta?.problemStatement,
+    features: meta?.features,
+    architecture: meta?.architecture,
+  };
+}
+
+// Verified snapshot from github.com/Ashmita1206 used gracefully when live GitHub API is unavailable.
 export const VERIFIED_GITHUB_FALLBACK: GitHubRepoItem[] = [
-  {
-    name: "Goyal-Trading-Company",
-    url: "https://github.com/Ashmita1206/Goyal-Trading-Company",
-    description: REPO_OVERRIDES["Goyal-Trading-Company"].summary!,
-    language: "TypeScript",
-    topics: [],
-    category: "Other",
-    status: "Research/Experimental",
-    fork: true,
-    archived: false,
-    stars: 0,
-    updatedAt: "2026-12-18T09:07:40Z",
-  },
-  {
-    name: "ProfileSync",
-    url: "https://github.com/Ashmita1206/ProfileSync",
-    description: REPO_OVERRIDES.ProfileSync.summary!,
-    language: "JavaScript",
-    topics: [],
-    category: "Web Development",
-    status: "Completed",
-    fork: false,
-    archived: false,
-    stars: 0,
-    updatedAt: "2026-11-14T16:52:26Z",
-  },
-  {
-    name: "Paytm-Raah",
-    url: "https://github.com/Ashmita1206/Paytm-Raah",
-    description: REPO_OVERRIDES["Paytm-Raah"].summary!,
-    language: "Python",
-    topics: [],
-    category: "AI/ML",
-    status: "Completed",
-    fork: false,
-    archived: false,
-    stars: 0,
-    updatedAt: "2026-10-26T18:03:15Z",
-  },
-  {
-    name: "HealthSphere",
-    url: "https://github.com/Ashmita1206/HealthSphere",
-    description: REPO_OVERRIDES.HealthSphere.summary!,
-    language: "TypeScript",
-    topics: [],
-    category: "Web Development",
-    status: "Completed",
-    fork: false,
-    archived: false,
-    stars: 0,
-    updatedAt: "2026-10-23T21:35:04Z",
-    demoUrl: "https://health-sphere-2lo5.vercel.app/",
-  },
-  {
-    name: "Speech-Recognition",
-    url: "https://github.com/Ashmita1206/Speech-Recognition",
-    description: REPO_OVERRIDES["Speech-Recognition"].summary!,
-    language: "Python",
-    topics: [],
-    category: "AI/ML",
-    status: "Research/Experimental",
-    fork: false,
-    archived: false,
-    stars: 0,
-    updatedAt: "2026-10-10T17:12:21Z",
-  },
-  {
-    name: "Amazon-ML-Challenge-",
-    url: "https://github.com/Ashmita1206/Amazon-ML-Challenge-",
-    description: REPO_OVERRIDES["Amazon-ML-Challenge-"].summary!,
-    language: "Python",
-    topics: [],
-    category: "Data Science",
-    status: "Research/Experimental",
-    fork: false,
-    archived: false,
-    stars: 0,
-    updatedAt: "2026-09-27T19:29:22Z",
-  },
-  {
-    name: "CleanData",
-    url: "https://github.com/Ashmita1206/CleanData",
-    description: REPO_OVERRIDES.CleanData.summary!,
-    language: "Python",
-    topics: [],
-    category: "Data Science",
-    status: "Research/Experimental",
-    fork: false,
-    archived: false,
-    stars: 0,
-    updatedAt: "2026-09-25T19:38:25Z",
-  },
-  {
-    name: "AI-VOICE-ASSISTANT",
-    url: "https://github.com/Ashmita1206/AI-VOICE-ASSISTANT",
-    description: REPO_OVERRIDES["AI-VOICE-ASSISTANT"].summary!,
-    language: "Python",
-    topics: [],
-    category: "AI/ML",
-    status: "Completed",
-    fork: false,
-    archived: false,
-    stars: 0,
-    updatedAt: "2026-08-21T17:48:59Z",
-  },
-  {
-    name: "Machine-Learning-Data-Analysis",
-    url: "https://github.com/Ashmita1206/Machine-Learning-Data-Analysis",
-    description: REPO_OVERRIDES["Machine-Learning-Data-Analysis"].summary!,
-    language: "Jupyter Notebook",
-    topics: [],
-    category: "Data Science",
-    status: "In Progress",
-    fork: false,
-    archived: false,
-    stars: 0,
-    updatedAt: "2026-08-04T17:32:54Z",
-  },
-  {
-    name: "EnterpriseFlow",
-    url: "https://github.com/Ashmita1206/EnterpriseFlow",
-    description: REPO_OVERRIDES.EnterpriseFlow.summary!,
-    language: "TypeScript",
-    topics: [],
-    category: "Web Development",
-    status: "Completed",
-    fork: true,
-    archived: false,
-    stars: 0,
-    updatedAt: "2026-06-15T17:55:00Z",
-  },
-  {
-    name: "PulseOs",
-    url: "https://github.com/Ashmita1206/PulseOs",
-    description: REPO_OVERRIDES.PulseOs.summary!,
-    language: "JavaScript",
-    topics: [],
-    category: "Web Development",
-    status: "Completed",
-    fork: true,
-    archived: false,
-    stars: 0,
-    updatedAt: "2026-06-11T18:32:16Z",
-  },
-  {
-    name: "StackIt",
-    url: "https://github.com/Ashmita1206/StackIt",
-    description: REPO_OVERRIDES.StackIt.summary!,
-    language: "JavaScript",
-    topics: [],
-    category: "Web Development",
-    status: "Completed",
-    fork: false,
-    archived: false,
-    stars: 0,
-    updatedAt: "2026-05-29T17:05:30Z",
-    demoUrl: "https://stack-it-v6rz.vercel.app/",
-  },
-  {
-    name: "kiwiq",
-    url: "https://github.com/Ashmita1206/kiwiq",
-    description: REPO_OVERRIDES.kiwiq.summary!,
-    language: "Python",
-    topics: [],
-    category: "AI/ML",
-    status: "Research/Experimental",
-    fork: true,
-    archived: false,
-    stars: 0,
-    updatedAt: "2026-04-13T18:33:03Z",
-  },
-  {
-    name: "money-mentor",
-    url: "https://github.com/Ashmita1206/money-mentor",
-    description: REPO_OVERRIDES["money-mentor"].summary!,
-    language: "TypeScript",
-    topics: [],
-    category: "AI/ML",
-    status: "In Progress",
-    fork: true,
-    archived: false,
-    stars: 0,
-    updatedAt: "2026-04-11T17:56:11Z",
-  },
-  {
-    name: "Appnova",
-    url: "https://github.com/Ashmita1206/Appnova",
-    description: REPO_OVERRIDES.Appnova.summary!,
-    language: "TypeScript",
-    topics: [],
-    category: "Web Development",
-    status: "Completed",
-    fork: false,
-    archived: false,
-    stars: 0,
-    updatedAt: "2026-03-11T15:04:56Z",
-  },
-  {
-    name: "SaathiAi",
-    url: "https://github.com/Ashmita1206/SaathiAi",
-    description: REPO_OVERRIDES.SaathiAi.summary!,
-    language: "Python",
-    topics: [],
-    category: "AI/ML",
-    status: "Completed",
-    fork: false,
-    archived: false,
-    stars: 0,
-    updatedAt: "2026-02-15T18:15:13Z",
-  },
-  {
-    name: "VoltGuard",
-    url: "https://github.com/Ashmita1206/VoltGuard",
-    description: REPO_OVERRIDES.VoltGuard.summary!,
-    language: "TypeScript",
-    topics: [],
-    category: "AI/ML",
-    status: "Completed",
-    fork: false,
-    archived: false,
-    stars: 0,
-    updatedAt: "2026-02-01T04:47:40Z",
-  },
-  {
-    name: "EcoGuard",
-    url: "https://github.com/Ashmita1206/EcoGuard",
-    description: REPO_OVERRIDES.EcoGuard.summary!,
-    language: "TypeScript",
-    topics: [],
-    category: "Web Development",
-    status: "Completed",
-    fork: false,
-    archived: false,
-    stars: 0,
-    updatedAt: "2026-01-31T06:42:43Z",
-  },
-  {
-    name: "Shadow-trace",
-    url: "https://github.com/Ashmita1206/Shadow-trace",
-    description: REPO_OVERRIDES["Shadow-trace"].summary!,
-    language: "Python",
-    topics: [],
-    category: "AI/ML",
-    status: "Research/Experimental",
-    fork: true,
-    archived: false,
-    stars: 0,
-    updatedAt: "2025-09-20T18:59:36Z",
-  },
-  {
-    name: "Smart-India-Hackathon-",
-    url: "https://github.com/Ashmita1206/Smart-India-Hackathon-",
-    description: REPO_OVERRIDES["Smart-India-Hackathon-"].summary!,
-    language: "JavaScript",
-    topics: [],
-    category: "Web Development",
-    status: "Completed",
-    fork: false,
-    archived: false,
-    stars: 0,
-    updatedAt: "2025-09-14T06:44:58Z",
-  },
-  {
-    name: "Euphoric-2025",
-    url: "https://github.com/Ashmita1206/Euphoric-2025",
-    description: REPO_OVERRIDES["Euphoric-2025"].summary!,
-    language: "PHP",
-    topics: [],
-    category: "Web Development",
-    status: "In Progress",
-    fork: true,
-    archived: false,
-    stars: 0,
-    updatedAt: "2025-08-02T16:26:15Z",
-  },
-  {
-    name: "netflix-clone",
-    url: "https://github.com/Ashmita1206/netflix-clone",
-    description: REPO_OVERRIDES["netflix-clone"].summary!,
-    language: "HTML",
-    topics: [],
-    category: "Web Development",
-    status: "In Progress",
-    fork: false,
-    archived: false,
-    stars: 0,
-    updatedAt: "2025-07-26T19:15:02Z",
-  },
-  {
-    name: "CITY-PULSE-GSSOC",
-    url: "https://github.com/Ashmita1206/CITY-PULSE-GSSOC",
-    description: REPO_OVERRIDES["CITY-PULSE-GSSOC"].summary!,
-    language: "Python",
-    topics: [],
-    category: "Data Science",
-    status: "Completed",
-    fork: true,
-    archived: false,
-    stars: 0,
-    updatedAt: "2025-07-24T17:23:59Z",
-  },
-  {
-    name: "CodeClip",
-    url: "https://github.com/Ashmita1206/CodeClip",
-    description: REPO_OVERRIDES.CodeClip.summary!,
-    language: "HTML",
-    topics: [],
-    category: "Tools",
-    status: "Completed",
-    fork: true,
-    archived: false,
-    stars: 0,
-    updatedAt: "2025-07-23T17:39:48Z",
-  },
-  {
-    name: "Quiz-App-",
-    url: "https://github.com/Ashmita1206/Quiz-App-",
-    description: REPO_OVERRIDES["Quiz-App-"].summary!,
-    language: "JavaScript",
-    topics: [],
-    category: "Web Development",
-    status: "In Progress",
-    fork: true,
-    archived: false,
-    stars: 0,
-    updatedAt: "2025-07-22T18:41:34Z",
-  },
-  {
-    name: "LearnHub",
-    url: "https://github.com/Ashmita1206/LearnHub",
-    description: REPO_OVERRIDES.LearnHub.summary!,
-    language: "TypeScript",
-    topics: [],
-    category: "Web Development",
-    status: "Completed",
-    fork: true,
-    archived: false,
-    stars: 0,
-    updatedAt: "2025-07-15T12:26:19Z",
-  },
-  {
-    name: "CityPulse",
-    url: "https://github.com/Ashmita1206/CityPulse",
-    description: REPO_OVERRIDES.CityPulse.summary!,
-    language: "JavaScript",
-    topics: [],
-    category: "Web Development",
-    status: "Completed",
-    fork: false,
-    archived: false,
-    stars: 0,
-    updatedAt: "2025-07-10T16:14:19Z",
-  },
-  {
-    name: "ISRO-Air-Quality-Monitoring-Project",
-    url: "https://github.com/Ashmita1206/ISRO-Air-Quality-Monitoring-Project",
-    description: REPO_OVERRIDES["ISRO-Air-Quality-Monitoring-Project"].summary!,
-    language: "Python",
-    topics: [],
-    category: "Data Science",
-    status: "Research/Experimental",
-    fork: true,
-    archived: false,
-    stars: 0,
-    updatedAt: "2025-07-09T13:41:34Z",
-  },
-  {
-    name: "FundGuard-Project",
-    url: "https://github.com/Ashmita1206/FundGuard-Project",
-    description: REPO_OVERRIDES["FundGuard-Project"].summary!,
-    language: "HTML",
-    topics: [],
-    category: "Backend",
-    status: "Completed",
-    fork: true,
-    archived: false,
-    stars: 0,
-    updatedAt: "2025-06-30T14:42:36Z",
-  },
-  {
-    name: "FuelOnGo-app",
-    url: "https://github.com/Ashmita1206/FuelOnGo-app",
-    description: REPO_OVERRIDES["FuelOnGo-app"].summary!,
-    language: "JavaScript",
-    topics: [],
-    category: "Web Development",
-    status: "In Progress",
-    fork: true,
-    archived: false,
-    stars: 0,
-    updatedAt: "2025-06-20T07:57:22Z",
-  },
-  {
-    name: "summer-analytics-training-",
-    url: "https://github.com/Ashmita1206/summer-analytics-training-",
-    description: REPO_OVERRIDES["summer-analytics-training-"].summary!,
-    language: "Jupyter Notebook",
-    topics: [],
-    category: "Data Science",
-    status: "In Progress",
-    fork: false,
-    archived: false,
-    stars: 0,
-    updatedAt: "2025-05-31T11:39:22Z",
-  },
-  {
-    name: "pglife",
-    url: "https://github.com/Ashmita1206/pglife",
-    description: REPO_OVERRIDES.pglife.summary!,
-    language: "HTML",
-    topics: [],
-    category: "Web Development",
-    status: "Completed",
-    fork: false,
-    archived: false,
-    stars: 0,
-    updatedAt: "2025-05-15T19:14:42Z",
-  },
-  {
-    name: "Stock-market-analysis",
-    url: "https://github.com/Ashmita1206/Stock-market-analysis",
-    description: REPO_OVERRIDES["Stock-market-analysis"].summary!,
-    language: "Jupyter Notebook",
-    topics: [],
-    category: "Data Science",
-    status: "Research/Experimental",
-    fork: false,
-    archived: false,
-    stars: 0,
-    updatedAt: "2025-05-15T18:48:10Z",
-  },
-  {
-    name: "inventory-database-sql",
-    url: "https://github.com/Ashmita1206/inventory-database-sql",
-    description: REPO_OVERRIDES["inventory-database-sql"].summary!,
-    language: "TSQL",
-    topics: [],
-    category: "Backend",
-    status: "Completed",
-    fork: false,
-    archived: false,
-    stars: 0,
-    updatedAt: "2025-05-15T18:27:24Z",
-  },
+  buildSnapshotEntry({ name: "AI-VOICE-ASSISTANT", language: "Python", fork: false, updatedAt: "2026-08-21T17:48:59Z" }),
+  buildSnapshotEntry({ name: "HealthSphere", language: "TypeScript", fork: false, updatedAt: "2026-10-23T21:35:04Z", demoUrl: "https://health-sphere-2lo5.vercel.app/" }),
+  buildSnapshotEntry({ name: "StackIt", language: "JavaScript", fork: false, updatedAt: "2026-05-29T17:05:30Z", demoUrl: "https://stack-it-v6rz.vercel.app/" }),
+  buildSnapshotEntry({ name: "money-mentor", language: "TypeScript", fork: true, updatedAt: "2026-04-11T17:56:11Z" }),
+  buildSnapshotEntry({ name: "Paytm-Raah", language: "Python", fork: false, updatedAt: "2026-10-26T18:03:15Z" }),
+  buildSnapshotEntry({ name: "VoltGuard", language: "TypeScript", fork: false, updatedAt: "2026-02-01T04:47:40Z" }),
+  buildSnapshotEntry({ name: "SaathiAi", language: "Python", fork: false, updatedAt: "2026-02-15T18:15:13Z" }),
+  buildSnapshotEntry({ name: "CleanData", language: "Python", fork: false, updatedAt: "2026-09-25T19:38:25Z" }),
+  buildSnapshotEntry({ name: "Speech-Recognition", language: "Python", fork: false, updatedAt: "2026-10-10T17:12:21Z" }),
+  buildSnapshotEntry({ name: "CityPulse", language: "JavaScript", fork: false, updatedAt: "2025-07-10T16:14:19Z", demoUrl: "https://city-pulse-eight.vercel.app" }),
+  buildSnapshotEntry({ name: "Smart-India-Hackathon-", language: "JavaScript", fork: false, updatedAt: "2025-09-14T06:44:58Z", demoUrl: "https://smart-india-hackathon-gules.vercel.app" }),
+  buildSnapshotEntry({ name: "Appnova", language: "TypeScript", fork: false, updatedAt: "2026-03-11T15:04:56Z", demoUrl: "https://appnova-rose.vercel.app" }),
+  buildSnapshotEntry({ name: "ProfileSync", language: "JavaScript", fork: false, updatedAt: "2026-11-14T16:52:26Z" }),
+  buildSnapshotEntry({ name: "Goyal-Trading-Company", language: "TypeScript", fork: true, updatedAt: "2026-12-18T09:07:40Z" }),
+  buildSnapshotEntry({ name: "partner-matchmaker", language: "TypeScript", fork: true, updatedAt: "2026-12-02T19:24:55Z" }),
+  buildSnapshotEntry({ name: "Amazon-ML-Challenge-", language: "Python", fork: false, updatedAt: "2026-09-27T19:29:22Z" }),
+  buildSnapshotEntry({ name: "Machine-Learning-Data-Analysis", language: "Jupyter Notebook", fork: false, updatedAt: "2026-08-04T17:32:54Z" }),
+  buildSnapshotEntry({ name: "EnterpriseFlow", language: "TypeScript", fork: true, updatedAt: "2026-06-15T17:55:00Z" }),
+  buildSnapshotEntry({ name: "PulseOs", language: "JavaScript", fork: true, updatedAt: "2026-06-11T18:32:16Z" }),
+  buildSnapshotEntry({ name: "kiwiq", language: "Python", fork: true, updatedAt: "2026-04-13T18:33:03Z" }),
+  buildSnapshotEntry({ name: "EcoGuard", language: "TypeScript", fork: false, updatedAt: "2026-01-31T06:42:43Z" }),
+  buildSnapshotEntry({ name: "Shadow-trace", language: "Python", fork: true, updatedAt: "2025-09-20T18:59:36Z" }),
+  buildSnapshotEntry({ name: "Euphoric-2025", language: "PHP", fork: true, updatedAt: "2025-08-02T16:26:15Z" }),
+  buildSnapshotEntry({ name: "netflix-clone", language: "HTML", fork: false, updatedAt: "2025-07-26T19:15:02Z" }),
+  buildSnapshotEntry({ name: "CITY-PULSE-GSSOC", language: "Python", fork: true, updatedAt: "2025-07-24T17:23:59Z" }),
+  buildSnapshotEntry({ name: "CodeClip", language: "HTML", fork: true, updatedAt: "2025-07-23T17:39:48Z" }),
+  buildSnapshotEntry({ name: "Quiz-App-", language: "JavaScript", fork: true, updatedAt: "2025-07-22T18:41:34Z" }),
+  buildSnapshotEntry({ name: "LearnHub", language: "TypeScript", fork: true, updatedAt: "2025-07-15T12:26:19Z" }),
+  buildSnapshotEntry({ name: "ISRO-Air-Quality-Monitoring-Project", language: "Python", fork: true, updatedAt: "2025-07-09T13:41:34Z" }),
+  buildSnapshotEntry({ name: "FundGuard-Project", language: "HTML", fork: true, updatedAt: "2025-06-30T14:42:36Z" }),
+  buildSnapshotEntry({ name: "FuelOnGo-app", language: "JavaScript", fork: true, updatedAt: "2025-06-20T07:57:22Z" }),
+  buildSnapshotEntry({ name: "summer-analytics-training-", language: "Jupyter Notebook", fork: false, updatedAt: "2025-05-31T11:39:22Z" }),
+  buildSnapshotEntry({ name: "pglife", language: "HTML", fork: false, updatedAt: "2025-05-15T19:14:42Z" }),
+  buildSnapshotEntry({ name: "Stock-market-analysis", language: "Jupyter Notebook", fork: false, updatedAt: "2025-05-15T18:48:10Z" }),
+  buildSnapshotEntry({ name: "inventory-database-sql", language: "TSQL", fork: false, updatedAt: "2025-05-15T18:27:24Z" }),
 ];
